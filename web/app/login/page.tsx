@@ -31,17 +31,17 @@ function LoginForm() {
     }
   }, [redirect, router, status]);
 
-  if (status === 'loading' || status === 'authenticated') {
-    return <div className="min-h-screen bg-[#F5F1E7]" />;
-  }
+ const {
+  register,
+  handleSubmit,
+  formState: { errors },
+} = useForm<Form>({
+  resolver: zodResolver(schema),
+});
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<Form>({
-    resolver: zodResolver(schema),
-  });
+if (status === 'loading' || status === 'authenticated') {
+  return <div className="min-h-screen bg-[#F5F1E7]" />;
+}
 
   const onSubmit = async (data: Form) => {
     setLoading(true);
