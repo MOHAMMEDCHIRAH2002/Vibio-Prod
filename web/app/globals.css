@@ -65,18 +65,6 @@
     overflow-x: hidden;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    body {
-      cursor: none;
-    }
-  }
-
-  @media (hover: none), (pointer: coarse) {
-    body {
-      cursor: auto;
-    }
-  }
-
   h1,
   h2,
   h3,
@@ -181,7 +169,7 @@
     transition:
       background-color 220ms ease,
       transform 220ms ease;
-    cursor: none;
+    cursor: pointer;
   }
 
   .hero-cta-primary:hover,
@@ -215,7 +203,7 @@
     transition:
       transform 220ms ease,
       background-color 220ms ease;
-    cursor: none;
+    cursor: pointer;
   }
 
   .hero-cta-secondary:hover,
@@ -255,7 +243,7 @@
     transition:
       background-color 220ms ease,
       transform 220ms ease;
-    cursor: none;
+    cursor: pointer;
   }
 
   .btn-ghost-white:hover {
@@ -281,7 +269,7 @@
     transition:
       transform 220ms ease,
       background-color 220ms ease;
-    cursor: none;
+    cursor: pointer;
   }
 
   .btn-dark:hover {
@@ -418,46 +406,12 @@
     transition:
       transform 220ms ease,
       border-color 220ms ease;
-    cursor: none;
+    cursor: pointer;
   }
 
   .nav-icon-btn:hover {
     transform: translateY(-1px);
     border-color: #c9b99a;
-  }
-
-  .cursor-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background: var(--brand-tertiary);
-    box-shadow: 0 0 0 6px rgba(95, 138, 58, 0.18);
-    opacity: 0.95;
-    transform: translate(-50%, -50%);
-    transition:
-      width 180ms ease,
-      height 180ms ease,
-      background-color 180ms ease,
-      opacity 180ms ease;
-  }
-
-  .cursor-ring {
-    width: 36px;
-    height: 36px;
-    border-radius: 9999px;
-    border: 1px solid rgba(95, 138, 58, 0.55);
-    background: rgba(255, 249, 239, 0.22);
-    box-shadow:
-      0 8px 24px rgba(31, 56, 21, 0.1),
-      inset 0 1px 0 rgba(255, 252, 240, 0.4);
-    backdrop-filter: blur(5px);
-    transform: translate(-50%, -50%);
-    transition:
-      width 180ms ease,
-      height 180ms ease,
-      border-color 180ms ease,
-      background-color 180ms ease,
-      opacity 180ms ease;
   }
 
   .footer-col-heading {
@@ -919,13 +873,6 @@
 
   .font-400 {
     font-weight: 400;
-  }
-}
-
-@media (hover: none), (pointer: coarse) {
-  .cursor-dot,
-  .cursor-ring {
-    display: none !important;
   }
 }
 

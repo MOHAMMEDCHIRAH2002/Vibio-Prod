@@ -4,7 +4,6 @@ import './globals.css';
 import { Providers } from './providers';
 import dynamic from 'next/dynamic';
 
-const CustomCursor = dynamic(() => import('@/components/common/CustomCursor'), { ssr: false });
 const ScrollProgress = dynamic(() => import('@/components/common/ScrollProgress'), { ssr: false });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -60,7 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${jakarta.variable} ${manrope.variable} ${cormorant.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-primary-bg font-body antialiased text-text-dark">
         <ScrollProgress />
-        <CustomCursor />
         <Providers>{children}</Providers>
       </body>
     </html>
