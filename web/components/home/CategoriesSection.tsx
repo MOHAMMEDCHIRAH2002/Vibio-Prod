@@ -1,12 +1,11 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { usePublicCategories } from '@/hooks/usePublicCategories';
+
 import Image from '@/components/common/OptimizedImage';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { categoriesApi } from '@/lib/api';
-import type { Category } from '@/types';
 import { categoriesWithProducts } from '@/lib/categoryUtils';
 
 /**
@@ -80,11 +79,7 @@ function columnSpans(count: number): number[] {
 export default function CategoriesSection() {
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language === 'ar';
-  const { data: categories, isLoading } = useQuery<Category[]>({
-    queryKey: ['categories'],
-    queryFn: categoriesApi.list,
-    staleTime: 10 * 60 * 1000,
-  });
+  const { data: categories, isLoading } = usePublicCategories();
 
   if (isLoading) {
     return (

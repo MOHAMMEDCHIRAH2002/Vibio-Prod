@@ -36,13 +36,13 @@ export default function RegisterPage() {
     }
   }, [router, status]);
 
-  if (status === 'loading' || status === 'authenticated') {
-    return <div className="min-h-screen bg-primary-bg" />;
-  }
-
   const { register, handleSubmit, formState: { errors } } = useForm<Form>({
     resolver: zodResolver(schema),
   });
+
+  if (status === 'loading' || status === 'authenticated') {
+    return <div className="min-h-screen bg-primary-bg" />;
+  }
 
   const onSubmit = async (data: Form) => {
     setLoading(true);

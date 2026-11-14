@@ -7,6 +7,7 @@ import { Toaster } from 'sonner';
 import { seedApiSession } from '@/lib/api';
 import I18nProvider from '@/components/i18n/I18nProvider';
 import CookieConsent from '@/components/common/CookieConsent';
+import { LazyMotion, domAnimation } from 'framer-motion';
 
 // Pre-seeds the axios session cache as soon as NextAuth establishes the session.
 // This prevents the first authenticated requests from going out without an auth header.
@@ -39,8 +40,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <SessionSyncer />
         <I18nProvider>
-          {children}
-          <CookieConsent />
+          <LazyMotion features={domAnimation}>
+            {children}
+            <CookieConsent />
+          </LazyMotion>
         </I18nProvider>
         <Toaster
           position="bottom-right"

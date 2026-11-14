@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Manrope, Cormorant_Garamond } from 'next/font/google';
+import { Plus_Jakarta_Sans, Manrope, Cormorant_Garamond, Tajawal } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
 import dynamic from 'next/dynamic';
@@ -26,6 +26,15 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
   weight: ['300', '400', '500', '600', '700'],
   style: ['normal', 'italic'],
+});
+
+const tajawal = Tajawal({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-tajawal',
+  display: 'swap',
+  weight: ['300', '400', '500', '700', '800'],
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -56,7 +65,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${manrope.variable} ${cormorant.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${jakarta.variable} ${manrope.variable} ${cormorant.variable} ${tajawal.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-primary-bg font-body antialiased text-text-dark">
         <ScrollProgress />
         <Providers>{children}</Providers>

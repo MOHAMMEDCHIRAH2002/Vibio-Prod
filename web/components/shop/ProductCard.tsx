@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from '@/components/common/OptimizedImage';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { ArrowRight, Heart, ShoppingBag, Star } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';

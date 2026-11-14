@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from '@/components/common/OptimizedImage';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { bannersApi } from '@/lib/api';
 import { useTranslation } from 'react-i18next';
 import { localizedText } from '@/lib/i18n/localized';

@@ -1,10 +1,12 @@
 'use client';
 
+import { usePublicCategories } from '@/hooks/usePublicCategories';
+
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Grid3X3,
@@ -17,7 +19,7 @@ import {
   X,
 } from 'lucide-react';
 
-import { categoriesApi, productsApi } from '@/lib/api';
+import { productsApi } from '@/lib/api';
 import ProductGrid from '@/components/shop/ProductGrid';
 import FilterSidebar from '@/components/shop/FilterSidebar';
 import { categoriesWithProducts } from '@/lib/categoryUtils';
@@ -67,11 +69,7 @@ export default function ShopPage() {
       }),
   });
 
-  const { data: categoriesData } = useQuery({
-    queryKey: ['categories'],
-    queryFn: categoriesApi.list,
-    staleTime: 600000,
-  });
+  const { data: categoriesData } = usePublicCategories();
 
   const products = (data as any)?.products || [];
   const total = (data as any)?.total || 0;

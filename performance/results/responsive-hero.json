@@ -1,0 +1,20 @@
+{
+  "states": [
+    {
+      "width": 1440,
+      "mobileBranches": 0,
+      "desktopBranches": 1
+    },
+    {
+      "width": 390,
+      "mobileBranches": 1,
+      "desktopBranches": 0
+    },
+    {
+      "width": 1440,
+      "mobileBranches": 0,
+      "desktopBranches": 1
+    }
+  ],
+  "errors": []
+}

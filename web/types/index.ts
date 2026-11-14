@@ -68,6 +68,11 @@ export interface Product {
   updatedAt: string;
 }
 
+export type HeroProduct = Pick<Product,
+  'id' | 'slug' | 'categoryId' | 'name' | 'name_ar' | 'shortDesc' | 'shortDesc_ar' |
+  'description' | 'description_ar' | 'basePrice' | 'comparePrice' | 'isFeatured' | 'images'
+> & { variants: Pick<Variant, 'price'>[] };
+
 export interface Review {
   id: string;
   productId: string;

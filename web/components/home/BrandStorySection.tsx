@@ -2,7 +2,7 @@
 
 import Image from '@/components/common/OptimizedImage';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
 const pillars = [

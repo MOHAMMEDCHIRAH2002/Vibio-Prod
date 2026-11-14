@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { CacheModule } from '@nestjs/cache-manager';
-import KeyvRedis from '@keyv/redis';
+import { RedisCacheModule, RedisCacheStore } from './common/cache/redis-cache.store';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { ProductsModule } from './products/products.module';
@@ -27,15 +27,9 @@ import { PrismaModule } from './common/prisma/prisma.module';
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
     CacheModule.registerAsync({
       isGlobal: true,
-      useFactory: () => {
-        const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379';
-        const store = new KeyvRedis(redisUrl);
-        // Prevent unhandled 'error' event from crashing the process on transient Redis failures
-        store.on('error', (err: Error) => {
-          console.warn('[cache] Redis connection error (cache unavailable):', err.message);
-        });
-        return { stores: [store], ttl: 60_000 };
-      },
+      imports: [RedisCacheModule],
+      inject: [RedisCacheStore],
+      useFactory: (store: RedisCacheStore) => ({ store, ttl: 60_000 }),
     }),
     PrismaModule,
     AuthModule,

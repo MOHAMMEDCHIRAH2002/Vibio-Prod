@@ -1,0 +1,78 @@
+{
+  "baseURL": "http://localhost:3001",
+  "measuredAt": "2026-11-14T19:17:28.578Z",
+  "results": {
+    "/api/categories": {
+      "firstMs": 355.5,
+      "medianMs": 8.91,
+      "minMs": 5.68,
+      "maxMs": 9.8,
+      "bytes": 1795,
+      "count": 5,
+      "samplesMs": [
+        355.5,
+        9.8,
+        9.24,
+        7,
+        5.82,
+        9.65,
+        5.68,
+        8.91
+      ]
+    },
+    "/api/products?page=1&limit=100": {
+      "firstMs": 210.28,
+      "medianMs": 24.79,
+      "minMs": 22.01,
+      "maxMs": 51.8,
+      "bytes": 14059,
+      "count": 10,
+      "samplesMs": [
+        210.28,
+        51.8,
+        30.87,
+        22.01,
+        24.79,
+        27.84,
+        22.62,
+        24.35
+      ]
+    },
+    "/api/products/featured": {
+      "firstMs": 29.6,
+      "medianMs": 14.4,
+      "minMs": 11.22,
+      "maxMs": 29.2,
+      "bytes": 9592,
+      "count": 6,
+      "samplesMs": [
+        29.6,
+        17.51,
+        15.88,
+        29.2,
+        14.4,
+        11.87,
+        11.22,
+        12.18
+      ]
+    },
+    "/api/products?page=1&limit=12": {
+      "firstMs": 14.33,
+      "medianMs": 15.64,
+      "minMs": 12.6,
+      "maxMs": 22.97,
+      "bytes": 14058,
+      "count": 10,
+      "samplesMs": [
+        14.33,
+        22.97,
+        15.84,
+        15.64,
+        16.27,
+        12.87,
+        14.52,
+        12.6
+      ]
+    }
+  }
+}

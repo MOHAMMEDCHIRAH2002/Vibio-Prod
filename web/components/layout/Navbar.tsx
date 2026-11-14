@@ -1,11 +1,12 @@
 "use client";
 
+import { usePublicCategories } from '@/hooks/usePublicCategories';
+
 import { useEffect, useMemo, useState } from "react";
 import Image from "@/components/common/OptimizedImage";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { signOut, useSession } from "next-auth/react";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
@@ -24,12 +25,13 @@ import {
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { cn } from "@/lib/utils";
-import CartDrawer from "@/components/shop/CartDrawer";
-import SearchModal from "@/components/common/SearchModal";
+import dynamic from "next/dynamic";
 import BrandLogo from "@/components/common/BrandLogo";
 import VisitStoreCTA from "@/components/store/VisitStoreCTA";
-import { categoriesApi } from "@/lib/api";
 import { categoriesWithProducts } from "@/lib/categoryUtils";
+
+const CartDrawer = dynamic(() => import("@/components/shop/CartDrawer"));
+const SearchModal = dynamic(() => import("@/components/common/SearchModal"));
 
 const staticNavLinks = [
   { href: "/shop", key: "nav.shop" },
@@ -41,13 +43,7 @@ const staticNavLinks = [
 ];
 
 export default function Navbar() {
-  const { data: categories } = useQuery({
-    queryKey: ["categories"],
-    queryFn: categoriesApi.list,
-    staleTime: 0,
-    refetchOnWindowFocus: true,
-    refetchInterval: 60_000,
-  });
+  const { data: categories } = usePublicCategories();
   const visibleCategories = useMemo(
     () => categoriesWithProducts(categories ?? []),
     [categories],
@@ -80,7 +76,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [cartLoaded, setCartLoaded] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchLoaded, setSearchLoaded] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [expandedCategoryIds, setExpandedCategoryIds] = useState<string[]>([]);
 
@@ -134,7 +132,7 @@ export default function Navbar() {
                 </button>
 
                 <button
-                  onClick={() => setSearchOpen(true)}
+                  onClick={() => { setSearchLoaded(true); setSearchOpen(true); }}
                   className="hidden w-[130px] xl:w-[180px] shrink-0 items-center justify-between rounded-full border border-[#ddd8cf] bg-white/72 px-4 py-3 text-sm text-[#6d6a63] transition-[border-color,background-color] duration-200 hover:border-[#c9b99a] hover:bg-[#f7f5f0] lg:flex"
                 >
                   <span>{t("nav.searchPlaceholder")}</span>
@@ -142,7 +140,7 @@ export default function Navbar() {
                 </button>
 
                 <button
-                  onClick={() => setSearchOpen(true)}
+                  onClick={() => { setSearchLoaded(true); setSearchOpen(true); }}
                   className="nav-icon-btn !h-10 !w-10 shrink-0 lg:hidden"
                   aria-label={t("nav.openSearch")}
                 >
@@ -206,7 +204,7 @@ export default function Navbar() {
                 </Link>
 
                 <button
-                  onClick={() => setCartOpen(true)}
+                  onClick={() => { setCartLoaded(true); setCartOpen(true); }}
                   className="nav-icon-btn relative !h-10 !w-10 sm:!h-[2.7rem] sm:!w-[2.7rem]"
                   aria-label={t("nav.openCart")}
                 >
@@ -375,7 +373,7 @@ export default function Navbar() {
                       <div className="mt-5 flex flex-wrap items-center gap-3">
                         <VisitStoreCTA variant="solid" showArrow />
                         <button
-                          onClick={() => setSearchOpen(true)}
+                          onClick={() => { setSearchLoaded(true); setSearchOpen(true); }}
                           className="btn-gold"
                         >
                           {t("common.search")}
@@ -532,7 +530,7 @@ export default function Navbar() {
                       <div className="mt-5 flex flex-wrap items-center gap-2.5">
                         <VisitStoreCTA variant="solid" showArrow />
                         <button
-                          onClick={() => setSearchOpen(true)}
+                          onClick={() => { setSearchLoaded(true); setSearchOpen(true); }}
                           className="btn-gold"
                         >
                           {t("common.search")}
@@ -557,8 +555,8 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {cartLoaded && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />}
+      {searchLoaded && <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />}
     </>
   );
 }

@@ -4,10 +4,11 @@ import { useQuery } from '@tanstack/react-query';
 import Image from '@/components/common/OptimizedImage';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { productsApi } from '@/lib/api';
 import { formatPrice } from '@/lib/utils';
+import { localizeApiData } from '@/lib/i18n/localized';
 import type { Product } from '@/types';
 
 const cardVariant = {
@@ -20,11 +21,12 @@ const cardVariant = {
 };
 
 export default function FeaturedProducts() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: products, isLoading } = useQuery<Product[]>({
-    queryKey: ['products', 'featured'],
-    queryFn: productsApi.featured,
+    queryKey: ['products', 'featured', 4],
+    queryFn: productsApi.featuredCards,
     staleTime: 5 * 60 * 1000,
+    select: data => localizeApiData(data, i18n.resolvedLanguage),
   });
 
   if (isLoading) {

@@ -1,0 +1,573 @@
+{
+  "measuredAt": "2026-11-14T21:03:14.967Z",
+  "baseURL": "http://localhost:3000",
+  "mobile": false,
+  "loadMs": 702.0960000000005,
+  "productsVisibleMs": 1368.3878999999997,
+  "navigationMs": 1027.1255999999994,
+  "metrics": {
+    "lcp": {
+      "ms": 2200,
+      "element": "IMG",
+      "text": "",
+      "image": "http://localhost:3000/_next/image?url=%2FHeroImg.png&w=640&q=75"
+    },
+    "cls": 0.005397908076533565,
+    "blockingMs": 64,
+    "longTasks": 3,
+    "paints": [
+      {
+        "name": "first-paint",
+        "ms": 1716
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 1716
+      }
+    ],
+    "navigation": {
+      "name": "http://localhost:3000/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 741.7000000476837,
+      "navigationId": 2268,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "gzip",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 3.5,
+      "domainLookupStart": 3.5,
+      "domainLookupEnd": 3.5,
+      "connectStart": 3.5,
+      "secureConnectionStart": 0,
+      "connectEnd": 3.5,
+      "requestStart": 5.799999952316284,
+      "responseStart": 84.5,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 84.5,
+      "responseEnd": 373.59999990463257,
+      "transferSize": 16471,
+      "encodedBodySize": 16171,
+      "decodedBodySize": 70736,
+      "responseStatus": 200,
+      "serverTiming": [],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 691.5,
+      "domContentLoadedEventStart": 691.5999999046326,
+      "domContentLoadedEventEnd": 692,
+      "domComplete": 741.5,
+      "loadEventStart": 741.7000000476837,
+      "loadEventEnd": 741.7000000476837,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "low"
+      }
+    },
+    "resources": [
+      {
+        "name": "http://localhost:3000/_next/image?url=%2FVIBIO-LOGO.png&w=256&q=75",
+        "initiatorType": "link",
+        "duration": 46.200000047683716,
+        "encodedBodySize": 5060,
+        "transferSize": 5360
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=%2FHeroImg.png&w=640&q=75",
+        "initiatorType": "link",
+        "duration": 52.40000009536743,
+        "encodedBodySize": 17540,
+        "transferSize": 17840
+      },
+      {
+        "name": "http://localhost:3000/_next/static/css/2811401a7c2b9205.css",
+        "initiatorType": "link",
+        "duration": 71,
+        "encodedBodySize": 1973,
+        "transferSize": 2273
+      },
+      {
+        "name": "http://localhost:3000/_next/static/css/87ab2e80f80080e1.css",
+        "initiatorType": "link",
+        "duration": 95.79999995231628,
+        "encodedBodySize": 23127,
+        "transferSize": 23427
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/webpack-3bf0b88f38da1584.js",
+        "initiatorType": "link",
+        "duration": 76.5,
+        "encodedBodySize": 1933,
+        "transferSize": 2233
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/7023-42a694311e61e458.js",
+        "initiatorType": "script",
+        "duration": 202.70000004768372,
+        "encodedBodySize": 31717,
+        "transferSize": 32017
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/fd9d1056-8f4fb286d28e1600.js",
+        "initiatorType": "script",
+        "duration": 224.5,
+        "encodedBodySize": 53745,
+        "transferSize": 54045
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/main-app-dbb2992c0b284b18.js",
+        "initiatorType": "script",
+        "duration": 104.90000009536743,
+        "encodedBodySize": 473,
+        "transferSize": 773
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/3855-8e42f4767b8b69bf.js",
+        "initiatorType": "script",
+        "duration": 205.40000009536743,
+        "encodedBodySize": 17621,
+        "transferSize": 17921
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/998-421d05978f9211b1.js",
+        "initiatorType": "script",
+        "duration": 216.40000009536743,
+        "encodedBodySize": 9867,
+        "transferSize": 10167
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/8472-57d87082eb82d4c0.js",
+        "initiatorType": "script",
+        "duration": 241.10000014305115,
+        "encodedBodySize": 21087,
+        "transferSize": 21387
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/231-ad93f05828a05dbd.js",
+        "initiatorType": "script",
+        "duration": 258.7999999523163,
+        "encodedBodySize": 6814,
+        "transferSize": 7114
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/1336-cd195e425ef79eb2.js",
+        "initiatorType": "script",
+        "duration": 262.40000009536743,
+        "encodedBodySize": 5083,
+        "transferSize": 5383
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/1859-1525194b8bbf3cae.js",
+        "initiatorType": "script",
+        "duration": 265.90000009536743,
+        "encodedBodySize": 3976,
+        "transferSize": 4276
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/4868-f019e46341fd34ef.js",
+        "initiatorType": "script",
+        "duration": 274.10000014305115,
+        "encodedBodySize": 6783,
+        "transferSize": 7083
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/7776-7122f0af218c5c4b.js",
+        "initiatorType": "script",
+        "duration": 281.10000014305115,
+        "encodedBodySize": 9304,
+        "transferSize": 9604
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/8173-6836dfb214236602.js",
+        "initiatorType": "script",
+        "duration": 309,
+        "encodedBodySize": 5120,
+        "transferSize": 5420
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/3316-89ffb43350d08ef6.js",
+        "initiatorType": "script",
+        "duration": 317,
+        "encodedBodySize": 7451,
+        "transferSize": 7751
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/4771-9eea4d454815e8bf.js",
+        "initiatorType": "script",
+        "duration": 321.09999990463257,
+        "encodedBodySize": 2346,
+        "transferSize": 2646
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/629-0f850bbbeabbfda6.js",
+        "initiatorType": "script",
+        "duration": 329.2999999523163,
+        "encodedBodySize": 3405,
+        "transferSize": 3705
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/609-31aa42f3b10b31e6.js",
+        "initiatorType": "script",
+        "duration": 352.09999990463257,
+        "encodedBodySize": 33975,
+        "transferSize": 34275
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/6264-f50ef859c85c1997.js",
+        "initiatorType": "script",
+        "duration": 345.2999999523163,
+        "encodedBodySize": 2756,
+        "transferSize": 3056
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/(storefront)/page-91b2c1f728d5820c.js",
+        "initiatorType": "script",
+        "duration": 353.5,
+        "encodedBodySize": 15128,
+        "transferSize": 15428
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/7114-b4f217513c0b4177.js",
+        "initiatorType": "script",
+        "duration": 358.69999980926514,
+        "encodedBodySize": 5950,
+        "transferSize": 6250
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/(storefront)/layout-330941db51d4abf9.js",
+        "initiatorType": "script",
+        "duration": 357.90000009536743,
+        "encodedBodySize": 9859,
+        "transferSize": 10159
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/1479-5213df221814ced3.js",
+        "initiatorType": "script",
+        "duration": 363.7000000476837,
+        "encodedBodySize": 19613,
+        "transferSize": 19913
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/5435-2ad1cd04e96ae18b.js",
+        "initiatorType": "script",
+        "duration": 374,
+        "encodedBodySize": 7589,
+        "transferSize": 7889
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/layout-0af1bda484e3a416.js",
+        "initiatorType": "script",
+        "duration": 387.90000009536743,
+        "encodedBodySize": 2672,
+        "transferSize": 2972
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/error-a7b4cf3a08c29bdb.js",
+        "initiatorType": "script",
+        "duration": 374.19999980926514,
+        "encodedBodySize": 748,
+        "transferSize": 1048
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/not-found-03eec55f86ff058a.js",
+        "initiatorType": "script",
+        "duration": 369.7999999523163,
+        "encodedBodySize": 215,
+        "transferSize": 515
+      },
+      {
+        "name": "http://localhost:3000/_next/static/media/4c9affa5bc8f420e-s.p.woff2",
+        "initiatorType": "css",
+        "duration": 308.90000009536743,
+        "encodedBodySize": 24576,
+        "transferSize": 24876
+      },
+      {
+        "name": "http://localhost:3000/_next/static/media/e18f83c737786aa7-s.p.woff2",
+        "initiatorType": "css",
+        "duration": 307.5,
+        "encodedBodySize": 39304,
+        "transferSize": 39604
+      },
+      {
+        "name": "http://localhost:3000/_next/static/media/7b89a4fd5e90ede0-s.p.woff2",
+        "initiatorType": "css",
+        "duration": 312.09999990463257,
+        "encodedBodySize": 37776,
+        "transferSize": 38076
+      },
+      {
+        "name": "http://localhost:3000/favicon.ico",
+        "initiatorType": "other",
+        "duration": 51.299999952316284,
+        "encodedBodySize": 4525,
+        "transferSize": 4825
+      },
+      {
+        "name": "http://localhost:3000/api/auth/session",
+        "initiatorType": "fetch",
+        "duration": 26.09999990463257,
+        "encodedBodySize": 2,
+        "transferSize": 302
+      },
+      {
+        "name": "http://localhost:3001/api/categories",
+        "initiatorType": "xmlhttprequest",
+        "duration": 9.799999952316284,
+        "encodedBodySize": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "http://localhost:3000/api/auth/session",
+        "initiatorType": "fetch",
+        "duration": 10.700000047683716,
+        "encodedBodySize": 2,
+        "transferSize": 302
+      },
+      {
+        "name": "http://localhost:3001/api/products/hero",
+        "initiatorType": "xmlhttprequest",
+        "duration": 50.200000047683716,
+        "encodedBodySize": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "http://localhost:3001/api/products/featured?limit=4",
+        "initiatorType": "xmlhttprequest",
+        "duration": 45.80000019073486,
+        "encodedBodySize": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "http://localhost:3001/api/cart",
+        "initiatorType": "xmlhttprequest",
+        "duration": 18.90000009536743,
+        "encodedBodySize": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567894340315-735d7c361db0%3Fw%3D800&w=640&q=75",
+        "initiatorType": "img",
+        "duration": 26.299999952316284,
+        "encodedBodySize": 60984,
+        "transferSize": 61284
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1481391319762-47dff72954d9%3Fw%3D800&w=640&q=75",
+        "initiatorType": "img",
+        "duration": 29.699999809265137,
+        "encodedBodySize": 92127,
+        "transferSize": 92427
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1447933601403-0c6688de566e%3Fw%3D800&w=640&q=75",
+        "initiatorType": "img",
+        "duration": 33.09999990463257,
+        "encodedBodySize": 63669,
+        "transferSize": 63969
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1556679343-c7306c1976bc%3Fw%3D800&w=640&q=75",
+        "initiatorType": "img",
+        "duration": 99.20000004768372,
+        "encodedBodySize": 19556,
+        "transferSize": 19856
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1571781926291-c477ebfd024b%3Fw%3D800&w=640&q=75",
+        "initiatorType": "img",
+        "duration": 99.70000004768372,
+        "encodedBodySize": 12820,
+        "transferSize": 13120
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1544787219-7f47ccb76574%3Fw%3D800&w=96&q=75",
+        "initiatorType": "img",
+        "duration": 91.29999995231628,
+        "encodedBodySize": 1111,
+        "transferSize": 1411
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567894340315-735d7c361db0%3Fw%3D800&w=256&q=75",
+        "initiatorType": "img",
+        "duration": 92.69999980926514,
+        "encodedBodySize": 13709,
+        "transferSize": 14009
+      },
+      {
+        "name": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1558642452-9d2a7deb7f62%3Fw%3D800&w=256&q=75",
+        "initiatorType": "img",
+        "duration": 162,
+        "encodedBodySize": 4921,
+        "transferSize": 5221
+      },
+      {
+        "name": "http://localhost:3000/store?_rsc=10lk3",
+        "initiatorType": "fetch",
+        "duration": 49.200000047683716,
+        "encodedBodySize": 2491,
+        "transferSize": 2791
+      },
+      {
+        "name": "http://localhost:3000/wishlist?_rsc=10lk3",
+        "initiatorType": "fetch",
+        "duration": 62.200000047683716,
+        "encodedBodySize": 2633,
+        "transferSize": 2933
+      },
+      {
+        "name": "http://localhost:3000/login?_rsc=10lk3",
+        "initiatorType": "fetch",
+        "duration": 102,
+        "encodedBodySize": 2172,
+        "transferSize": 2472
+      },
+      {
+        "name": "http://localhost:3000/shop?_rsc=10lk3",
+        "initiatorType": "fetch",
+        "duration": 111.20000004768372,
+        "encodedBodySize": 2687,
+        "transferSize": 2987
+      },
+      {
+        "name": "http://localhost:3000/shop/dates-sweets?_rsc=10lk3",
+        "initiatorType": "fetch",
+        "duration": 271.10000014305115,
+        "encodedBodySize": 1254,
+        "transferSize": 1554
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/(storefront)/store/page-34c957a499422c1c.js",
+        "initiatorType": "script",
+        "duration": 74.79999995231628,
+        "encodedBodySize": 5528,
+        "transferSize": 5828
+      },
+      {
+        "name": "http://localhost:3000/privacy?_rsc=10lk3",
+        "initiatorType": "fetch",
+        "duration": 55.799999952316284,
+        "encodedBodySize": 2509,
+        "transferSize": 2809
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/6149-22b92a4677fb6ced.js",
+        "initiatorType": "script",
+        "duration": 61.80000019073486,
+        "encodedBodySize": 3694,
+        "transferSize": 3994
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/(storefront)/wishlist/page-b16bfdc3f3c81c41.js",
+        "initiatorType": "script",
+        "duration": 60.90000009536743,
+        "encodedBodySize": 4051,
+        "transferSize": 4351
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/9343-8b3d8a293c6d8b89.js",
+        "initiatorType": "script",
+        "duration": 168.09999990463257,
+        "encodedBodySize": 8961,
+        "transferSize": 9261
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/5866-85d3470f571fb5b4.js",
+        "initiatorType": "script",
+        "duration": 111.90000009536743,
+        "encodedBodySize": 13494,
+        "transferSize": 13794
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/login/page-90dbc9c2ec9c9130.js",
+        "initiatorType": "script",
+        "duration": 133.5,
+        "encodedBodySize": 3716,
+        "transferSize": 4016
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/9708-adb074e6012d11d3.js",
+        "initiatorType": "script",
+        "duration": 169.40000009536743,
+        "encodedBodySize": 5266,
+        "transferSize": 5566
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/(storefront)/shop/page-31c0c78a4b650010.js",
+        "initiatorType": "script",
+        "duration": 171.19999980926514,
+        "encodedBodySize": 4746,
+        "transferSize": 5046
+      },
+      {
+        "name": "http://localhost:3000/_next/static/chunks/app/(storefront)/privacy/page-8f6b9123ff00fefa.js",
+        "initiatorType": "script",
+        "duration": 153.40000009536743,
+        "encodedBodySize": 693,
+        "transferSize": 993
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2FVIBIO-LOGO.png&w=256&q=75",
+        "complete": true,
+        "naturalWidth": 184
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1544787219-7f47ccb76574%3Fw%3D800&w=96&q=75",
+        "complete": true,
+        "naturalWidth": 88
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2FHeroImg.png&w=640&q=75",
+        "complete": true,
+        "naturalWidth": 559
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567894340315-735d7c361db0%3Fw%3D800&w=256&q=75",
+        "complete": true,
+        "naturalWidth": 160
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1558642452-9d2a7deb7f62%3Fw%3D800&w=256&q=75",
+        "complete": true,
+        "naturalWidth": 160
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567894340315-735d7c361db0%3Fw%3D800&w=640&q=75",
+        "complete": true,
+        "naturalWidth": 604
+      }
+    ]
+  },
+  "requests": [
+    "/api/auth/session",
+    "/api/categories",
+    "/api/auth/session",
+    "/api/products/hero",
+    "/api/products/featured?limit=4",
+    "/api/cart",
+    "/api/products?page=1&limit=12&sort=newest",
+    "/api/auth/session",
+    "/api/cart"
+  ],
+  "failures": [],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

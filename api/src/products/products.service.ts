@@ -5,6 +5,7 @@ import { Cache } from 'cache-manager';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../common/prisma/prisma.service';
 import { CreateProductDto, CreateVariantDto } from './dto/create-product.dto';
+import { heroProductSelect, selectHeroProducts } from './hero-products';
 
 @Injectable()
 export class ProductsService {
@@ -101,10 +102,20 @@ export class ProductsService {
     return result;
   }
 
-  async findFeatured() {
+  async findHero() {
+    const products = await this.prisma.product.findMany({
+      where: { isActive: true, deletedAt: null },
+      orderBy: this.getSortOrder('newest'),
+      take: 100,
+      select: heroProductSelect,
+    });
+    return { products: selectHeroProducts(products) };
+  }
+
+  async findFeatured(limit = 8) {
     return this.prisma.product.findMany({
       where: { isFeatured: true, isActive: true, deletedAt: null },
-      take: 8,
+      take: limit,
       include: {
         category: { select: { name: true, name_ar: true, slug: true } },
         variants: { orderBy: { price: 'asc' } },

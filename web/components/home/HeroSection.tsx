@@ -1,15 +1,26 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Image from '@/components/common/OptimizedImage';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { categoriesApi, productsApi } from '@/lib/api';
+import { productsApi } from '@/lib/api';
+import { usePublicCategories } from '@/hooks/usePublicCategories';
+import { localizeApiData } from '@/lib/i18n/localized';
 import { categoriesWithProducts } from '@/lib/categoryUtils';
-import type { Category, Product } from '@/types';
+import type { Category } from '@/types';
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+
+const desktopMedia = '(min-width: 1024px)';
+const subscribeViewport = (notify: () => void) => {
+  const media = window.matchMedia(desktopMedia);
+  media.addEventListener('change', notify);
+  return () => media.removeEventListener('change', notify);
+};
+const desktopSnapshot = () => window.matchMedia(desktopMedia).matches;
+const serverViewport = (): boolean | null => null;
 
 /* ─────────────────────────────────────────────────────────────
    RIGHT PANEL CATEGORY DATA
@@ -19,26 +30,25 @@ import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
    HERO SECTION
 ───────────────────────────────────────────────────────────── */
 export default function HeroSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isDesktop = useSyncExternalStore<boolean | null>(subscribeViewport, desktopSnapshot, serverViewport);
+  const heroArtRef = useRef<HTMLElement>(null);
+  const heroArtVisible = useInView(heroArtRef);
+  const reducedMotion = useReducedMotion();
   const {
     data: categories,
     isLoading: categoriesLoading,
     isError: categoriesError,
-  } = useQuery<Category[]>({
-    queryKey: ['categories'],
-    queryFn: categoriesApi.list,
-    staleTime: 0,
-    refetchOnWindowFocus: true,
-    refetchInterval: 60_000,
-  });
+  } = usePublicCategories();
   const {
     data: productsData,
     isLoading: productsLoading,
     isError: productsError,
   } = useQuery({
     queryKey: ['hero-products'],
-    queryFn: () => productsApi.list({ page: 1, limit: 100 }),
+    queryFn: productsApi.hero,
     staleTime: 60_000,
+    select: data => localizeApiData(data, i18n.resolvedLanguage),
   });
   const [slideIndex, setSlideIndex] = useState(0);
   const [activeCat, setActiveCat] = useState('');
@@ -47,9 +57,9 @@ export default function HeroSection() {
     const products = productsData?.products || [];
 
     return products
-      .filter((item: Product) => item.images?.[0])
+      .filter((item) => item.images?.[0])
       .slice(0, 3)
-      .map((item: Product, index: number) => ({
+      .map((item, index: number) => ({
         id: item.id,
         tags: item.comparePrice
           ? [t('hero.tags.sale')]
@@ -78,7 +88,7 @@ export default function HeroSection() {
 
     return flattenCategories(allCategories)
       .map((item) => {
-        const categoryProducts = products.filter((product: Product) => product.categoryId === item.id);
+        const categoryProducts = products.filter((product) => product.categoryId === item.id);
         const priceProduct = categoryProducts[0];
         const representative = categoryProducts.find((product) => product.images?.[0]);
         const images = [item.image, representative?.images?.[0]]
@@ -119,6 +129,7 @@ export default function HeroSection() {
 
   return (
     <section
+      ref={heroArtRef}
       className="relative w-full pt-[68px] overflow-hidden"
       style={{
         background:
@@ -141,7 +152,7 @@ export default function HeroSection() {
       />
 
       <div className="relative z-[3] max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8 ">
-        <div className="lg:hidden py-6 sm:py-8">
+        {isDesktop !== true && (<div className="lg:hidden py-6 sm:py-8">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -246,9 +257,9 @@ export default function HeroSection() {
               </motion.div>
             </div>
           </motion.div>
-        </div>
+        </div>)}
 
-        <div className="hidden lg:grid lg:grid-cols-[1fr_1.1fr_0.9fr] lg:min-h-[85vh]">
+        {isDesktop !== false && (<div className="hidden lg:grid lg:grid-cols-[1fr_1.1fr_0.9fr] lg:min-h-[85vh]">
 
           {/* ═══════════════════════════════════════════
               LEFT COLUMN
@@ -635,11 +646,13 @@ export default function HeroSection() {
             {/* Hero product — organic matcha */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -14, 0] }}
+              animate={{ opacity: 1, scale: 1, y: heroArtVisible && !reducedMotion ? [0, -14, 0] : 0 }}
               transition={{
                 opacity: { duration: 0.9, delay: 0.3 },
                 scale: { duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] },
-                y: { delay: 1.2, duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
+                y: heroArtVisible && !reducedMotion
+                  ? { delay: 1.2, duration: 5.2, repeat: Infinity, ease: 'easeInOut' }
+                  : { duration: 0 },
               }}
               style={{
                 position: 'relative',
@@ -891,7 +904,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-        </div>
+        </div>)}
       </div>
     </section>
   );

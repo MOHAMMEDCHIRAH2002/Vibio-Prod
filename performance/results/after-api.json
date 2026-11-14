@@ -1,0 +1,114 @@
+{
+  "baseURL": "http://localhost:3001",
+  "measuredAt": "2026-11-14T19:26:17.922Z",
+  "results": {
+    "/api/categories": {
+      "firstMs": 153.19,
+      "medianMs": 7.41,
+      "minMs": 6.5,
+      "maxMs": 11.16,
+      "bytes": 1795,
+      "count": 5,
+      "samplesMs": [
+        153.19,
+        8.68,
+        9.31,
+        6.58,
+        11.16,
+        6.99,
+        7.41,
+        6.5
+      ]
+    },
+    "/api/products?page=1&limit=100": {
+      "firstMs": 23.18,
+      "medianMs": 22.03,
+      "minMs": 16.63,
+      "maxMs": 30.75,
+      "bytes": 14059,
+      "count": 10,
+      "samplesMs": [
+        23.18,
+        19.33,
+        16.63,
+        17.33,
+        30.75,
+        22.28,
+        22.03,
+        22.95
+      ]
+    },
+    "/api/products/featured": {
+      "firstMs": 27.36,
+      "medianMs": 14.04,
+      "minMs": 12.86,
+      "maxMs": 15.99,
+      "bytes": 9592,
+      "count": 6,
+      "samplesMs": [
+        27.36,
+        12.86,
+        15.99,
+        13.11,
+        14.04,
+        13.05,
+        15.94,
+        14.57
+      ]
+    },
+    "/api/products?page=1&limit=12": {
+      "firstMs": 25.46,
+      "medianMs": 18.34,
+      "minMs": 14.08,
+      "maxMs": 23.41,
+      "bytes": 14058,
+      "count": 10,
+      "samplesMs": [
+        25.46,
+        23.41,
+        18.44,
+        14.62,
+        19.93,
+        14.08,
+        18.34,
+        17.59
+      ]
+    },
+    "/api/products/hero": {
+      "firstMs": 12.09,
+      "medianMs": 10.17,
+      "minMs": 7.86,
+      "maxMs": 22.33,
+      "bytes": 3785,
+      "count": 5,
+      "samplesMs": [
+        12.09,
+        22.33,
+        10.9,
+        10.11,
+        9.27,
+        10.17,
+        7.86,
+        10.39
+      ]
+    },
+    "/api/products/featured?limit=4": {
+      "firstMs": 9.07,
+      "medianMs": 10.68,
+      "minMs": 8.36,
+      "maxMs": 12.56,
+      "bytes": 6753,
+      "count": 4,
+      "samplesMs": [
+        9.07,
+        12.56,
+        10.68,
+        8.36,
+        11.28,
+        11.01,
+        10.25,
+        10.22
+      ]
+    }
+  }
+}

@@ -17,6 +17,7 @@ import type {
 } from '@/types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+type ApiRequestConfig = AxiosRequestConfig & { skipLocalization?: boolean; publicRequest?: boolean };
 const SESSION_REFRESH_SKEW_MS = 60 * 1000; // refresh if token expires within 60 s
 
 type SessionLike = Awaited<ReturnType<typeof getSession>>;
@@ -89,7 +90,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.request.use(async (config) => {
   // Do not block the request on a session fetch when possible.
   // Prefer the cached session token; only await an inflight session if one already exists.
-  if (typeof window === 'undefined') return config;
+  if (typeof window === 'undefined' || (config as ApiRequestConfig).publicRequest) return config;
 
   if (cachedSession?.accessToken) {
     config.headers = config.headers ?? {};
@@ -129,7 +130,8 @@ api.interceptors.response.use(
   (res) => {
     const isAdminRoute =
       typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
-    return isAdminRoute ? res.data : localizeApiData(res.data, i18n.resolvedLanguage);
+    return isAdminRoute || (res.config as ApiRequestConfig).skipLocalization
+      ? res.data : localizeApiData(res.data, i18n.resolvedLanguage);
   },
   async (error: AxiosError) => {
     const status = error.response?.status;
@@ -185,13 +187,15 @@ api.interceptors.response.use(
 );
 
 // The response interceptor unwraps `res.data`, so each method returns the payload directly.
-const request = <T>(config: AxiosRequestConfig): Promise<T> =>
+const request = <T>(config: ApiRequestConfig): Promise<T> =>
   api.request<T, T>(config);
 
 // Products
 export const productsApi = {
+  hero: () => request<{ products: import('@/types').HeroProduct[] }>({ method: 'GET', url: '/products/hero', skipLocalization: true, publicRequest: true }),
+  featuredCards: () => request<Product[]>({ method: 'GET', url: '/products/featured', params: { limit: 4 }, skipLocalization: true, publicRequest: true }),
   list: (params?: Record<string, any>) =>
-    request<ProductListResponse>({ method: 'GET', url: '/products', params }),
+    request<ProductListResponse>({ method: 'GET', url: '/products', params, publicRequest: !params?.admin }),
   featured: () => request<Product[]>({ method: 'GET', url: '/products/featured' }),
   bySlug: (slug: string) => request<Product>({ method: 'GET', url: `/products/${slug}` }),
   getById: (id: string) => request<Product>({ method: 'GET', url: `/products/by-id/${id}` }),
@@ -217,6 +221,7 @@ export const productsApi = {
 
 // Categories
 export const categoriesApi = {
+  listPublic: () => request<Category[]>({ method: 'GET', url: '/categories', skipLocalization: true, publicRequest: true }),
   list: () => request<Category[]>({ method: 'GET', url: '/categories' }),
   bySlug: (slug: string) => request<Category>({ method: 'GET', url: `/categories/${slug}` }),
   create: (data: any) => request<Category>({ method: 'POST', url: '/categories', data }),

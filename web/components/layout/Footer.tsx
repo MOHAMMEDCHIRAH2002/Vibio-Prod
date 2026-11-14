@@ -1,10 +1,10 @@
 'use client';
 
+import { usePublicCategories } from '@/hooks/usePublicCategories';
+
 import Link from 'next/link';
-import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
-import { categoriesApi } from '@/lib/api';
 import { socialLinks, storeConfig } from '@/lib/storeConfig';
 import { categoriesWithProducts } from '@/lib/categoryUtils';
 import type { Category } from '@/types';
@@ -44,13 +44,7 @@ const legalLinks = [
 
 export default function Footer() {
   const { t } = useTranslation();
-  const { data: categories } = useQuery({
-    queryKey: ['categories'],
-    queryFn: categoriesApi.list,
-    staleTime: 0,
-    refetchOnWindowFocus: true,
-    refetchInterval: 60_000,
-  });
+  const { data: categories } = usePublicCategories();
   const shopLinks = categoriesWithProducts((categories ?? []) as Category[]).flatMap((category) =>
       [category, ...(category.children ?? [])].map((item) => ({
         href: `/shop/${encodeURIComponent(item.slug)}`,

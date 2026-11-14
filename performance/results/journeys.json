@@ -1,0 +1,38 @@
+{
+  "results": [
+    {
+      "name": "Homepage catalog and category previews render",
+      "passed": true
+    },
+    {
+      "name": "Below-fold reveal and scroll-progress animations remain active",
+      "passed": true
+    },
+    {
+      "name": "Lazy cart opens, closes with exit animation, and reopens",
+      "passed": true
+    },
+    {
+      "name": "Lazy search opens, queries products, and closes",
+      "passed": true
+    },
+    {
+      "name": "Arabic/French switching preserves direction and product content",
+      "passed": true
+    },
+    {
+      "name": "Shop and product detail render after navigation",
+      "passed": true
+    },
+    {
+      "name": "Checkout and admin retain authentication redirects",
+      "passed": true
+    },
+    {
+      "name": "Registration remains stable when session loading finishes",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "note": "No orders, registrations, notifications, or authenticated-user mutations submitted."
+}

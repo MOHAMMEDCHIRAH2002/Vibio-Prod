@@ -52,8 +52,14 @@ export class ProductsController {
   }
 
   @Get('featured')
-  findFeatured() {
-    return this.products.findFeatured();
+  findFeatured(@Query('limit') limit?: string) {
+    const requested = Number(limit);
+    return this.products.findFeatured(Number.isInteger(requested) && requested > 0 ? Math.min(requested, 8) : 8);
+  }
+
+  @Get('hero')
+  findHero() {
+    return this.products.findHero();
   }
 
   @Get('by-id/:id')
