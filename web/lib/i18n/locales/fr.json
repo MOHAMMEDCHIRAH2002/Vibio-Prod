@@ -1,4 +1,18 @@
 {
+  "catalogue": {
+    "title": "Catalogue Excel",
+    "intro": "Importez vos produits et variantes, exportez le catalogue ou actualisez les stocks et prix avec Excel.",
+    "fullTemplate": "Modèle catalogue .xlsx", "stockTemplate": "Modèle stock .xlsx", "export": "Exporter le catalogue", "exportStock": "Exporter les stocks",
+    "import": "Importer un fichier", "rules": "Une ligne par variante. Les cellules vides conservent les données existantes. Maximum : 10 Mo / 10 000 lignes. Consultez les instructions du modèle.",
+    "mode": "Mode d’import", "fullMode": "Catalogue complet", "stockMode": "Stock et prix uniquement", "file": "Fichier Excel (.xlsx)", "fileError": "Choisissez un fichier .xlsx de 10 Mo maximum.",
+    "stockNotice": "Ce mode modifie uniquement les stocks, prix des variantes et prix comparés des produits existants. Les noms, images, catégories et attributs restent inchangés.",
+    "preview": "Vérifier et prévisualiser", "working": "Traitement en cours… Patientez sans fermer cette page.", "previewTitle": "Aperçu — aucune modification enregistrée", "report": "Rapport d’import",
+    "created": "Produits créés / à créer", "updated": "Produits mis à jour / à modifier", "skipped": "Produits inchangés", "failed": "Produits en erreur",
+    "counting": "Les compteurs concernent les produits. Les numéros de ligne correspondent au fichier Excel et incluent toutes les variantes du produit.",
+    "previewNotice": "Aperçu valable jusqu’à :", "confirmText": "J’ai vérifié les changements. Je confirme l’import des produits valides ; les produits en erreur seront ignorés en entier.", "confirm": "Confirmer et importer", "downloadReport": "Télécharger le rapport",
+    "filter": "Afficher", "all": "Tous les résultats", "lines": "Lignes", "status": "Résultat", "details": "Détails / erreurs", "changes": "Voir les changements", "stock": "Stock", "price": "Prix", "categories": "Catégorie",
+    "fields": { "name": "Nom", "name_ar": "Nom AR", "slug": "URL produit", "description": "Description", "description_ar": "Description AR", "shortDesc": "Description courte", "shortDesc_ar": "Description courte AR", "basePrice": "Prix produit", "comparePrice": "Prix comparé", "weight": "Poids (g)", "isActive": "Actif", "isFeatured": "Mis en avant", "images": "Images", "metaTitle": "Titre SEO", "metaTitle_ar": "Titre SEO AR", "metaDesc": "Description SEO", "metaDesc_ar": "Description SEO AR" }
+  },
   "loyalty": {
     "useTitle": "Utiliser mes points",
     "pointsAvailable": "{{points}} points disponibles",

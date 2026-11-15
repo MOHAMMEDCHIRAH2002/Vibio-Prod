@@ -71,6 +71,7 @@ export default function AdminProductsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <Link href="/admin/products/catalogue" className="admin-btn-secondary">{t('catalogue.title')}</Link>
             <div className="admin-chip">{t('admin.productsPage.totalProducts', { count: total })}</div>
             <Link href="/admin/products/new" className="admin-btn-primary">
               <Plus className="h-4 w-4" />

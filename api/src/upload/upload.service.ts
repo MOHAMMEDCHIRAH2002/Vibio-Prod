@@ -30,4 +30,14 @@ export class UploadService {
   async deleteFile(publicId: string): Promise<void> {
     await cloudinary.uploader.destroy(publicId);
   }
+
+  // Deterministic public IDs make repeated Excel imports reuse the same asset.
+  // Fetching is delegated to Cloudinary; the API never fetches arbitrary URLs.
+  async uploadCatalogueUrl(url: string, publicId: string): Promise<void> {
+    await cloudinary.uploader.upload(url, {
+      public_id: publicId, resource_type: 'image', overwrite: false,
+      quality: 'auto', fetch_format: 'auto', timeout: 15000,
+      allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif'],
+    });
+  }
 }

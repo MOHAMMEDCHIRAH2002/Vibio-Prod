@@ -1,0 +1,86 @@
+{
+  "isolatedDatabase": "127.0.0.1:55439/vibio_catalogue_test",
+  "tests": [
+    {
+      "name": "Admin authentication and role protect preview/export/import/templates",
+      "pass": true
+    },
+    {
+      "name": "Preview performs no writes and shows one product / two variants",
+      "pass": true
+    },
+    {
+      "name": "Full import creates hierarchy, tags, translations, images and both variants",
+      "pass": true
+    },
+    {
+      "name": "Same workbook reimport is idempotent and creates no duplicates",
+      "pass": true
+    },
+    {
+      "name": "Export includes inactive products, actual DB stock, IDs, all variants and fields",
+      "pass": true
+    },
+    {
+      "name": "Export → edit → reimport updates current stock/prices and preserves IDs/order links",
+      "pass": true
+    },
+    {
+      "name": "Stock mode ignores even invalid metadata/images and preserves unmentioned variants",
+      "pass": true
+    },
+    {
+      "name": "Blank cells preserve metadata, SKU, stock and images",
+      "pass": true
+    },
+    {
+      "name": "Duplicate SKU and duplicate target through different IDs reject the whole product",
+      "pass": true
+    },
+    {
+      "name": "Validation detects negative/fractional stock, malformed images, formulas and unknown columns",
+      "pass": true
+    },
+    {
+      "name": "No missing variants are created in stock mode; unknown/deleted IDs are errors",
+      "pass": true
+    },
+    {
+      "name": "Changed file, user, mode and tampered/expired confirmations cannot apply",
+      "pass": true
+    },
+    {
+      "name": "Stock change after preview rejects confirmation without overwriting a sale",
+      "pass": true
+    },
+    {
+      "name": "Valid and invalid products produce independent created/failed results",
+      "pass": true
+    },
+    {
+      "name": "Soft-deleted products cannot be recreated by their SKU",
+      "pass": true
+    },
+    {
+      "name": "External image transfer is deferred until confirmation and idempotent (Cloudinary mocked)",
+      "pass": true
+    },
+    {
+      "name": "A failed product transaction rolls back its new category and preserves existing catalogue",
+      "pass": true
+    },
+    {
+      "name": "A stock write between confirmation validation and commit is not overwritten",
+      "pass": true
+    },
+    {
+      "name": "Name-derived slug collisions cannot silently merge products; explicit SKU matching keeps the existing URL",
+      "pass": true
+    },
+    {
+      "name": "Both real templates contain instructions/examples and a blank data sheet",
+      "pass": true
+    }
+  ],
+  "passed": 20
+}

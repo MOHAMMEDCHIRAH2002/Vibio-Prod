@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "name": "Admin feature route renders under the existing dashboard",
+      "pass": true
+    },
+    {
+      "name": "Real download: VIBIO_Catalogue_Template.xlsx",
+      "pass": true
+    },
+    {
+      "name": "Real download: VIBIO_Stock_Update_Template.xlsx",
+      "pass": true
+    },
+    {
+      "name": "Catalogue export download contains real variant rows",
+      "pass": true
+    },
+    {
+      "name": "Preview requires explicit confirmation",
+      "pass": true
+    },
+    {
+      "name": "Preview shows stock/price changes",
+      "pass": true
+    },
+    {
+      "name": "Confirmation returns downloadable updated-product report",
+      "pass": true
+    },
+    {
+      "name": "Export after UI import contains updated DB stock/price",
+      "pass": true
+    },
+    {
+      "name": "Same file is unchanged on a fresh preview",
+      "pass": true
+    },
+    {
+      "name": "Duplicate errors are visible and cannot be confirmed",
+      "pass": true
+    },
+    {
+      "name": "Mobile page has no document horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Arabic admin UI and RTL direction work",
+      "pass": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "isolatedApi": "127.0.0.1:3005"
+}

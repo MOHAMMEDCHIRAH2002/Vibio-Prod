@@ -315,7 +315,7 @@ export class ProductsService {
     }
   }
 
-  private async invalidateProductCaches(...slugs: string[]) {
+  async invalidateProductCaches(...slugs: string[]) {
     try {
       await Promise.all([
         this.cache.del('categories:all'),
