@@ -1,0 +1,2142 @@
+[
+  {
+    "w": 1440,
+    "closed": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 64,
+            "y": 47.109375,
+            "width": 94.6875,
+            "height": 43.765625,
+            "top": 47.109375,
+            "right": 158.6875,
+            "bottom": 90.875,
+            "left": 64
+          }
+        },
+        {
+          "label": "Trouvez votre rituel",
+          "rect": {
+            "x": 170.6875,
+            "y": 46,
+            "width": 180,
+            "height": 46,
+            "top": 46,
+            "right": 350.6875,
+            "bottom": 92,
+            "left": 170.6875
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 648,
+            "y": 45,
+            "width": 144,
+            "height": 48,
+            "top": 45,
+            "right": 792,
+            "bottom": 93,
+            "left": 648
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 863.0625,
+            "y": 49,
+            "width": 181.1875,
+            "height": 40,
+            "top": 49,
+            "right": 1044.25,
+            "bottom": 89,
+            "left": 863.0625
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 1059.25,
+            "y": 56.75,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 56.75,
+            "right": 1092.96875,
+            "bottom": 81.25,
+            "left": 1059.25
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 1094.96875,
+            "y": 56.75,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 56.75,
+            "right": 1135.9375,
+            "bottom": 81.25,
+            "left": 1094.96875
+          }
+        },
+        {
+          "label": "Favoris",
+          "rect": {
+            "x": 1150.9375,
+            "y": 47.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 47.40625,
+            "right": 1194.125,
+            "bottom": 90.59375,
+            "left": 1150.9375
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 1206.125,
+            "y": 47.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 47.40625,
+            "right": 1249.3125,
+            "bottom": 90.59375,
+            "left": 1206.125
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 1261.3125,
+            "y": 45,
+            "width": 114.6875,
+            "height": 48,
+            "top": 45,
+            "right": 1376,
+            "bottom": 93,
+            "left": 1261.3125
+          }
+        }
+      ]
+    },
+    "open": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 64,
+            "y": 46.109375,
+            "width": 94.6875,
+            "height": 43.765625,
+            "top": 46.109375,
+            "right": 158.6875,
+            "bottom": 89.875,
+            "left": 64
+          }
+        },
+        {
+          "label": "Trouvez votre rituel",
+          "rect": {
+            "x": 170.6875,
+            "y": 46,
+            "width": 180,
+            "height": 46,
+            "top": 46,
+            "right": 350.6875,
+            "bottom": 92,
+            "left": 170.6875
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 648,
+            "y": 45,
+            "width": 144,
+            "height": 48,
+            "top": 45,
+            "right": 792,
+            "bottom": 93,
+            "left": 648
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 863.0625,
+            "y": 49,
+            "width": 181.1875,
+            "height": 40,
+            "top": 49,
+            "right": 1044.25,
+            "bottom": 89,
+            "left": 863.0625
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 1059.25,
+            "y": 56.75,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 56.75,
+            "right": 1092.96875,
+            "bottom": 81.25,
+            "left": 1059.25
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 1094.96875,
+            "y": 56.75,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 56.75,
+            "right": 1135.9375,
+            "bottom": 81.25,
+            "left": 1094.96875
+          }
+        },
+        {
+          "label": "Favoris",
+          "rect": {
+            "x": 1150.9375,
+            "y": 47.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 47.40625,
+            "right": 1194.125,
+            "bottom": 90.59375,
+            "left": 1150.9375
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 1206.125,
+            "y": 47.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 47.40625,
+            "right": 1249.3125,
+            "bottom": 90.59375,
+            "left": 1206.125
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 1261.3125,
+            "y": 45,
+            "width": 114.6875,
+            "height": 48,
+            "top": 45,
+            "right": 1376,
+            "bottom": 93,
+            "left": 1261.3125
+          }
+        },
+        {
+          "label": "Boutique",
+          "rect": {
+            "x": 64,
+            "y": 126,
+            "width": 364,
+            "height": 49.796875,
+            "top": 126,
+            "right": 428,
+            "bottom": 175.796875,
+            "left": 64
+          }
+        },
+        {
+          "label": "Journal",
+          "rect": {
+            "x": 436,
+            "y": 126,
+            "width": 364,
+            "height": 49.796875,
+            "top": 126,
+            "right": 800,
+            "bottom": 175.796875,
+            "left": 436
+          }
+        },
+        {
+          "label": "À propos",
+          "rect": {
+            "x": 64,
+            "y": 183.796875,
+            "width": 364,
+            "height": 49.796875,
+            "top": 183.796875,
+            "right": 428,
+            "bottom": 233.59375,
+            "left": 64
+          }
+        },
+        {
+          "label": "Contact",
+          "rect": {
+            "x": 436,
+            "y": 183.796875,
+            "width": 364,
+            "height": 49.796875,
+            "top": 183.796875,
+            "right": 800,
+            "bottom": 233.59375,
+            "left": 436
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 64,
+            "y": 241.59375,
+            "width": 364,
+            "height": 49.796875,
+            "top": 241.59375,
+            "right": 428,
+            "bottom": 291.390625,
+            "left": 64
+          }
+        },
+        {
+          "label": "Dates & Sweet Treats",
+          "rect": {
+            "x": 436,
+            "y": 241.59375,
+            "width": 364,
+            "height": 49.796875,
+            "top": 241.59375,
+            "right": 800,
+            "bottom": 291.390625,
+            "left": 436
+          }
+        },
+        {
+          "label": "Gourmet Chocolates",
+          "rect": {
+            "x": 64,
+            "y": 299.390625,
+            "width": 364,
+            "height": 49.796875,
+            "top": 299.390625,
+            "right": 428,
+            "bottom": 349.1875,
+            "left": 64
+          }
+        },
+        {
+          "label": "Coffee & Tea",
+          "rect": {
+            "x": 436,
+            "y": 299.390625,
+            "width": 364,
+            "height": 49.796875,
+            "top": 299.390625,
+            "right": 800,
+            "bottom": 349.1875,
+            "left": 436
+          }
+        },
+        {
+          "label": "Herbal Infusions",
+          "rect": {
+            "x": 64,
+            "y": 357.1875,
+            "width": 364,
+            "height": 49.8125,
+            "top": 357.1875,
+            "right": 428,
+            "bottom": 407,
+            "left": 64
+          }
+        },
+        {
+          "label": "Natural Beauty",
+          "rect": {
+            "x": 436,
+            "y": 357.1875,
+            "width": 364,
+            "height": 49.8125,
+            "top": 357.1875,
+            "right": 800,
+            "bottom": 407,
+            "left": 436
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 853,
+            "y": 280,
+            "width": 229.578125,
+            "height": 44,
+            "top": 280,
+            "right": 1082.578125,
+            "bottom": 324,
+            "left": 853
+          }
+        },
+        {
+          "label": "Rechercher",
+          "rect": {
+            "x": 1094.578125,
+            "y": 278,
+            "width": 148.875,
+            "height": 48,
+            "top": 278,
+            "right": 1243.453125,
+            "bottom": 326,
+            "left": 1094.578125
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 853,
+            "y": 338,
+            "width": 114.6875,
+            "height": 48,
+            "top": 338,
+            "right": 967.6875,
+            "bottom": 386,
+            "left": 853
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 982.6875,
+            "y": 349.75,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 349.75,
+            "right": 1016.40625,
+            "bottom": 374.25,
+            "left": 982.6875
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 1018.40625,
+            "y": 349.75,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 349.75,
+            "right": 1059.375,
+            "bottom": 374.25,
+            "left": 1018.40625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "w": 1024,
+    "closed": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 48,
+            "y": 55.109375,
+            "width": 94.6875,
+            "height": 43.765625,
+            "top": 55.109375,
+            "right": 142.6875,
+            "bottom": 98.875,
+            "left": 48
+          }
+        },
+        {
+          "label": "Trouvez votre rituel",
+          "rect": {
+            "x": 154.6875,
+            "y": 45,
+            "width": 130,
+            "height": 66,
+            "top": 45,
+            "right": 284.6875,
+            "bottom": 111,
+            "left": 154.6875
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 448,
+            "y": 54,
+            "width": 128,
+            "height": 48,
+            "top": 54,
+            "right": 576,
+            "bottom": 102,
+            "left": 448
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 606.25,
+            "y": 59,
+            "width": 38,
+            "height": 38,
+            "top": 59,
+            "right": 644.25,
+            "bottom": 97,
+            "left": 606.25
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 659.25,
+            "y": 65.75,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 65.75,
+            "right": 692.96875,
+            "bottom": 90.25,
+            "left": 659.25
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 694.96875,
+            "y": 65.75,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 65.75,
+            "right": 735.9375,
+            "bottom": 90.25,
+            "left": 694.96875
+          }
+        },
+        {
+          "label": "Favoris",
+          "rect": {
+            "x": 750.9375,
+            "y": 56.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 56.40625,
+            "right": 794.125,
+            "bottom": 99.59375,
+            "left": 750.9375
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 806.125,
+            "y": 56.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 56.40625,
+            "right": 849.3125,
+            "bottom": 99.59375,
+            "left": 806.125
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 861.3125,
+            "y": 54,
+            "width": 114.6875,
+            "height": 48,
+            "top": 54,
+            "right": 976,
+            "bottom": 102,
+            "left": 861.3125
+          }
+        }
+      ]
+    },
+    "open": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 48,
+            "y": 55.109375,
+            "width": 94.6875,
+            "height": 43.765625,
+            "top": 55.109375,
+            "right": 142.6875,
+            "bottom": 98.875,
+            "left": 48
+          }
+        },
+        {
+          "label": "Trouvez votre rituel",
+          "rect": {
+            "x": 154.6875,
+            "y": 45,
+            "width": 130,
+            "height": 66,
+            "top": 45,
+            "right": 284.6875,
+            "bottom": 111,
+            "left": 154.6875
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 448,
+            "y": 54,
+            "width": 128,
+            "height": 48,
+            "top": 54,
+            "right": 576,
+            "bottom": 102,
+            "left": 448
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 606.25,
+            "y": 59,
+            "width": 38,
+            "height": 38,
+            "top": 59,
+            "right": 644.25,
+            "bottom": 97,
+            "left": 606.25
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 659.25,
+            "y": 65.75,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 65.75,
+            "right": 692.96875,
+            "bottom": 90.25,
+            "left": 659.25
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 694.96875,
+            "y": 65.75,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 65.75,
+            "right": 735.9375,
+            "bottom": 90.25,
+            "left": 694.96875
+          }
+        },
+        {
+          "label": "Favoris",
+          "rect": {
+            "x": 750.9375,
+            "y": 56.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 56.40625,
+            "right": 794.125,
+            "bottom": 99.59375,
+            "left": 750.9375
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 806.125,
+            "y": 56.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 56.40625,
+            "right": 849.3125,
+            "bottom": 99.59375,
+            "left": 806.125
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 861.3125,
+            "y": 54,
+            "width": 114.6875,
+            "height": 48,
+            "top": 54,
+            "right": 976,
+            "bottom": 102,
+            "left": 861.3125
+          }
+        },
+        {
+          "label": "Boutique",
+          "rect": {
+            "x": 48,
+            "y": 144,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 144,
+            "right": 301.59375,
+            "bottom": 201.5,
+            "left": 48
+          }
+        },
+        {
+          "label": "Journal",
+          "rect": {
+            "x": 309.59375,
+            "y": 144,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 144,
+            "right": 563.1875,
+            "bottom": 201.5,
+            "left": 309.59375
+          }
+        },
+        {
+          "label": "À propos",
+          "rect": {
+            "x": 48,
+            "y": 209.5,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 209.5,
+            "right": 301.59375,
+            "bottom": 267,
+            "left": 48
+          }
+        },
+        {
+          "label": "Contact",
+          "rect": {
+            "x": 309.59375,
+            "y": 209.5,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 209.5,
+            "right": 563.1875,
+            "bottom": 267,
+            "left": 309.59375
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 48,
+            "y": 275,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 275,
+            "right": 301.59375,
+            "bottom": 332.5,
+            "left": 48
+          }
+        },
+        {
+          "label": "Dates & Sweet Treats",
+          "rect": {
+            "x": 309.59375,
+            "y": 275,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 275,
+            "right": 563.1875,
+            "bottom": 332.5,
+            "left": 309.59375
+          }
+        },
+        {
+          "label": "Gourmet Chocolates",
+          "rect": {
+            "x": 48,
+            "y": 340.5,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 340.5,
+            "right": 301.59375,
+            "bottom": 398,
+            "left": 48
+          }
+        },
+        {
+          "label": "Coffee & Tea",
+          "rect": {
+            "x": 309.59375,
+            "y": 340.5,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 340.5,
+            "right": 563.1875,
+            "bottom": 398,
+            "left": 309.59375
+          }
+        },
+        {
+          "label": "Herbal Infusions",
+          "rect": {
+            "x": 48,
+            "y": 406,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 406,
+            "right": 301.59375,
+            "bottom": 463.5,
+            "left": 48
+          }
+        },
+        {
+          "label": "Natural Beauty",
+          "rect": {
+            "x": 309.59375,
+            "y": 406,
+            "width": 253.59375,
+            "height": 57.5,
+            "top": 406,
+            "right": 563.1875,
+            "bottom": 463.5,
+            "left": 309.59375
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 616.1875,
+            "y": 296,
+            "width": 229.578125,
+            "height": 44,
+            "top": 296,
+            "right": 845.765625,
+            "bottom": 340,
+            "left": 616.1875
+          }
+        },
+        {
+          "label": "Rechercher",
+          "rect": {
+            "x": 616.1875,
+            "y": 352,
+            "width": 148.875,
+            "height": 48,
+            "top": 352,
+            "right": 765.0625,
+            "bottom": 400,
+            "left": 616.1875
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 777.0625,
+            "y": 352,
+            "width": 114.6875,
+            "height": 48,
+            "top": 352,
+            "right": 891.75,
+            "bottom": 400,
+            "left": 777.0625
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 619.1875,
+            "y": 415,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 415,
+            "right": 652.90625,
+            "bottom": 439.5,
+            "left": 619.1875
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 654.90625,
+            "y": 415,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 415,
+            "right": 695.875,
+            "bottom": 439.5,
+            "left": 654.90625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "w": 768,
+    "closed": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 32,
+            "y": 46.109375,
+            "width": 94.6875,
+            "height": 43.765625,
+            "top": 46.109375,
+            "right": 126.6875,
+            "bottom": 89.875,
+            "left": 32
+          }
+        },
+        {
+          "label": "Ouvrir la recherche",
+          "rect": {
+            "x": 138.6875,
+            "y": 48.984375,
+            "width": 40,
+            "height": 40,
+            "top": 48.984375,
+            "right": 178.6875,
+            "bottom": 88.984375,
+            "left": 138.6875
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 320,
+            "y": 45,
+            "width": 128,
+            "height": 48,
+            "top": 45,
+            "right": 448,
+            "bottom": 93,
+            "left": 320
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 493.9375,
+            "y": 56.75,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 56.75,
+            "right": 527.65625,
+            "bottom": 81.25,
+            "left": 493.9375
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 529.65625,
+            "y": 56.75,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 56.75,
+            "right": 570.625,
+            "bottom": 81.25,
+            "left": 529.65625
+          }
+        },
+        {
+          "label": "Favoris",
+          "rect": {
+            "x": 585.625,
+            "y": 47.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 47.40625,
+            "right": 628.8125,
+            "bottom": 90.59375,
+            "left": 585.625
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 640.8125,
+            "y": 47.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 47.40625,
+            "right": 684,
+            "bottom": 90.59375,
+            "left": 640.8125
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 696,
+            "y": 45,
+            "width": 40,
+            "height": 48,
+            "top": 45,
+            "right": 736,
+            "bottom": 93,
+            "left": 696
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 20,
+            "y": 105,
+            "width": 728,
+            "height": 34.5,
+            "top": 105,
+            "right": 748,
+            "bottom": 139.5,
+            "left": 20
+          }
+        }
+      ]
+    },
+    "open": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [
+        {
+          "tag": "DIV",
+          "class": "max-h-[min(72vh,38rem)] overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-5 sm:pb-6",
+          "height": 608,
+          "scroll": 947,
+          "overflowX": "auto",
+          "overflowY": "auto"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 32,
+            "y": 46.109375,
+            "width": 94.6875,
+            "height": 43.765625,
+            "top": 46.109375,
+            "right": 126.6875,
+            "bottom": 89.875,
+            "left": 32
+          }
+        },
+        {
+          "label": "Ouvrir la recherche",
+          "rect": {
+            "x": 138.6875,
+            "y": 48.984375,
+            "width": 40,
+            "height": 40,
+            "top": 48.984375,
+            "right": 178.6875,
+            "bottom": 88.984375,
+            "left": 138.6875
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 320,
+            "y": 45,
+            "width": 128,
+            "height": 48,
+            "top": 45,
+            "right": 448,
+            "bottom": 93,
+            "left": 320
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 493.9375,
+            "y": 56.75,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 56.75,
+            "right": 527.65625,
+            "bottom": 81.25,
+            "left": 493.9375
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 529.65625,
+            "y": 56.75,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 56.75,
+            "right": 570.625,
+            "bottom": 81.25,
+            "left": 529.65625
+          }
+        },
+        {
+          "label": "Favoris",
+          "rect": {
+            "x": 585.625,
+            "y": 47.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 47.40625,
+            "right": 628.8125,
+            "bottom": 90.59375,
+            "left": 585.625
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 640.8125,
+            "y": 47.40625,
+            "width": 43.1875,
+            "height": 43.1875,
+            "top": 47.40625,
+            "right": 684,
+            "bottom": 90.59375,
+            "left": 640.8125
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 696,
+            "y": 45,
+            "width": 40,
+            "height": 48,
+            "top": 45,
+            "right": 736,
+            "bottom": 93,
+            "left": 696
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 20,
+            "y": 105,
+            "width": 728,
+            "height": 34.5,
+            "top": 105,
+            "right": 748,
+            "bottom": 139.5,
+            "left": 20
+          }
+        },
+        {
+          "label": "nav.closeMenu",
+          "rect": {
+            "x": 696,
+            "y": 162.5,
+            "width": 36,
+            "height": 36,
+            "top": 162.5,
+            "right": 732,
+            "bottom": 198.5,
+            "left": 696
+          }
+        },
+        {
+          "label": "Boutique",
+          "rect": {
+            "x": 32,
+            "y": 250.5,
+            "width": 704,
+            "height": 48,
+            "top": 250.5,
+            "right": 736,
+            "bottom": 298.5,
+            "left": 32
+          }
+        },
+        {
+          "label": "Journal",
+          "rect": {
+            "x": 32,
+            "y": 304.5,
+            "width": 704,
+            "height": 48,
+            "top": 304.5,
+            "right": 736,
+            "bottom": 352.5,
+            "left": 32
+          }
+        },
+        {
+          "label": "À propos",
+          "rect": {
+            "x": 32,
+            "y": 358.5,
+            "width": 704,
+            "height": 48,
+            "top": 358.5,
+            "right": 736,
+            "bottom": 406.5,
+            "left": 32
+          }
+        },
+        {
+          "label": "Contact",
+          "rect": {
+            "x": 32,
+            "y": 412.5,
+            "width": 704,
+            "height": 48,
+            "top": 412.5,
+            "right": 736,
+            "bottom": 460.5,
+            "left": 32
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 32,
+            "y": 466.5,
+            "width": 704,
+            "height": 48,
+            "top": 466.5,
+            "right": 736,
+            "bottom": 514.5,
+            "left": 32
+          }
+        },
+        {
+          "label": "Dates & Sweet Treats",
+          "rect": {
+            "x": 33,
+            "y": 585.5,
+            "width": 702,
+            "height": 44,
+            "top": 585.5,
+            "right": 735,
+            "bottom": 629.5,
+            "left": 33
+          }
+        },
+        {
+          "label": "Gourmet Chocolates",
+          "rect": {
+            "x": 33,
+            "y": 641.5,
+            "width": 702,
+            "height": 44,
+            "top": 641.5,
+            "right": 735,
+            "bottom": 685.5,
+            "left": 33
+          }
+        },
+        {
+          "label": "Coffee & Tea",
+          "rect": {
+            "x": 33,
+            "y": 697.5,
+            "width": 702,
+            "height": 44,
+            "top": 697.5,
+            "right": 735,
+            "bottom": 741.5,
+            "left": 33
+          }
+        },
+        {
+          "label": "Herbal Infusions",
+          "rect": {
+            "x": 33,
+            "y": 753.5,
+            "width": 702,
+            "height": 44,
+            "top": 753.5,
+            "right": 735,
+            "bottom": 797.5,
+            "left": 33
+          }
+        },
+        {
+          "label": "Natural Beauty",
+          "rect": {
+            "x": 33,
+            "y": 809.5,
+            "width": 702,
+            "height": 44,
+            "top": 809.5,
+            "right": 735,
+            "bottom": 853.5,
+            "left": 33
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 53,
+            "y": 1006.5,
+            "width": 229.578125,
+            "height": 44,
+            "top": 1006.5,
+            "right": 282.578125,
+            "bottom": 1050.5,
+            "left": 53
+          }
+        },
+        {
+          "label": "Rechercher",
+          "rect": {
+            "x": 292.578125,
+            "y": 1004.5,
+            "width": 148.875,
+            "height": 48,
+            "top": 1004.5,
+            "right": 441.453125,
+            "bottom": 1052.5,
+            "left": 292.578125
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 451.453125,
+            "y": 1004.5,
+            "width": 114.6875,
+            "height": 48,
+            "top": 1004.5,
+            "right": 566.140625,
+            "bottom": 1052.5,
+            "left": 451.453125
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 579.140625,
+            "y": 1016.25,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 1016.25,
+            "right": 612.859375,
+            "bottom": 1040.75,
+            "left": 579.140625
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 614.859375,
+            "y": 1016.25,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 1016.25,
+            "right": 655.828125,
+            "bottom": 1040.75,
+            "left": 614.859375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "w": 390,
+    "closed": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 16,
+            "y": 47,
+            "width": 38,
+            "height": 38,
+            "top": 47,
+            "right": 54,
+            "bottom": 85,
+            "left": 16
+          }
+        },
+        {
+          "label": "Ouvrir la recherche",
+          "rect": {
+            "x": 62,
+            "y": 45,
+            "width": 40,
+            "height": 40,
+            "top": 45,
+            "right": 102,
+            "bottom": 85,
+            "left": 62
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 139,
+            "y": 48,
+            "width": 112,
+            "height": 36,
+            "top": 48,
+            "right": 251,
+            "bottom": 84,
+            "left": 139
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 286,
+            "y": 46,
+            "width": 40,
+            "height": 40,
+            "top": 46,
+            "right": 326,
+            "bottom": 86,
+            "left": 286
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 334,
+            "y": 42,
+            "width": 40,
+            "height": 48,
+            "top": 42,
+            "right": 374,
+            "bottom": 90,
+            "left": 334
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 12,
+            "y": 102,
+            "width": 366,
+            "height": 33,
+            "top": 102,
+            "right": 378,
+            "bottom": 135,
+            "left": 12
+          }
+        }
+      ]
+    },
+    "open": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [
+        {
+          "tag": "DIV",
+          "class": "max-h-[min(72vh,38rem)] overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-5 sm:pb-6",
+          "height": 608,
+          "scroll": 1062,
+          "overflowX": "auto",
+          "overflowY": "auto"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 16,
+            "y": 46,
+            "width": 38,
+            "height": 38,
+            "top": 46,
+            "right": 54,
+            "bottom": 84,
+            "left": 16
+          }
+        },
+        {
+          "label": "Ouvrir la recherche",
+          "rect": {
+            "x": 62,
+            "y": 46,
+            "width": 40,
+            "height": 40,
+            "top": 46,
+            "right": 102,
+            "bottom": 86,
+            "left": 62
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 139,
+            "y": 48,
+            "width": 112,
+            "height": 36,
+            "top": 48,
+            "right": 251,
+            "bottom": 84,
+            "left": 139
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 286,
+            "y": 46,
+            "width": 40,
+            "height": 40,
+            "top": 46,
+            "right": 326,
+            "bottom": 86,
+            "left": 286
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 334,
+            "y": 42,
+            "width": 40,
+            "height": 48,
+            "top": 42,
+            "right": 374,
+            "bottom": 90,
+            "left": 334
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 12,
+            "y": 102,
+            "width": 366,
+            "height": 33,
+            "top": 102,
+            "right": 378,
+            "bottom": 135,
+            "left": 12
+          }
+        },
+        {
+          "label": "nav.closeMenu",
+          "rect": {
+            "x": 334,
+            "y": 158,
+            "width": 36,
+            "height": 36,
+            "top": 158,
+            "right": 370,
+            "bottom": 194,
+            "left": 334
+          }
+        },
+        {
+          "label": "Boutique",
+          "rect": {
+            "x": 16,
+            "y": 246,
+            "width": 358,
+            "height": 48,
+            "top": 246,
+            "right": 374,
+            "bottom": 294,
+            "left": 16
+          }
+        },
+        {
+          "label": "Journal",
+          "rect": {
+            "x": 16,
+            "y": 300,
+            "width": 358,
+            "height": 48,
+            "top": 300,
+            "right": 374,
+            "bottom": 348,
+            "left": 16
+          }
+        },
+        {
+          "label": "À propos",
+          "rect": {
+            "x": 16,
+            "y": 354,
+            "width": 358,
+            "height": 48,
+            "top": 354,
+            "right": 374,
+            "bottom": 402,
+            "left": 16
+          }
+        },
+        {
+          "label": "Contact",
+          "rect": {
+            "x": 16,
+            "y": 408,
+            "width": 358,
+            "height": 48,
+            "top": 408,
+            "right": 374,
+            "bottom": 456,
+            "left": 16
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 16,
+            "y": 462,
+            "width": 358,
+            "height": 48,
+            "top": 462,
+            "right": 374,
+            "bottom": 510,
+            "left": 16
+          }
+        },
+        {
+          "label": "Dates & Sweet Treats",
+          "rect": {
+            "x": 17,
+            "y": 581,
+            "width": 356,
+            "height": 44,
+            "top": 581,
+            "right": 373,
+            "bottom": 625,
+            "left": 17
+          }
+        },
+        {
+          "label": "Gourmet Chocolates",
+          "rect": {
+            "x": 17,
+            "y": 637,
+            "width": 356,
+            "height": 44,
+            "top": 637,
+            "right": 373,
+            "bottom": 681,
+            "left": 17
+          }
+        },
+        {
+          "label": "Coffee & Tea",
+          "rect": {
+            "x": 17,
+            "y": 693,
+            "width": 356,
+            "height": 44,
+            "top": 693,
+            "right": 373,
+            "bottom": 737,
+            "left": 17
+          }
+        },
+        {
+          "label": "Herbal Infusions",
+          "rect": {
+            "x": 17,
+            "y": 749,
+            "width": 356,
+            "height": 44,
+            "top": 749,
+            "right": 373,
+            "bottom": 793,
+            "left": 17
+          }
+        },
+        {
+          "label": "Natural Beauty",
+          "rect": {
+            "x": 17,
+            "y": 805,
+            "width": 356,
+            "height": 44,
+            "top": 805,
+            "right": 373,
+            "bottom": 849,
+            "left": 17
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 37,
+            "y": 1028,
+            "width": 229.578125,
+            "height": 44,
+            "top": 1028,
+            "right": 266.578125,
+            "bottom": 1072,
+            "left": 37
+          }
+        },
+        {
+          "label": "Rechercher",
+          "rect": {
+            "x": 37,
+            "y": 1082,
+            "width": 148.875,
+            "height": 48,
+            "top": 1082,
+            "right": 185.875,
+            "bottom": 1130,
+            "left": 37
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 195.875,
+            "y": 1082,
+            "width": 114.6875,
+            "height": 48,
+            "top": 1082,
+            "right": 310.5625,
+            "bottom": 1130,
+            "left": 195.875
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 40,
+            "y": 1143,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 1143,
+            "right": 73.71875,
+            "bottom": 1167.5,
+            "left": 40
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 75.71875,
+            "y": 1143,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 1143,
+            "right": 116.6875,
+            "bottom": 1167.5,
+            "left": 75.71875
+          }
+        }
+      ]
+    }
+  },
+  {
+    "w": 375,
+    "closed": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 16,
+            "y": 46,
+            "width": 38,
+            "height": 38,
+            "top": 46,
+            "right": 54,
+            "bottom": 84,
+            "left": 16
+          }
+        },
+        {
+          "label": "Ouvrir la recherche",
+          "rect": {
+            "x": 62,
+            "y": 46,
+            "width": 40,
+            "height": 40,
+            "top": 46,
+            "right": 102,
+            "bottom": 86,
+            "left": 62
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 131.5,
+            "y": 48,
+            "width": 112,
+            "height": 36,
+            "top": 48,
+            "right": 243.5,
+            "bottom": 84,
+            "left": 131.5
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 271,
+            "y": 46,
+            "width": 40,
+            "height": 40,
+            "top": 46,
+            "right": 311,
+            "bottom": 86,
+            "left": 271
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 319,
+            "y": 42,
+            "width": 40,
+            "height": 48,
+            "top": 42,
+            "right": 359,
+            "bottom": 90,
+            "left": 319
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 12,
+            "y": 102,
+            "width": 351,
+            "height": 33,
+            "top": 102,
+            "right": 363,
+            "bottom": 135,
+            "left": 12
+          }
+        }
+      ]
+    },
+    "open": {
+      "root": "HTML",
+      "overflow": 0,
+      "scrolls": [
+        {
+          "tag": "DIV",
+          "class": "max-h-[min(72vh,38rem)] overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-5 sm:pb-6",
+          "height": 608,
+          "scroll": 1090,
+          "overflowX": "auto",
+          "overflowY": "auto"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Menu",
+          "rect": {
+            "x": 16,
+            "y": 46,
+            "width": 38,
+            "height": 38,
+            "top": 46,
+            "right": 54,
+            "bottom": 84,
+            "left": 16
+          }
+        },
+        {
+          "label": "Ouvrir la recherche",
+          "rect": {
+            "x": 62,
+            "y": 46,
+            "width": 40,
+            "height": 40,
+            "top": 46,
+            "right": 102,
+            "bottom": 86,
+            "left": 62
+          }
+        },
+        {
+          "label": "",
+          "rect": {
+            "x": 131.5,
+            "y": 48,
+            "width": 112,
+            "height": 36,
+            "top": 48,
+            "right": 243.5,
+            "bottom": 84,
+            "left": 131.5
+          }
+        },
+        {
+          "label": "Ouvrir le panier",
+          "rect": {
+            "x": 271,
+            "y": 46,
+            "width": 40,
+            "height": 40,
+            "top": 46,
+            "right": 311,
+            "bottom": 86,
+            "left": 271
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 319,
+            "y": 42,
+            "width": 40,
+            "height": 48,
+            "top": 42,
+            "right": 359,
+            "bottom": 90,
+            "left": 319
+          }
+        },
+        {
+          "label": "Commander par WhatsApp",
+          "rect": {
+            "x": 12,
+            "y": 102,
+            "width": 351,
+            "height": 33,
+            "top": 102,
+            "right": 363,
+            "bottom": 135,
+            "left": 12
+          }
+        },
+        {
+          "label": "nav.closeMenu",
+          "rect": {
+            "x": 319,
+            "y": 158,
+            "width": 36,
+            "height": 36,
+            "top": 158,
+            "right": 355,
+            "bottom": 194,
+            "left": 319
+          }
+        },
+        {
+          "label": "Boutique",
+          "rect": {
+            "x": 16,
+            "y": 246,
+            "width": 343,
+            "height": 48,
+            "top": 246,
+            "right": 359,
+            "bottom": 294,
+            "left": 16
+          }
+        },
+        {
+          "label": "Journal",
+          "rect": {
+            "x": 16,
+            "y": 300,
+            "width": 343,
+            "height": 48,
+            "top": 300,
+            "right": 359,
+            "bottom": 348,
+            "left": 16
+          }
+        },
+        {
+          "label": "À propos",
+          "rect": {
+            "x": 16,
+            "y": 354,
+            "width": 343,
+            "height": 48,
+            "top": 354,
+            "right": 359,
+            "bottom": 402,
+            "left": 16
+          }
+        },
+        {
+          "label": "Contact",
+          "rect": {
+            "x": 16,
+            "y": 408,
+            "width": 343,
+            "height": 48,
+            "top": 408,
+            "right": 359,
+            "bottom": 456,
+            "left": 16
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 16,
+            "y": 462,
+            "width": 343,
+            "height": 48,
+            "top": 462,
+            "right": 359,
+            "bottom": 510,
+            "left": 16
+          }
+        },
+        {
+          "label": "Dates & Sweet Treats",
+          "rect": {
+            "x": 17,
+            "y": 581,
+            "width": 341,
+            "height": 44,
+            "top": 581,
+            "right": 358,
+            "bottom": 625,
+            "left": 17
+          }
+        },
+        {
+          "label": "Gourmet Chocolates",
+          "rect": {
+            "x": 17,
+            "y": 637,
+            "width": 341,
+            "height": 44,
+            "top": 637,
+            "right": 358,
+            "bottom": 681,
+            "left": 17
+          }
+        },
+        {
+          "label": "Coffee & Tea",
+          "rect": {
+            "x": 17,
+            "y": 693,
+            "width": 341,
+            "height": 44,
+            "top": 693,
+            "right": 358,
+            "bottom": 737,
+            "left": 17
+          }
+        },
+        {
+          "label": "Herbal Infusions",
+          "rect": {
+            "x": 17,
+            "y": 749,
+            "width": 341,
+            "height": 44,
+            "top": 749,
+            "right": 358,
+            "bottom": 793,
+            "left": 17
+          }
+        },
+        {
+          "label": "Natural Beauty",
+          "rect": {
+            "x": 17,
+            "y": 805,
+            "width": 341,
+            "height": 44,
+            "top": 805,
+            "right": 358,
+            "bottom": 849,
+            "left": 17
+          }
+        },
+        {
+          "label": "Visiter notre magasin",
+          "rect": {
+            "x": 37,
+            "y": 1056,
+            "width": 229.578125,
+            "height": 44,
+            "top": 1056,
+            "right": 266.578125,
+            "bottom": 1100,
+            "left": 37
+          }
+        },
+        {
+          "label": "Rechercher",
+          "rect": {
+            "x": 37,
+            "y": 1110,
+            "width": 148.875,
+            "height": 48,
+            "top": 1110,
+            "right": 185.875,
+            "bottom": 1158,
+            "left": 37
+          }
+        },
+        {
+          "label": "Se connecter",
+          "rect": {
+            "x": 195.875,
+            "y": 1110,
+            "width": 114.6875,
+            "height": 48,
+            "top": 1110,
+            "right": 310.5625,
+            "bottom": 1158,
+            "left": 195.875
+          }
+        },
+        {
+          "label": "FR",
+          "rect": {
+            "x": 40,
+            "y": 1171,
+            "width": 33.71875,
+            "height": 24.5,
+            "top": 1171,
+            "right": 73.71875,
+            "bottom": 1195.5,
+            "left": 40
+          }
+        },
+        {
+          "label": "عربي",
+          "rect": {
+            "x": 75.71875,
+            "y": 1171,
+            "width": 40.96875,
+            "height": 24.5,
+            "top": 1171,
+            "right": 116.6875,
+            "bottom": 1195.5,
+            "left": 75.71875
+          }
+        }
+      ]
+    }
+  }
+]

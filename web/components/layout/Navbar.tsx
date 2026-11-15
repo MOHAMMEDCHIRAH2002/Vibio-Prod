@@ -2,7 +2,7 @@
 
 import { usePublicCategories } from '@/hooks/usePublicCategories';
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m as motion } from "framer-motion";
@@ -76,6 +76,8 @@ export default function Navbar() {
   const { itemCount } = useCart();
   const { wishlist } = useWishlist();
   const wishlistCount = Array.isArray(wishlist) ? wishlist.length : 0;
+  const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -97,10 +99,32 @@ export default function Navbar() {
     setUserMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const dismissOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !navRef.current?.contains(event.target)) {
+        setMobileOpen(false);
+      }
+    };
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [mobileOpen]);
+
   return (
     <>
       <ServiceHighlights compact />
       <nav
+        ref={navRef}
         className={cn(
           "fixed inset-x-0 top-0 z-50 px-4 sm:px-6 lg:px-8 transition-[padding-top] duration-300",
           scrolled ? "pt-3" : "pt-4",
@@ -120,10 +144,12 @@ export default function Navbar() {
             <div className="relative flex items-center px-3 py-3 sm:px-5 lg:px-6">
               <div className="flex flex-1 min-w-0 items-center gap-2 sm:gap-3">
                 <button
+                  ref={menuButtonRef}
                   onClick={() => setMobileOpen((value) => !value)}
                   className="lux-pill px-4 py-3"
                   aria-label={t("nav.menu")}
                   aria-expanded={mobileOpen}
+                  aria-controls="storefront-desktop-menu storefront-mobile-menu"
                 >
                   {mobileOpen ? (
                     <X className="h-4 w-4" />
@@ -135,7 +161,8 @@ export default function Navbar() {
 
                 <button
                   onClick={() => { setSearchLoaded(true); setSearchOpen(true); }}
-                  className="hidden w-[130px] xl:w-[180px] shrink-0 items-center justify-between rounded-full border border-[#ddd8cf] bg-white/72 px-4 py-3 text-sm text-[#6d6a63] transition-[border-color,background-color] duration-200 hover:border-[#c9b99a] hover:bg-[#f7f5f0] lg:flex"
+                  aria-label={t("nav.openSearch")}
+                  className="storefront-search-trigger hidden w-[130px] xl:w-[180px] shrink-0 items-center justify-between rounded-full border border-[#ddd8cf] bg-white/72 px-4 py-3 text-sm text-[#6d6a63] transition-[border-color,background-color] duration-200 hover:border-[#c9b99a] hover:bg-[#f7f5f0] lg:flex"
                 >
                   <span>{t("nav.searchPlaceholder")}</span>
                   <Search className="h-4 w-4 text-[#273E1C]" />
@@ -314,9 +341,10 @@ export default function Navbar() {
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.24 }}
                   dir={isArabic ? "rtl" : "ltr"}
-                  className="hidden overflow-hidden border-t border-[#EEE8DC] lg:block"
+                  id="storefront-desktop-menu"
+                  className="storefront-nav-panel hidden overflow-hidden border-t border-[#EEE8DC] lg:block"
                 >
-                  <div className="grid gap-8 px-4 pb-5 pt-5 lg:grid-cols-[1.15fr_0.85fr] lg:px-6">
+                  <div className="storefront-menu-scroll grid gap-8 px-4 pb-5 pt-5 lg:grid-cols-[1.15fr_0.85fr] lg:px-6">
                     <div className="grid gap-2 sm:grid-cols-2">
                       {navLinks.map((link) => {
                         const active = pathname === link.href;
@@ -324,6 +352,7 @@ export default function Navbar() {
                           <Link
                             key={link.href}
                             href={link.href}
+                            onClick={() => setMobileOpen(false)}
                             className={cn(
                               "rounded-[22px] px-4 py-3 text-sm font-medium transition-colors duration-200",
                               active
@@ -373,21 +402,33 @@ export default function Navbar() {
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.24 }}
                   dir={isArabic ? "rtl" : "ltr"}
-                  className="overflow-hidden border-t border-[#EEE8DC] lg:hidden"
+                  id="storefront-mobile-menu"
+                  className="storefront-nav-panel overflow-hidden border-t border-[#EEE8DC] lg:hidden"
                 >
-                  <div className="max-h-[min(72vh,38rem)] overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-5 sm:pb-6">
+                  <div className="storefront-menu-scroll max-h-[min(72vh,38rem)] overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-5 sm:pb-6">
                     <div className="flex items-center justify-between border-b border-[#EEE8DC] px-1 pb-3">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#7A8162]">
                         {t("nav.menu")}
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => setMobileOpen(false)}
-                        className="nav-icon-btn !h-9 !w-9"
-                        aria-label={t("nav.closeMenu")}
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
+                      <div className="storefront-menu-actions flex items-center gap-2">
+                        <LanguageSwitcher />
+                        <Link
+                          href="/wishlist"
+                          onClick={() => setMobileOpen(false)}
+                          className="nav-icon-btn"
+                          aria-label={t("nav.wishlist")}
+                        >
+                          <Heart className="h-4 w-4" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileOpen(false)}
+                          className="nav-icon-btn !h-9 !w-9"
+                          aria-label={t("promo.close")}
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
 
                     <section className="pt-4">
@@ -462,6 +503,7 @@ export default function Navbar() {
                                       }
                                       className="flex h-11 w-12 shrink-0 items-center justify-center text-[#6C8349]"
                                       aria-expanded={expanded}
+                                      aria-controls={"storefront-category-" + category.id}
                                       aria-label={category.name}
                                     >
                                       <ChevronDown
@@ -474,7 +516,7 @@ export default function Navbar() {
                                   )}
                                 </div>
                                 {expanded && (
-                                  <div className="border-t border-[#EEE8DC] bg-[#FAF8F2] px-3 py-2">
+                                  <div id={"storefront-category-" + category.id} className="border-t border-[#EEE8DC] bg-[#FAF8F2] px-3 py-2">
                                     {children.map((child) => (
                                       <Link
                                         key={child.id}
@@ -518,7 +560,6 @@ export default function Navbar() {
                             {t("common.signIn")}
                           </Link>
                         )}
-                        <LanguageSwitcher />
                       </div>
                     </div>
                   </div>

@@ -135,13 +135,13 @@ export default function ProductCard({
               {localizedText(product.name, product.name_ar, i18n.language)}
             </h3>
           </Link>
-          <p className="home-product-description">
+          {/* <p className="home-product-description">
             {localizedText(
               product.shortDesc || product.description,
               product.shortDesc_ar || product.description_ar,
               i18n.language,
             )}
-          </p>
+          </p> */}
           <div className="home-product-price">
             <span className="home-product-from">{t('common.from')}</span>
             <strong className="ltr-nums">{formatPrice(displayPrice)}</strong>
@@ -186,7 +186,7 @@ export default function ProductCard({
         ease: [0.22, 1, 0.36, 1],
         delay: index * 0.06,
       }}
-      className="group"
+      className="group storefront-product-card"
     >
       <Link
         href={`/products/${product.slug}`}
@@ -214,7 +214,7 @@ export default function ProductCard({
           </button>
         </div>
 
-        <div className="relative mt-3 aspect-[4/3] overflow-hidden rounded-2xl bg-[#f3f0ea]">
+        <div className="storefront-product-media relative mt-3 aspect-[4/3] overflow-hidden rounded-2xl bg-[#f3f0ea]">
           {!imageLoaded && <div className="absolute inset-0 skeleton" />}
           <Image
             src={
@@ -235,7 +235,7 @@ export default function ProductCard({
             onMouseLeave={() => setHoverImage(false)}
           />
 
-          <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded border border-[#e8e2d9] bg-white/95 px-3 py-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div className="storefront-product-quickadd absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded border border-[#e8e2d9] bg-white/95 px-3 py-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
             <button
               onClick={handleQuickAdd}
               disabled={addItem.isPending}

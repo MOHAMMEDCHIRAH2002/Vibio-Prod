@@ -49,9 +49,9 @@ const photoEnv = env('NEXT_PUBLIC_STORE_PHOTOS');
 const photoUrls = photoEnv
   ? photoEnv.split(',').map((s) => s.trim()).filter(Boolean)
   : [
-      '/about/interieur.jpg',
+      '/about/interieur.png',
       '/about/productssim.jpg',
-      '/about/external.jpg',
+      '/about/external.png',
     ];
 
 export const storeConfig: StoreConfig = {

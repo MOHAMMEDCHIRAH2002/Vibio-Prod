@@ -78,9 +78,10 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t('search.placeholder')}
-                className="flex-1 bg-transparent rounded-md text-lg text-[#1E2519] placeholder:text-[#78805F] focus:outline-none"
+                aria-label={t('search.placeholder')}
+                className="min-w-0 flex-1 bg-transparent rounded-md text-lg text-[#1E2519] placeholder:text-[#78805F] focus:outline-none"
               />
-              <button onClick={onClose} className="nav-icon-btn">
+              <button onClick={onClose} aria-label={t('promo.close')} className="nav-icon-btn shrink-0">
                 <X className="h-4 w-4" />
               </button>
             </div>

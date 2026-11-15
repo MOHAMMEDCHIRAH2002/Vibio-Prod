@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "name": "boutique 1440: image 1 loaded",
+      "pass": true
+    },
+    {
+      "name": "boutique 1440: image 2 loaded",
+      "pass": true
+    },
+    {
+      "name": "boutique 1440: image 3 loaded",
+      "pass": true
+    },
+    {
+      "name": "boutique 1440: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "boutique 375: image 1 loaded",
+      "pass": true
+    },
+    {
+      "name": "boutique 375: image 2 loaded",
+      "pass": true
+    },
+    {
+      "name": "boutique 375: image 3 loaded",
+      "pass": true
+    },
+    {
+      "name": "boutique 375: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "boutique: no image HTTP failures",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "pages": [],
+  "errors": [],
+  "failedImages": [],
+  "completed": true
+}
