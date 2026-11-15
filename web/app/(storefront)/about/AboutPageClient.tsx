@@ -41,7 +41,7 @@ export default function AboutPageClient() {
               {/* LEFT VISUAL */}
               <div className="relative min-h-[560px] overflow-hidden rounded-[34px] border border-[#DCCBAE] bg-[#F5F0E7] shadow-[0_28px_90px_rgba(30,37,25,0.09)]">
                 <Image
-                  src="/about/interieur.jpg"
+                  src="/about/interieur.png"
                   alt="Vibio boutique interior"
                   fill
                   priority
@@ -134,7 +134,7 @@ export default function AboutPageClient() {
               <div className="card-luxury relative min-h-[390px] overflow-hidden p-4 sm:col-span-2">
                 <div className="relative h-full overflow-hidden rounded-[30px]">
                   <Image
-                    src="/about/productssim.jpg"
+                    src="/about/productssim.png"
                     alt="Vibio products"
                     fill
                     sizes="(max-width: 1024px) 100vw, 48vw"
@@ -156,7 +156,7 @@ export default function AboutPageClient() {
               <div className="surface-panel relative min-h-[245px] overflow-hidden p-4">
                 <div className="relative h-full overflow-hidden rounded-[28px] bg-[#F5F0E7]">
                   <Image
-                    src="/about/external.jpg"
+                    src="/about/external.png"
                     alt="Vibio boutique exterior"
                     fill
                     sizes="360px"
@@ -227,7 +227,7 @@ export default function AboutPageClient() {
             <div className="grid lg:grid-cols-[0.92fr_1.08fr]">
               <div className="relative min-h-[360px] bg-[#F5F0E7]">
                 <Image
-                  src="/about/interieur.jpg"
+                  src="/about/interieur.png"
                   alt="Vibio boutique interior"
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"
