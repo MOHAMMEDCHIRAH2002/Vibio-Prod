@@ -3,7 +3,6 @@
 import { usePublicCategories } from '@/hooks/usePublicCategories';
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "@/components/common/OptimizedImage";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m as motion } from "framer-motion";
@@ -11,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { signOut, useSession } from "next-auth/react";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import {
+  MessageCircle,
   ChevronDown,
   Heart,
   LogOut,
@@ -29,6 +29,9 @@ import dynamic from "next/dynamic";
 import BrandLogo from "@/components/common/BrandLogo";
 import VisitStoreCTA from "@/components/store/VisitStoreCTA";
 import { categoriesWithProducts } from "@/lib/categoryUtils";
+
+import ServiceHighlights from '@/components/home/ServiceHighlights';
+import { hasWhatsApp, whatsappHref } from '@/lib/storeConfig';
 
 const CartDrawer = dynamic(() => import("@/components/shop/CartDrawer"));
 const SearchModal = dynamic(() => import("@/components/common/SearchModal"));
@@ -94,17 +97,14 @@ export default function Navbar() {
     setUserMenuOpen(false);
   }, [pathname]);
 
-  const initials = useMemo(() => {
-    const source = session?.user?.name || session?.user?.email || "V";
-    return source.slice(0, 1).toUpperCase();
-  }, [session?.user?.email, session?.user?.name]);
-
   return (
     <>
+      <ServiceHighlights compact />
       <nav
         className={cn(
           "fixed inset-x-0 top-0 z-50 px-4 sm:px-6 lg:px-8 transition-[padding-top] duration-300",
           scrolled ? "pt-3" : "pt-4",
+          "home-navbar",
         )}
       >
         <div className="mx-auto max-w-[1540px]">
@@ -122,6 +122,8 @@ export default function Navbar() {
                 <button
                   onClick={() => setMobileOpen((value) => !value)}
                   className="lux-pill px-4 py-3"
+                  aria-label={t("nav.menu")}
+                  aria-expanded={mobileOpen}
                 >
                   {mobileOpen ? (
                     <X className="h-4 w-4" />
@@ -146,12 +148,6 @@ export default function Navbar() {
                 >
                   <Search className="h-4 w-4" />
                 </button>
-                {!isArabic && (
-                  <VisitStoreCTA
-                    variant="pill"
-                    className="hidden shrink-0 whitespace-nowrap !px-2 !py-2 !text-xs lg:inline-flex"
-                  />
-                )}
               </div>
 
               <div className="absolute left-1/2 flex -translate-x-1/2 items-center justify-center">
@@ -167,14 +163,6 @@ export default function Navbar() {
                   />
                 </Link>
 
-                {isArabic && (
-                  <div className="absolute left-full ml-5 hidden lg:block">
-                    <VisitStoreCTA
-                      variant="pill"
-                      className="!inline-flex shrink-0 whitespace-nowrap !px-2 !py-2 !text-xs"
-                    />
-                  </div>
-                )}
               </div>
 
               <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">
@@ -188,6 +176,7 @@ export default function Navbar() {
                     className="hidden shrink-0 whitespace-nowrap !px-2 !py-2 !text-xs lg:inline-flex"
                   />
                 ) : null} */}
+                {hasWhatsApp && <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="home-whatsapp" aria-label={t("homeDesign.whatsapp")}><MessageCircle size={16} /><span>{t('homeDesign.whatsapp')}</span></a>}
                 <LanguageSwitcher className="hidden sm:inline-flex" />
 
                 <Link
@@ -220,30 +209,12 @@ export default function Navbar() {
                   <div className="relative z-20 block">
                     <button
                       onClick={() => setUserMenuOpen((value) => !value)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#ddd8cf] bg-white/76 p-0 transition-[border-color,background-color] duration-200 hover:border-[#c9b99a] hover:bg-[#f7f5f0] lg:h-auto lg:w-auto lg:justify-start lg:gap-3 lg:px-2 lg:py-1.5"
+                      className="nav-icon-btn relative !h-10 !w-10 sm:!h-[2.7rem] sm:!w-[2.7rem]"
+                      aria-label={t("nav.account")}
+                      aria-expanded={userMenuOpen}
+                      aria-haspopup="true"
                     >
-                      <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-[#F3F8E8] text-sm font-semibold text-[#273E1C] lg:h-9 lg:w-9">
-                        {session.user.image ? (
-                          <Image
-                            src={session.user.image}
-                            alt={session.user.name || "Profile"}
-                            width={36}
-                            height={36}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          initials
-                        )}
-                      </div>
-                      <div className="hidden text-left lg:block">
-                        <p className="text-sm font-semibold text-[#1E2519]">
-                          {session.user.name || t("nav.member")}
-                        </p>
-                        <p className="text-xs text-[#5B6455]">
-                          {t("nav.viewProfile")}
-                        </p>
-                      </div>
-                      <ChevronDown className="hidden h-4 w-4 text-[#5B6455] lg:block" />
+                      <User className="h-4 w-4" />
                     </button>
 
                     <AnimatePresence>
@@ -324,13 +295,16 @@ export default function Navbar() {
                 ) : (
                   <Link
                     href="/login"
-                    className="btn-outline-gold hidden sm:inline-flex"
+                    aria-label={t("common.signIn")}
+                    className="btn-outline-gold hidden sm:inline-flex home-login"
                   >
-                    {t("common.signIn")}
+                    <User className="h-4 w-4 lg:hidden" /><span className="hidden lg:inline">{t("common.signIn")}</span>
                   </Link>
                 )}
               </div>
             </div>
+
+            {hasWhatsApp && <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="home-whatsapp-mobile"><MessageCircle size={15} />{t('homeDesign.whatsapp')}</a>}
 
             <AnimatePresence>
               {mobileOpen && (

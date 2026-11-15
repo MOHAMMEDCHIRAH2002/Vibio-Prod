@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import HeroSection from '@/components/home/HeroSection';
-import PromoBanners from '@/components/home/PromoBanners';
+import ServiceHighlights from '@/components/home/ServiceHighlights';
 import CategoriesSection from '@/components/home/CategoriesSection';
 import FeaturedProducts from '@/components/home/FeaturedProducts';
 import BrandStorySection from '@/components/home/BrandStorySection';
@@ -20,11 +20,13 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      {/* <PromoBanners /> */}
+      <ServiceHighlights />
       <CategoriesSection />
       <FeaturedProducts />
-      <BrandStorySection />
-      <TestimonialsSection />
+      <div className="home-experience-group">
+        <BrandStorySection />
+        <TestimonialsSection />
+      </div>
       <VisitStoreSection />
       <NewsletterSection />
     </>

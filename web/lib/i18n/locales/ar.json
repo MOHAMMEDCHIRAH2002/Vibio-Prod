@@ -1200,5 +1200,19 @@
       "returns": "الإرجاع والاسترداد"
     },
     "copyright": "© {{year}} Vibio. صُنع بعناية في المغرب."
+  },
+  "homeDesign": {
+    "storeIn": "في {{city}}",
+    "univers": "عوالمنا",
+    "favorites": "مختاراتنا المفضّلة",
+    "experience": "تجربة VIBIO",
+    "store": "متجرنا",
+    "curated": "تشكيلة منتقاة بعناية",
+    "natural": "منتجات طبيعية ومنتقاة",
+    "delivery": "التوصيل في جميع أنحاء المغرب",
+    "payment": "دفع آمن",
+    "boutique": "متجرنا في المحمدية",
+    "services": "خدمات VIBIO",
+    "whatsapp": "اطلب عبر واتساب"
   }
 }

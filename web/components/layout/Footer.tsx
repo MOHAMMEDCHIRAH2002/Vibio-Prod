@@ -52,7 +52,7 @@ export default function Footer() {
       })),
     );
   return (
-    <footer className="px-4 pb-6 pt-8 sm:px-6 lg:px-8 lg:pt-10">
+    <footer className="storefront-footer px-4 pb-6 pt-8 sm:px-6 lg:px-8 lg:pt-10">
       <div className="mx-auto max-w-[1540px]">
         <div className="surface-shell relative overflow-hidden rounded-[38px] px-6 py-10 sm:px-8 lg:px-10 lg:py-12">
           {/* Luxury background details */}

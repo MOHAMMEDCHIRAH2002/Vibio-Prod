@@ -1200,5 +1200,19 @@
       "returns": "Retours & Remboursements"
     },
     "copyright": "© {{year}} Vibio. Conçu avec soin au Maroc."
+  },
+  "homeDesign": {
+    "storeIn": "à {{city}}",
+    "univers": "Nos univers",
+    "favorites": "Nos coups de cœur",
+    "experience": "L’expérience VIBIO",
+    "store": "Notre boutique",
+    "curated": "Une sélection soignée",
+    "natural": "Produits naturels et sélectionnés",
+    "delivery": "Livraison partout au Maroc",
+    "payment": "Paiement sécurisé",
+    "boutique": "Notre boutique à Mohammedia",
+    "services": "Les services VIBIO",
+    "whatsapp": "Commander par WhatsApp"
   }
 }
