@@ -47,6 +47,10 @@ export const metadata: Metadata = {
   keywords: ['luxury dates', 'premium chocolate', 'organic coffee', 'herbal tea', 'natural beauty'],
   authors: [{ name: 'Vibio' }],
   creator: 'Vibio',
+  icons: {
+    icon: { url: '/icon.png', type: 'image/png' },
+    shortcut: '/icon.png',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
