@@ -4,10 +4,11 @@ import { useState } from 'react';
 import Image from '@/components/common/OptimizedImage';
 import { useTranslation } from 'react-i18next';
 import { Clock, MapPin, Phone, MessageCircle, Navigation, ExternalLink } from 'lucide-react';
-import { storeConfig, telHref, whatsappHref, hasWhatsApp } from '@/lib/storeConfig';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 export default function StoreLocator() {
   const { t } = useTranslation();
+  const { storeConfig, telHref, whatsappHref, hasWhatsApp } = useStoreConfig();
   const [mapFailed, setMapFailed] = useState(false);
   const s = storeConfig;
   const fullAddress = [...s.addressLines].join(', ');
@@ -37,6 +38,7 @@ export default function StoreLocator() {
             >
               <Image
                 src={photo.src}
+                unoptimized={/^https?:/.test(photo.src)}
                 alt={photo.alt}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"

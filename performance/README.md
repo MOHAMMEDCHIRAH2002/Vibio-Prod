@@ -53,3 +53,46 @@ flushes Redis. The regression test for reset isolation uses an in-memory fake.
 Raw results live in `results/`. Initial exploratory measurements and the final
 production-to-production comparison are labeled separately. See
 `../PERFORMANCE_AUDIT.md` for results, limitations, and the final validation status.
+
+### Storefront content management
+
+The editor is at `/admin/content/texts` (also linked from the homepage-content
+screen and admin sidebar). Search by existing wording or translation key, choose
+a section, edit French/Arabic, then publish. Privacy, sales terms and returns
+policies support paragraphs separated by newlines. Shared contact details,
+opening hours and site images appear under `siteInfo`. Images use the existing
+upload service. Reset restores the original default for the selected language.
+The editor links to the existing product, category, blog, selection, ritual and
+commerce managers; those data sources retain control of their own content.
+
+Deploy `api/prisma/migrations/20261206040000_site_content` with the normal
+`prisma migrate deploy` release step before starting the updated API. This
+additive migration creates a single content table and preserves existing data.
+No production database is used by the tests below.
+
+```powershell
+node api/scripts/generate-storefront-catalog.cjs
+node --test performance/site-content-resources.test.cjs
+node performance/site-content-integration.cjs
+```
+
+Regenerate the catalogue when public translation keys change; defaults come
+from the existing locale files plus `api/scripts/storefront-extra-fields.json`.
+Only edited values are saved. Placeholder variables and field types are
+validated server-side, and revisions prevent concurrent edits from overwriting
+each other. Storefront overrides use a separate translation namespace so admin
+wording remains unchanged. Server content is cached for 30 seconds; authenticated
+publication revalidates the Next.js layout. Client-rendered text on an already-open
+storefront refreshes within 60 seconds, or on focus/reconnect once stale; a new
+visit checks the latest revision immediately. Server-rendered blog text updates
+on the next page request. On API outages the storefront
+retains the last loaded content or the original defaults.
+
+For browser QA, start the integration fixture with
+`$env:VIBIO_QA_KEEP_ALIVE='1'`, point an isolated Next.js server on port 3010 at
+the fixture's `base` as `INTERNAL_API_URL`, and use
+`NEXTAUTH_SECRET=isolated-browser-qa-secret`. Run
+`node performance/site-content-browser.cjs`. It uses disposable admin credentials
+and a randomly named local schema. Image upload responses are stubbed; external
+Cloudinary storage is not written. Results are recorded in
+`results/site-content-validation.json` and `results/site-content-browser.json`.

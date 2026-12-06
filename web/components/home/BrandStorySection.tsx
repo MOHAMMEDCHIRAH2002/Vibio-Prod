@@ -11,7 +11,8 @@ export default function BrandStorySection() {
       <div className="home-experience-main">
         <div className="home-experience-visual">
           <Image
-            src="/HeroStatic.png"
+            src={t('siteInfo.experienceImage', { defaultValue: '/HeroStatic.png' })}
+            unoptimized={/^https?:/.test(t('siteInfo.experienceImage', { defaultValue: '/HeroStatic.png' }))}
             alt={t('brandStory.maisonTitle')}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"

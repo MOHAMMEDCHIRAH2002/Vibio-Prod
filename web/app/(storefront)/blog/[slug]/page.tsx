@@ -6,9 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 import { formatDate, readingTime } from '@/lib/utils';
 import { SERVER_API_URL } from '@/lib/serverApiUrl';
 import { localizeServerData } from '@/lib/i18n/server';
-import { getServerLanguage } from '@/lib/i18n/server';
-import fr from '@/lib/i18n/locales/fr.json';
-import ar from '@/lib/i18n/locales/ar.json';
+import { getStorefrontCopy } from '@/lib/siteContentServer';
 
 interface Props {
   params: { slug: string };
@@ -45,7 +43,7 @@ export const revalidate = 0;
 export default async function BlogPostPage({ params }: Props) {
   const post = await getPost(params.slug);
   if (!post) notFound();
-  const copy = (getServerLanguage() === 'ar' ? ar : fr).blog;
+  const copy = (await getStorefrontCopy()).blog;
 
   return (
     <div className="min-h-screen bg-primary-bg pt-28">

@@ -5,9 +5,7 @@ import { ArrowRight, BookOpen, Clock, Feather, Sparkles } from 'lucide-react';
 import { formatDate, readingTime } from '@/lib/utils';
 import { SERVER_API_URL } from '@/lib/serverApiUrl';
 import { localizeServerData } from '@/lib/i18n/server';
-import { getServerLanguage } from '@/lib/i18n/server';
-import fr from '@/lib/i18n/locales/fr.json';
-import ar from '@/lib/i18n/locales/ar.json';
+import { getStorefrontCopy } from '@/lib/siteContentServer';
 
 export const metadata: Metadata = {
   title: 'Journal',
@@ -32,7 +30,7 @@ async function getPosts() {
 
 export default async function BlogPage() {
   const { posts } = await getPosts();
-  const copy = (getServerLanguage() === 'ar' ? ar : fr).blog;
+  const copy = (await getStorefrontCopy()).blog;
 
   const safePosts = Array.isArray(posts) ? posts : [];
   const featuredPost = safePosts?.[0];
@@ -178,7 +176,7 @@ export default async function BlogPage() {
 
                       <div className="absolute bottom-5 left-5 right-5 rounded-[26px] border border-white/35 bg-white/25 p-5 text-white shadow-[0_28px_80px_rgba(0,0,0,0.18)] backdrop-blur-md">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/80">
-                          Featured ritual
+                          {copy.featuredRitual || 'Featured ritual'}
                         </p>
 
                         <p className="mt-2 max-w-xl font-heading text-[2rem] leading-[0.98] tracking-[-0.05em]">
@@ -189,7 +187,7 @@ export default async function BlogPage() {
 
                     <div className="flex flex-col justify-between rounded-[34px] border border-[#E7DECF] bg-white/70 p-6 shadow-[0_30px_90px_rgba(39,62,28,0.06)] backdrop-blur sm:p-8">
                       <div>
-                        <p className="section-eyebrow">Featured article</p>
+                        <p className="section-eyebrow">{copy.featuredArticle || 'Featured article'}</p>
 
                         <h2 className="mt-4 font-heading text-[clamp(2.5rem,4.8vw,5.2rem)] leading-[0.9] tracking-[-0.065em] text-[#1E2519]">
                           {featuredPost.title}

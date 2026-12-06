@@ -34,14 +34,15 @@ export default function AboutPageClient() {
           {/* HERO */}
           <div className="surface-shell relative overflow-hidden p-5 sm:p-6 lg:p-8">
             <div className="pointer-events-none absolute -right-16 top-4 hidden select-none font-heading text-[15rem] leading-none tracking-[-0.1em] text-[#273E1C]/[0.035] lg:block">
-              Maison
+              {t('about.maison', { defaultValue: 'Maison' })}
             </div>
 
             <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
               {/* LEFT VISUAL */}
               <div className="relative min-h-[560px] overflow-hidden rounded-[34px] border border-[#DCCBAE] bg-[#F5F0E7] shadow-[0_28px_90px_rgba(30,37,25,0.09)]">
                 <Image
-                  src="/about/interieur.png"
+                  src={t('siteInfo.aboutInteriorImage', { defaultValue: '/about/interieur.png' })}
+            unoptimized={/^https?:/.test(t('siteInfo.aboutInteriorImage', { defaultValue: '/about/interieur.png' }))}
                   alt="Vibio boutique interior"
                   fill
                   priority
@@ -134,7 +135,8 @@ export default function AboutPageClient() {
               <div className="card-luxury relative min-h-[390px] overflow-hidden p-4 sm:col-span-2">
                 <div className="relative h-full overflow-hidden rounded-[30px]">
                   <Image
-                    src="/about/productssim.png"
+                    src={t('siteInfo.aboutProductsImage', { defaultValue: '/about/productssim.png' })}
+            unoptimized={/^https?:/.test(t('siteInfo.aboutProductsImage', { defaultValue: '/about/productssim.png' }))}
                     alt="Vibio products"
                     fill
                     sizes="(max-width: 1024px) 100vw, 48vw"
@@ -156,7 +158,8 @@ export default function AboutPageClient() {
               <div className="surface-panel relative min-h-[245px] overflow-hidden p-4">
                 <div className="relative h-full overflow-hidden rounded-[28px] bg-[#F5F0E7]">
                   <Image
-                    src="/about/external.png"
+                    src={t('siteInfo.aboutExteriorImage', { defaultValue: '/about/external.png' })}
+            unoptimized={/^https?:/.test(t('siteInfo.aboutExteriorImage', { defaultValue: '/about/external.png' }))}
                     alt="Vibio boutique exterior"
                     fill
                     sizes="360px"
@@ -218,7 +221,8 @@ export default function AboutPageClient() {
             <div className="grid lg:grid-cols-[0.92fr_1.08fr]">
               <div className="relative min-h-[360px] bg-[#F5F0E7]">
                 <Image
-                  src="/about/interieur.png"
+                  src={t('siteInfo.aboutInteriorImage', { defaultValue: '/about/interieur.png' })}
+            unoptimized={/^https?:/.test(t('siteInfo.aboutInteriorImage', { defaultValue: '/about/interieur.png' }))}
                   alt="Vibio boutique interior"
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"

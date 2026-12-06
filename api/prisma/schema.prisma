@@ -219,6 +219,15 @@ model HomepageContent {
   @@map("homepage_content")
 }
 
+model SiteContent {
+  id        String @id @default("storefront")
+  values    Json @default("{}")
+  revision  Int @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@map("site_content")
+}
+
 model Variant {
   // Variant labels are localized independently from the product name.
   id         String      @id @default(cuid())

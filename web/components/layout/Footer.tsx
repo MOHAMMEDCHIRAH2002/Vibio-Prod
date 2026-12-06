@@ -5,7 +5,8 @@ import { usePublicCategories } from '@/hooks/usePublicCategories';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
-import { hasWhatsApp, socialLinks, storeConfig, whatsappHref } from '@/lib/storeConfig';
+import { socialLinks } from '@/lib/storeConfig';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 import BrandLogo from '@/components/common/BrandLogo';
 import styles from './Footer.module.css';
 import { categoriesWithProducts } from '@/lib/categoryUtils';
@@ -47,6 +48,7 @@ const legalLinks = [
 
 export default function Footer() {
   const { t } = useTranslation();
+  const { hasWhatsApp, storeConfig, whatsappHref } = useStoreConfig();
   const { data: categories } = usePublicCategories();
   const shopLinks = categoriesWithProducts((categories ?? []) as Category[]).flatMap((category) =>
       [category, ...(category.children ?? [])].map((item) => ({
@@ -97,7 +99,7 @@ export default function Footer() {
             </p>
             <div className={styles.details}>
               {[
-                { icon: Mail, label: 'contact@vibio.ma' },
+                { icon: Mail, label: t('siteInfo.email', { defaultValue: 'contact@vibio.ma' }) },
                 { icon: Phone, label: storeConfig.phone },
                 { icon: MapPin, label: `${storeConfig.city}, ${storeConfig.country}` },
               ].map(({ icon: Icon, label }) => (

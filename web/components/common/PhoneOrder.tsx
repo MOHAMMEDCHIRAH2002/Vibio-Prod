@@ -4,10 +4,8 @@ import { useState } from 'react';
 import { Phone, Copy, Check, MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
-import { storeConfig } from '@/lib/storeConfig';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
-const STORE_PHONE = storeConfig.phone;
-const STORE_WHATSAPP = storeConfig.whatsapp;
 
 export type PhoneOrderContext =
   | { kind: 'product'; name: string; url?: string; brand?: string; format?: string; quantity?: number; price?: string }
@@ -28,6 +26,9 @@ interface Props {
 
 export default function PhoneOrder({ context, className, variant = 'panel' }: Props) {
   const { t } = useTranslation();
+  const { storeConfig } = useStoreConfig();
+  const STORE_PHONE = storeConfig.phone;
+  const STORE_WHATSAPP = storeConfig.whatsapp;
   const [copied, setCopied] = useState(false);
 
   // Render nothing if the store hasn't configured any contact number.

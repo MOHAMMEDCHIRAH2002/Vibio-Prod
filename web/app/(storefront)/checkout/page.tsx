@@ -518,7 +518,7 @@ export default function CheckoutPage() {
             <div className="surface-shell h-fit p-5 sm:p-6 lg:sticky lg:top-24">
               <p className="section-eyebrow">{t('checkout.summary')}</p>
               <h2 className="font-heading text-[2rem] leading-[0.98] tracking-[-0.05em] text-[#1E2519]">
-                Order overview
+                {t('checkout.orderOverview', { defaultValue: 'Order overview' })}
               </h2>
 
               <div className="mt-6 space-y-4">

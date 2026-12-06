@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "All migrations apply to an isolated local schema",
+    "Public read, real admin/customer/guest authorization and editable-field catalogue verified",
+    "Unknown/admin keys, unsafe images/maps, malformed fields, missing variables, empty/oversized text, duplicate keys and invalid request shapes rejected atomically",
+    "Bilingual publication persists, multiline policies survive, unchanged fields/languages remain intact, shared settings mirror, stale revisions conflict and reset restores defaults",
+    "Concurrent edits cannot overwrite one another; products, orders, stock and commerce data untouched"
+  ],
+  "schemaIsolation": true,
+  "productionDataModified": false
+}

@@ -224,8 +224,8 @@ export default function ShopCatalogue({
     <div className={styles.page}>
       <section className={styles.banner} aria-labelledby="shop-title">
         <Image
-          src={group?.image || routeCategory?.image || '/HeroStatic.png'}
-          unoptimized={!!group}
+          src={group?.image || routeCategory?.image || t('siteInfo.shopImage', { defaultValue: '/HeroStatic.png' })}
+          unoptimized={!!group || (!routeCategory && /^https?:/.test(t('siteInfo.shopImage', { defaultValue: '' })))}
           alt=""
           fill
           sizes="100vw"

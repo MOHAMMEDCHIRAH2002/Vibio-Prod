@@ -4,6 +4,8 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import fr from './locales/fr.json';
 import ar from './locales/ar.json';
+import siteContentAdminFr from './locales/siteContentAdmin.fr.json';
+import siteContentAdminAr from './locales/siteContentAdmin.ar.json';
 
 export const LANGUAGES = ['fr', 'ar'] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -43,15 +45,15 @@ export function applyDocumentDirection(lang: Language) {
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
     resources: {
-      fr: { translation: fr },
-      ar: { translation: ar },
+      fr: { translation: { ...fr, siteContentAdmin: siteContentAdminFr }, storefront: fr },
+      ar: { translation: { ...ar, siteContentAdmin: siteContentAdminAr }, storefront: ar },
     },
     // Always init with the default so server HTML === first client render.
     lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: LANGUAGES as unknown as string[],
     interpolation: { escapeValue: false },
-    react: { useSuspense: false },
+    react: { useSuspense: false, bindI18nStore: 'added removed' },
   });
 }
 

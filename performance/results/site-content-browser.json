@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Real admin editor searches fields, edits FR/AR and multiline policies, uploads through existing URL contract and publishes to isolated API",
+    "Publication updates server-rendered homepage and policy text; contact/WhatsApp settings reach storefront; anonymous cache revalidation denied",
+    "French/Arabic storefront and independent French admin language, 1440px/390px layouts, persisted values and language-specific restoration verified"
+  ],
+  "browser": "Microsoft Edge / Playwright",
+  "widths": [
+    1440,
+    390
+  ],
+  "pageErrors": [],
+  "database": "Disposable local schema",
+  "upload": "Existing upload response contract stubbed; external Cloudinary upload not exercised",
+  "productionDataModified": false
+}

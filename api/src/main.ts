@@ -3,12 +3,14 @@ import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import helmet from 'helmet';
 import compression from 'compression';
+import { json } from 'express';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const port = Number(process.env.PORT || 3001);
   const host = '0.0.0.0';
+  app.use('/api/admin/content/site', json({ limit: '1mb' }));
 
   app.use(helmet());
   app.use(compression());

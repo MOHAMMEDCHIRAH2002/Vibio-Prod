@@ -11,6 +11,18 @@ import { Prisma } from '@prisma/client';
 import { AdminGuard } from '../auth/guards/admin.guard';
 import { PrismaService } from '../common/prisma/prisma.service';
 import { HomepageContentDto } from './content.dto';
+import { SiteContentService } from './site-content.service';
+import { SaveSiteContentDto } from './site-content.dto';
+
+@Controller()
+export class SiteContentController {
+  constructor(private content: SiteContentService) {}
+  @Get('content/site') read() { return this.content.read(); }
+  @Get('admin/content/site') @UseGuards(AdminGuard)
+  adminRead() { return this.content.adminRead(); }
+  @Put('admin/content/site') @UseGuards(AdminGuard)
+  save(@Body() dto: SaveSiteContentDto) { return this.content.save(dto); }
+}
 
 @Controller()
 export class ContentController {
@@ -44,5 +56,5 @@ export class ContentController {
   }
 }
 
-@Module({ controllers: [ContentController] })
+@Module({ controllers: [ContentController, SiteContentController], providers: [SiteContentService] })
 export class ContentModule {}

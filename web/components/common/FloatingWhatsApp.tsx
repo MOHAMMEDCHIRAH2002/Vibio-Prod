@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslation } from 'react-i18next';
-import { hasWhatsApp, whatsappHref } from '@/lib/storeConfig';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 import styles from './FloatingWhatsApp.module.css';
 
 function WhatsAppIcon() {
@@ -14,6 +14,7 @@ function WhatsAppIcon() {
 
 export default function FloatingWhatsApp() {
   const { t } = useTranslation();
+  const { hasWhatsApp, whatsappHref } = useStoreConfig();
   if (!hasWhatsApp) return null;
 
   return (

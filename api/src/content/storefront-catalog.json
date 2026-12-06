@@ -1,0 +1,4019 @@
+[
+  {
+    "key": "curations.recommended",
+    "fr": "Notre sélection",
+    "ar": "اختياراتنا"
+  },
+  {
+    "key": "commerce.codHelp",
+    "fr": "Activez ou désactivez le paiement à la livraison proposé aux clients.",
+    "ar": "تفعيل أو تعطيل الدفع عند الاستلام المتاح للعملاء."
+  },
+  {
+    "key": "commerce.home",
+    "fr": "Accueil",
+    "ar": "الرئيسية"
+  },
+  {
+    "key": "commerce.productInformation",
+    "fr": "Informations produit",
+    "ar": "معلومات المنتج"
+  },
+  {
+    "key": "commerce.brand",
+    "fr": "Marque",
+    "ar": "العلامة التجارية"
+  },
+  {
+    "key": "commerce.brands",
+    "fr": "Marques",
+    "ar": "العلامات التجارية"
+  },
+  {
+    "key": "commerce.noBrand",
+    "fr": "Sans marque renseignée",
+    "ar": "لم تحدد العلامة التجارية"
+  },
+  {
+    "key": "commerce.origin",
+    "fr": "Origine du produit",
+    "ar": "بلد منشأ المنتج"
+  },
+  {
+    "key": "commerce.characteristics",
+    "fr": "Caractéristiques",
+    "ar": "الخصائص"
+  },
+  {
+    "key": "commerce.usageInstructions",
+    "fr": "Conseils d'utilisation",
+    "ar": "نصائح الاستعمال"
+  },
+  {
+    "key": "commerce.related",
+    "fr": "Produits associés",
+    "ar": "منتجات ذات صلة"
+  },
+  {
+    "key": "commerce.selected",
+    "fr": "{{count}} produit(s) sélectionné(s)",
+    "ar": "عدد المنتجات المحددة: {{count}}"
+  },
+  {
+    "key": "commerce.loadError",
+    "fr": "Chargement impossible. Veuillez réessayer.",
+    "ar": "تعذر التحميل. يرجى المحاولة مجدداً."
+  },
+  {
+    "key": "commerce.save",
+    "fr": "Enregistrer",
+    "ar": "حفظ"
+  },
+  {
+    "key": "commerce.saved",
+    "fr": "Modifications enregistrées",
+    "ar": "تم حفظ التغييرات"
+  },
+  {
+    "key": "commerce.cancel",
+    "fr": "Annuler",
+    "ar": "إلغاء"
+  },
+  {
+    "key": "commerce.edit",
+    "fr": "Modifier",
+    "ar": "تعديل"
+  },
+  {
+    "key": "commerce.delete",
+    "fr": "Supprimer",
+    "ar": "حذف"
+  },
+  {
+    "key": "commerce.safeBrandDelete",
+    "fr": "Une marque associée à des produits ne peut pas être supprimée. Réaffectez les produits au préalable.",
+    "ar": "لا يمكن حذف علامة مرتبطة بمنتجات. يرجى إعادة تعيين المنتجات أولاً."
+  },
+  {
+    "key": "commerce.settings",
+    "fr": "Livraison et paiement",
+    "ar": "التوصيل والدفع"
+  },
+  {
+    "key": "commerce.payments",
+    "fr": "Modes de paiement",
+    "ar": "طرق الدفع"
+  },
+  {
+    "key": "commerce.codEnabled",
+    "fr": "Paiement à la livraison activé",
+    "ar": "تفعيل الدفع عند الاستلام"
+  },
+  {
+    "key": "commerce.cardEnabled",
+    "fr": "Paiement par carte demandé",
+    "ar": "طلب تفعيل الدفع بالبطاقة"
+  },
+  {
+    "key": "commerce.cardUnavailable",
+    "fr": "Aucun prestataire de paiement par carte n'est intégré. L'activation est enregistrée, mais la carte restera indisponible pour les clients jusqu'à l'intégration d'un prestataire sécurisé.",
+    "ar": "لم يتم ربط مزود للدفع بالبطاقة. يتم حفظ الطلب، لكن الدفع بالبطاقة لن يظهر للعملاء حتى ربط مزود دفع آمن."
+  },
+  {
+    "key": "commerce.newDelivery",
+    "fr": "Ajouter un mode de livraison",
+    "ar": "إضافة طريقة توصيل"
+  },
+  {
+    "key": "commerce.deliveryName",
+    "fr": "Nom du mode",
+    "ar": "اسم طريقة التوصيل"
+  },
+  {
+    "key": "commerce.fee",
+    "fr": "Frais (DH)",
+    "ar": "الرسوم (DH)"
+  },
+  {
+    "key": "commerce.minDays",
+    "fr": "Délai minimum (jours)",
+    "ar": "المدة الدنيا بالأيام"
+  },
+  {
+    "key": "commerce.maxDays",
+    "fr": "Délai maximum (jours)",
+    "ar": "المدة القصوى بالأيام"
+  },
+  {
+    "key": "commerce.freeAbove",
+    "fr": "Livraison gratuite dès (DH, facultatif)",
+    "ar": "توصيل مجاني ابتداءً من (DH، اختياري)"
+  },
+  {
+    "key": "commerce.enabled",
+    "fr": "Activé",
+    "ar": "مفعّل"
+  },
+  {
+    "key": "commerce.zones",
+    "fr": "Zones de livraison",
+    "ar": "مناطق التوصيل"
+  },
+  {
+    "key": "commerce.zoneName",
+    "fr": "Nom de la zone",
+    "ar": "اسم المنطقة"
+  },
+  {
+    "key": "commerce.cities",
+    "fr": "Villes séparées par des virgules",
+    "ar": "المدن مفصولة بفواصل"
+  },
+  {
+    "key": "commerce.addZone",
+    "fr": "Ajouter une zone",
+    "ar": "إضافة منطقة"
+  },
+  {
+    "key": "commerce.zoneHelp",
+    "fr": "Le tarif de base s'applique aux autres villes. Une ville ne peut appartenir qu'à une zone par mode de livraison.",
+    "ar": "يطبق السعر الأساسي على المدن الأخرى. يجب ألا تتكرر المدينة في مناطق طريقة التوصيل نفسها."
+  },
+  {
+    "key": "commerce.popularity",
+    "fr": "Trier par popularité",
+    "ar": "الترتيب حسب الأكثر مبيعاً"
+  },
+  {
+    "key": "commerce.quantity",
+    "fr": "Quantité",
+    "ar": "الكمية"
+  },
+  {
+    "key": "commerce.unitPrice",
+    "fr": "Prix unitaire",
+    "ar": "سعر الوحدة"
+  },
+  {
+    "key": "commerce.format",
+    "fr": "Format",
+    "ar": "الحجم"
+  },
+  {
+    "key": "commerce.stockAvailable",
+    "fr": "En stock : {{count}}",
+    "ar": "متوفر: {{count}}"
+  },
+  {
+    "key": "commerce.outOfStock",
+    "fr": "Indisponible",
+    "ar": "غير متوفر"
+  },
+  {
+    "key": "commerce.decrease",
+    "fr": "Diminuer la quantité",
+    "ar": "تقليل الكمية"
+  },
+  {
+    "key": "commerce.increase",
+    "fr": "Augmenter la quantité",
+    "ar": "زيادة الكمية"
+  },
+  {
+    "key": "commerce.addToCart",
+    "fr": "Ajouter au panier",
+    "ar": "أضف إلى السلة"
+  },
+  {
+    "key": "commerce.buyNow",
+    "fr": "Acheter maintenant",
+    "ar": "اشتر الآن"
+  },
+  {
+    "key": "commerce.whatsapp",
+    "fr": "Commander par WhatsApp",
+    "ar": "اطلب عبر واتساب"
+  },
+  {
+    "key": "commerce.whatsappIntro",
+    "fr": "Bonjour, je souhaite commander ce produit :",
+    "ar": "مرحباً، أود طلب هذا المنتج:"
+  },
+  {
+    "key": "commerce.breadcrumb",
+    "fr": "Fil d'Ariane",
+    "ar": "مسار التنقل"
+  },
+  {
+    "key": "commerce.gallery",
+    "fr": "Galerie du produit",
+    "ar": "صور المنتج"
+  },
+  {
+    "key": "commerce.imageNumber",
+    "fr": "Voir l'image {{number}}",
+    "ar": "عرض الصورة {{number}}"
+  },
+  {
+    "key": "commerce.favorite",
+    "fr": "Ajouter ou retirer des favoris",
+    "ar": "إضافة أو إزالة من المفضلة"
+  },
+  {
+    "key": "commerce.delivery",
+    "fr": "Livraison",
+    "ar": "التوصيل"
+  },
+  {
+    "key": "commerce.days",
+    "fr": "{{min}} à {{max}} jours",
+    "ar": "من {{min}} إلى {{max}} أيام"
+  },
+  {
+    "key": "commerce.freeFrom",
+    "fr": "Offerte dès {{amount}}",
+    "ar": "مجاني ابتداءً من {{amount}}"
+  },
+  {
+    "key": "commerce.zoneNotice",
+    "fr": "Des tarifs par zone peuvent s'appliquer ; le montant exact est calculé au paiement selon votre ville.",
+    "ar": "قد تختلف الرسوم حسب المنطقة. يحتسب السعر النهائي عند الدفع حسب مدينتك."
+  },
+  {
+    "key": "commerce.noDelivery",
+    "fr": "Aucun mode de livraison disponible actuellement.",
+    "ar": "لا توجد طريقة توصيل متاحة حالياً."
+  },
+  {
+    "key": "commerce.description",
+    "fr": "Description",
+    "ar": "الوصف"
+  },
+  {
+    "key": "commerce.reviews",
+    "fr": "Avis clients",
+    "ar": "آراء العملاء"
+  },
+  {
+    "key": "commerce.noUsage",
+    "fr": "Les conseils d'utilisation ne sont pas encore renseignés. Contactez-nous pour plus d'informations.",
+    "ar": "لم تتم إضافة نصائح الاستعمال بعد. تواصل معنا لمزيد من المعلومات."
+  },
+  {
+    "key": "commerce.noReviews",
+    "fr": "Aucun avis client pour ce produit pour le moment.",
+    "ar": "لا توجد آراء عملاء لهذا المنتج حالياً."
+  },
+  {
+    "key": "commerce.directUnavailable",
+    "fr": "Le produit ou la quantité demandée n'est plus disponible.",
+    "ar": "المنتج أو الكمية المطلوبة غير متاحة حالياً."
+  },
+  {
+    "key": "commerce.checkoutUnavailable",
+    "fr": "La livraison ou le paiement est indisponible. Veuillez vérifier votre sélection ou nous contacter.",
+    "ar": "التوصيل أو الدفع غير متاح. يرجى مراجعة الاختيارات أو التواصل معنا."
+  },
+  {
+    "key": "commerce.followUs",
+    "fr": "Suivez-nous",
+    "ar": "تابعونا"
+  },
+  {
+    "key": "commerce.instagramQr",
+    "fr": "Scannez pour retrouver VIBIO sur Instagram",
+    "ar": "امسح الرمز لمتابعة VIBIO على إنستغرام"
+  },
+  {
+    "key": "commerce.myAccount",
+    "fr": "Mon compte",
+    "ar": "حسابي"
+  },
+  {
+    "key": "commerce.cookieMessage",
+    "fr": "Les cookies essentiels permettent le fonctionnement du site. Les cookies optionnels restent désactivés sans votre accord.",
+    "ar": "ملفات الارتباط الأساسية ضرورية لتشغيل الموقع. تبقى الملفات الاختيارية معطلة دون موافقتك."
+  },
+  {
+    "key": "commerce.accept",
+    "fr": "Accepter",
+    "ar": "قبول"
+  },
+  {
+    "key": "commerce.reject",
+    "fr": "Refuser",
+    "ar": "رفض"
+  },
+  {
+    "key": "commerce.continueWithout",
+    "fr": "Continuer sans accepter",
+    "ar": "المتابعة دون قبول"
+  },
+  {
+    "key": "loyalty.useTitle",
+    "fr": "Utiliser mes points",
+    "ar": "استخدام نقاطي"
+  },
+  {
+    "key": "loyalty.pointsAvailable",
+    "fr": "{{points}} points disponibles",
+    "ar": "{{points}} نقطة متاحة"
+  },
+  {
+    "key": "loyalty.notEnough",
+    "fr": "Cumulez au moins {{min}} points pour obtenir une réduction.",
+    "ar": "اجمع {{min}} نقطة على الأقل للحصول على خصم."
+  },
+  {
+    "key": "loyalty.pointsApplied",
+    "fr": "{{points}} points utilisés",
+    "ar": "تم استخدام {{points}} نقطة"
+  },
+  {
+    "key": "loyalty.decrease",
+    "fr": "Retirer des points",
+    "ar": "إنقاص النقاط"
+  },
+  {
+    "key": "loyalty.increase",
+    "fr": "Ajouter des points",
+    "ar": "زيادة النقاط"
+  },
+  {
+    "key": "loyalty.remove",
+    "fr": "Ne plus utiliser de points",
+    "ar": "عدم استخدام النقاط"
+  },
+  {
+    "key": "loyalty.useUpTo",
+    "fr": "Utiliser {{points}} points (−{{amount}})",
+    "ar": "استخدام {{points}} نقطة (−{{amount}})"
+  },
+  {
+    "key": "loyalty.apply",
+    "fr": "Appliquer",
+    "ar": "تطبيق"
+  },
+  {
+    "key": "loyalty.pointsLabel",
+    "fr": "Points ({{points}})",
+    "ar": "النقاط ({{points}})"
+  },
+  {
+    "key": "loyalty.balanceLabel",
+    "fr": "Solde de points",
+    "ar": "رصيد النقاط"
+  },
+  {
+    "key": "loyalty.pointsWord",
+    "fr": "points",
+    "ar": "نقطة"
+  },
+  {
+    "key": "loyalty.worth",
+    "fr": "Soit environ {{amount}} de réduction",
+    "ar": "أي ما يعادل خصمًا بقيمة {{amount}}"
+  },
+  {
+    "key": "loyalty.viewHistory",
+    "fr": "Voir l'historique",
+    "ar": "عرض السجل"
+  },
+  {
+    "key": "loyalty.howLabel",
+    "fr": "Comment ça marche",
+    "ar": "كيف تعمل"
+  },
+  {
+    "key": "loyalty.ruleEarn",
+    "fr": "1 DH dépensé = {{points}} point",
+    "ar": "1 درهم = {{points}} نقطة"
+  },
+  {
+    "key": "loyalty.ruleRedeem",
+    "fr": "{{points}} points = {{amount}} DH de réduction",
+    "ar": "{{points}} نقطة = {{amount}} درهم خصم"
+  },
+  {
+    "key": "loyalty.historyEyebrow",
+    "fr": "Fidélité",
+    "ar": "الولاء"
+  },
+  {
+    "key": "loyalty.historyTitle",
+    "fr": "Historique de vos points.",
+    "ar": "سجل نقاطك."
+  },
+  {
+    "key": "loyalty.historyEmpty",
+    "fr": "Aucun mouvement de points pour l'instant. Passez une commande pour commencer à cumuler.",
+    "ar": "لا توجد حركات نقاط بعد. قم بطلب لتبدأ في جمع النقاط."
+  },
+  {
+    "key": "loyalty.earned",
+    "fr": "Gagnés",
+    "ar": "مكتسبة"
+  },
+  {
+    "key": "loyalty.redeemed",
+    "fr": "Utilisés",
+    "ar": "مستخدمة"
+  },
+  {
+    "key": "loyalty.reversed",
+    "fr": "Annulés",
+    "ar": "ملغاة"
+  },
+  {
+    "key": "cookies.aria",
+    "fr": "Préférences de cookies",
+    "ar": "تفضيلات ملفات تعريف الارتباط"
+  },
+  {
+    "key": "cookies.eyebrow",
+    "fr": "Confidentialité",
+    "ar": "الخصوصية"
+  },
+  {
+    "key": "cookies.title",
+    "fr": "Nous respectons votre vie privée",
+    "ar": "نحن نحترم خصوصيتك"
+  },
+  {
+    "key": "cookies.message",
+    "fr": "Nous utilisons des cookies essentiels au fonctionnement du site, et — avec votre accord — des cookies de mesure d'audience et marketing pour améliorer votre expérience. Vous pouvez accepter, refuser ou choisir vos préférences. Consultez notre",
+    "ar": "نستخدم ملفات تعريف ارتباط ضرورية لتشغيل الموقع، وبموافقتك ملفات للتحليلات والتسويق لتحسين تجربتك. يمكنك القبول أو الرفض أو تحديد تفضيلاتك. اطّلع على"
+  },
+  {
+    "key": "cookies.privacyLink",
+    "fr": "politique de confidentialité",
+    "ar": "سياسة الخصوصية"
+  },
+  {
+    "key": "cookies.accept",
+    "fr": "Tout accepter",
+    "ar": "قبول الكل"
+  },
+  {
+    "key": "cookies.reject",
+    "fr": "Tout refuser",
+    "ar": "رفض الكل"
+  },
+  {
+    "key": "cookies.manage",
+    "fr": "Gérer les préférences",
+    "ar": "إدارة التفضيلات"
+  },
+  {
+    "key": "cookies.savePreferences",
+    "fr": "Enregistrer mes choix",
+    "ar": "حفظ اختياراتي"
+  },
+  {
+    "key": "cookies.alwaysOn",
+    "fr": "Toujours actif",
+    "ar": "مفعّل دائمًا"
+  },
+  {
+    "key": "cookies.necessaryTitle",
+    "fr": "Nécessaires",
+    "ar": "الضرورية"
+  },
+  {
+    "key": "cookies.necessaryDesc",
+    "fr": "Indispensables au panier, à la connexion et au paiement. Toujours activés.",
+    "ar": "ضرورية للسلة وتسجيل الدخول والدفع. مفعّلة دائمًا."
+  },
+  {
+    "key": "cookies.analyticsTitle",
+    "fr": "Mesure d'audience",
+    "ar": "التحليلات"
+  },
+  {
+    "key": "cookies.analyticsDesc",
+    "fr": "Nous aident à comprendre l'utilisation du site pour l'améliorer.",
+    "ar": "تساعدنا على فهم استخدام الموقع لتحسينه."
+  },
+  {
+    "key": "cookies.marketingTitle",
+    "fr": "Marketing",
+    "ar": "التسويق"
+  },
+  {
+    "key": "cookies.marketingDesc",
+    "fr": "Utilisés pour vous proposer des offres et contenus pertinents.",
+    "ar": "تُستخدم لتقديم عروض ومحتوى ملائم لك."
+  },
+  {
+    "key": "common.shopNow",
+    "fr": "Acheter maintenant",
+    "ar": "تسوّق الآن"
+  },
+  {
+    "key": "common.explore",
+    "fr": "Explorer",
+    "ar": "اكتشف"
+  },
+  {
+    "key": "common.exploreCollections",
+    "fr": "Explorer les collections",
+    "ar": "اكتشف المجموعات"
+  },
+  {
+    "key": "common.viewProduct",
+    "fr": "Voir le produit",
+    "ar": "عرض المنتج"
+  },
+  {
+    "key": "common.view",
+    "fr": "Voir",
+    "ar": "عرض"
+  },
+  {
+    "key": "common.from",
+    "fr": "À partir de",
+    "ar": "ابتداءً من"
+  },
+  {
+    "key": "common.browseAll",
+    "fr": "Voir tous les produits",
+    "ar": "تصفّح كل المنتجات"
+  },
+  {
+    "key": "common.discover",
+    "fr": "Découvrir",
+    "ar": "اكتشف"
+  },
+  {
+    "key": "common.search",
+    "fr": "Rechercher",
+    "ar": "بحث"
+  },
+  {
+    "key": "common.signIn",
+    "fr": "Se connecter",
+    "ar": "تسجيل الدخول"
+  },
+  {
+    "key": "common.visitStore",
+    "fr": "Visiter notre magasin",
+    "ar": "زيارة متجرنا"
+  },
+  {
+    "key": "common.loading",
+    "fr": "Chargement…",
+    "ar": "جارٍ التحميل…"
+  },
+  {
+    "key": "store.eyebrow",
+    "fr": "Notre boutique",
+    "ar": "متجرنا"
+  },
+  {
+    "key": "store.title",
+    "fr": "Passez nous voir en boutique.",
+    "ar": "زورونا في المتجر."
+  },
+  {
+    "key": "store.subtitle",
+    "fr": "Retrouvez la sélection Vibio en personne — thé, café, dattes, chocolat et cadeaux, dans un écrin pensé pour les sens.",
+    "ar": "اكتشفوا تشكيلة Vibio على الطبيعة — شاي وقهوة وتمر وشوكولاتة وهدايا، في فضاء صُمّم لكل الحواس."
+  },
+  {
+    "key": "store.homeTitle",
+    "fr": "Vivez Vibio en boutique.",
+    "ar": "عيشوا تجربة Vibio في المتجر."
+  },
+  {
+    "key": "store.homeSubtitle",
+    "fr": "Notre équipe vous accueille à Casablanca pour découvrir, sentir et goûter la collection avant d'acheter.",
+    "ar": "يرحّب بكم فريقنا في الدار البيضاء لاكتشاف التشكيلة وتذوّقها قبل الشراء."
+  },
+  {
+    "key": "store.addressLabel",
+    "fr": "Adresse",
+    "ar": "العنوان"
+  },
+  {
+    "key": "store.hoursLabel",
+    "fr": "Horaires d'ouverture",
+    "ar": "ساعات العمل"
+  },
+  {
+    "key": "store.phoneLabel",
+    "fr": "Téléphone",
+    "ar": "الهاتف"
+  },
+  {
+    "key": "store.closed",
+    "fr": "Fermé",
+    "ar": "مغلق"
+  },
+  {
+    "key": "store.callNow",
+    "fr": "Appeler maintenant",
+    "ar": "اتصل الآن"
+  },
+  {
+    "key": "store.messageWhatsApp",
+    "fr": "Écrire sur WhatsApp",
+    "ar": "راسلنا على واتساب"
+  },
+  {
+    "key": "store.getDirections",
+    "fr": "Itinéraire",
+    "ar": "الاتجاهات"
+  },
+  {
+    "key": "store.mapTitle",
+    "fr": "Carte de la boutique Vibio",
+    "ar": "خريطة متجر Vibio"
+  },
+  {
+    "key": "store.openInMaps",
+    "fr": "Ouvrir dans Google Maps",
+    "ar": "افتح في خرائط جوجل"
+  },
+  {
+    "key": "store.waMessage",
+    "fr": "Bonjour, je souhaite visiter la boutique Vibio.",
+    "ar": "مرحبًا، أرغب في زيارة متجر Vibio."
+  },
+  {
+    "key": "store.days.monToFri",
+    "fr": "Lundi – Vendredi",
+    "ar": "الإثنين – الجمعة"
+  },
+  {
+    "key": "store.days.saturday",
+    "fr": "Samedi",
+    "ar": "السبت"
+  },
+  {
+    "key": "store.days.sunday",
+    "fr": "Dimanche",
+    "ar": "الأحد"
+  },
+  {
+    "key": "contact.eyebrow",
+    "fr": "Contact",
+    "ar": "تواصل معنا"
+  },
+  {
+    "key": "contact.title",
+    "fr": "Laissez-nous composer le bon rituel.",
+    "ar": "دعنا نكوّن الطقس المناسب لك."
+  },
+  {
+    "key": "contact.subtitle",
+    "fr": "Que vous choisissiez un cadeau, affiniez une commande ou cherchiez une recommandation sur mesure, l'équipe Vibio vous accompagne avec le même soin premium que la boutique.",
+    "ar": "سواء كنت تختار هدية أو تنقّح طلباً أو تبحث عن توصية مخصّصة، فريق Vibio هنا لإرشادك بالعناية الفاخرة نفسها التي يقدّمها المتجر."
+  },
+  {
+    "key": "contact.replyTime",
+    "fr": "24h",
+    "ar": "24 ساعة"
+  },
+  {
+    "key": "contact.replyTimeLabel",
+    "fr": "délai de réponse habituel",
+    "ar": "زمن الردّ المعتاد"
+  },
+  {
+    "key": "contact.concierge",
+    "fr": "Conciergerie",
+    "ar": "كونسيرج"
+  },
+  {
+    "key": "contact.giftSupport",
+    "fr": "assistance cadeaux",
+    "ar": "دعم الهدايا"
+  },
+  {
+    "key": "contact.casablanca",
+    "fr": "Casablanca",
+    "ar": "الدار البيضاء"
+  },
+  {
+    "key": "contact.basedMorocco",
+    "fr": "basée au Maroc",
+    "ar": "مقرّنا في المغرب"
+  },
+  {
+    "key": "contact.speakWithUs",
+    "fr": "Parlez-nous",
+    "ar": "تحدّث إلينا"
+  },
+  {
+    "key": "contact.conciergeTitle",
+    "fr": "Une assistance concierge au ton personnel.",
+    "ar": "دعم كونسيرج بلمسة شخصية."
+  },
+  {
+    "key": "contact.emailUs",
+    "fr": "Écrivez-nous",
+    "ar": "راسلنا"
+  },
+  {
+    "key": "contact.emailSub",
+    "fr": "Nous répondons aux demandes produits et cadeaux sous un jour ouvré.",
+    "ar": "نردّ على طلبات المنتجات والهدايا خلال يوم عمل واحد."
+  },
+  {
+    "key": "contact.callUs",
+    "fr": "Appelez-nous",
+    "ar": "اتصل بنا"
+  },
+  {
+    "key": "contact.callSub",
+    "fr": "Disponible du lundi au vendredi de 9h00 à 18h00.",
+    "ar": "متاح من الإثنين إلى الجمعة من 9:00 إلى 18:00."
+  },
+  {
+    "key": "contact.visitTitle",
+    "fr": "Visite sur rendez-vous",
+    "ar": "زيارة بموعد مسبق"
+  },
+  {
+    "key": "contact.visitSub",
+    "fr": "Des rendez-vous privés sont disponibles pour les demandes de cadeaux sur mesure.",
+    "ar": "تتوفّر مواعيد خاصة لطلبات الهدايا المخصّصة."
+  },
+  {
+    "key": "contact.whatsapp",
+    "fr": "Continuer sur WhatsApp",
+    "ar": "المتابعة عبر واتساب"
+  },
+  {
+    "key": "contact.received",
+    "fr": "Message reçu.",
+    "ar": "تمّ استلام رسالتك."
+  },
+  {
+    "key": "contact.receivedDesc",
+    "fr": "Merci de nous avoir contactés. Nous reviendrons vers vous avec une réponse réfléchie dans les meilleurs délais.",
+    "ar": "شكراً لتواصلك معنا. سنعود إليك بردّ مدروس في أقرب وقت ممكن."
+  },
+  {
+    "key": "contact.inquiryForm",
+    "fr": "Formulaire de demande",
+    "ar": "نموذج الاستفسار"
+  },
+  {
+    "key": "contact.tellUs",
+    "fr": "Dites-nous ce dont vous avez besoin.",
+    "ar": "أخبرنا بما تحتاجه."
+  },
+  {
+    "key": "contact.name",
+    "fr": "Nom",
+    "ar": "الاسم"
+  },
+  {
+    "key": "contact.email",
+    "fr": "E-mail",
+    "ar": "البريد الإلكتروني"
+  },
+  {
+    "key": "contact.subject",
+    "fr": "Sujet",
+    "ar": "الموضوع"
+  },
+  {
+    "key": "contact.message",
+    "fr": "Message",
+    "ar": "الرسالة"
+  },
+  {
+    "key": "contact.send",
+    "fr": "Envoyer le message",
+    "ar": "إرسال الرسالة"
+  },
+  {
+    "key": "contact.errName",
+    "fr": "Veuillez saisir votre nom",
+    "ar": "يرجى إدخال اسمك"
+  },
+  {
+    "key": "contact.errEmail",
+    "fr": "Veuillez saisir un e-mail valide",
+    "ar": "يرجى إدخال بريد إلكتروني صحيح"
+  },
+  {
+    "key": "contact.errSubject",
+    "fr": "Veuillez saisir un sujet",
+    "ar": "يرجى إدخال موضوع"
+  },
+  {
+    "key": "contact.errMessage",
+    "fr": "Le message doit contenir au moins 10 caractères",
+    "ar": "يجب أن تحتوي الرسالة على 10 أحرف على الأقل"
+  },
+  {
+    "key": "contact.errSend",
+    "fr": "Échec de l'envoi. Veuillez réessayer.",
+    "ar": "تعذّر الإرسال. يرجى المحاولة مرة أخرى."
+  },
+  {
+    "key": "callback.title",
+    "fr": "Demander à être rappelé",
+    "ar": "اطلب معاودة الاتصال"
+  },
+  {
+    "key": "callback.subtitle",
+    "fr": "Laissez votre numéro, nous vous rappelons.",
+    "ar": "اترك رقمك وسنعاود الاتصال بك."
+  },
+  {
+    "key": "callback.name",
+    "fr": "Votre nom",
+    "ar": "اسمك"
+  },
+  {
+    "key": "callback.phone",
+    "fr": "Numéro de téléphone",
+    "ar": "رقم الهاتف"
+  },
+  {
+    "key": "callback.preferredTime",
+    "fr": "Moment préféré (optionnel)",
+    "ar": "الوقت المفضّل (اختياري)"
+  },
+  {
+    "key": "callback.submit",
+    "fr": "Demander un rappel",
+    "ar": "اطلب معاودة الاتصال"
+  },
+  {
+    "key": "callback.success",
+    "fr": "Merci ! Nous vous rappellerons bientôt.",
+    "ar": "شكرًا! سنعاود الاتصال بك قريبًا."
+  },
+  {
+    "key": "callback.errName",
+    "fr": "Veuillez saisir votre nom",
+    "ar": "يرجى إدخال اسمك"
+  },
+  {
+    "key": "callback.errPhone",
+    "fr": "Veuillez saisir un numéro valide",
+    "ar": "يرجى إدخال رقم صحيح"
+  },
+  {
+    "key": "inquiry.title",
+    "fr": "Une question sur ce produit ?",
+    "ar": "لديك سؤال عن هذا المنتج؟"
+  },
+  {
+    "key": "inquiry.about",
+    "fr": "Posez votre question sur « {{name}} » et notre équipe vous répondra.",
+    "ar": "اطرح سؤالك عن «{{name}}» وسيجيبك فريقنا."
+  },
+  {
+    "key": "inquiry.name",
+    "fr": "Votre nom",
+    "ar": "اسمك"
+  },
+  {
+    "key": "inquiry.phone",
+    "fr": "Téléphone (optionnel)",
+    "ar": "الهاتف (اختياري)"
+  },
+  {
+    "key": "inquiry.email",
+    "fr": "E-mail (optionnel)",
+    "ar": "البريد الإلكتروني (اختياري)"
+  },
+  {
+    "key": "inquiry.message",
+    "fr": "Votre question",
+    "ar": "سؤالك"
+  },
+  {
+    "key": "inquiry.submit",
+    "fr": "Envoyer la question",
+    "ar": "إرسال السؤال"
+  },
+  {
+    "key": "inquiry.success",
+    "fr": "Question envoyée ! Nous vous répondrons rapidement.",
+    "ar": "تم إرسال سؤالك! سنجيبك قريبًا."
+  },
+  {
+    "key": "inquiry.errRequired",
+    "fr": "Veuillez saisir votre nom et votre question",
+    "ar": "يرجى إدخال اسمك وسؤالك"
+  },
+  {
+    "key": "orderMod.title",
+    "fr": "Demander une modification",
+    "ar": "طلب تعديل"
+  },
+  {
+    "key": "orderMod.subtitle",
+    "fr": "Besoin de changer l'adresse, les articles ou d'annuler ? Envoyez-nous votre demande.",
+    "ar": "تريد تغيير العنوان أو المنتجات أو الإلغاء؟ أرسل لنا طلبك."
+  },
+  {
+    "key": "orderMod.placeholder",
+    "fr": "Décrivez la modification souhaitée…",
+    "ar": "صف التعديل المطلوب…"
+  },
+  {
+    "key": "orderMod.submit",
+    "fr": "Envoyer la demande",
+    "ar": "إرسال الطلب"
+  },
+  {
+    "key": "orderMod.success",
+    "fr": "Demande envoyée. Notre équipe vous recontactera.",
+    "ar": "تم إرسال الطلب. سيتواصل معك فريقنا."
+  },
+  {
+    "key": "orderMod.errShort",
+    "fr": "Merci de détailler votre demande (5 caractères min.)",
+    "ar": "يرجى تفصيل طلبك (5 أحرف على الأقل)"
+  },
+  {
+    "key": "wishlist.savedSelections",
+    "fr": "Sélections enregistrées",
+    "ar": "اختيارات محفوظة"
+  },
+  {
+    "key": "wishlist.title",
+    "fr": "Votre sélection personnelle.",
+    "ar": "اختيارك الشخصي."
+  },
+  {
+    "key": "wishlist.subtitle",
+    "fr": "Gardez les produits que vous souhaitez revoir dans un espace calme et premium, au lieu de les perdre dans la boutique.",
+    "ar": "احتفظ بالمنتجات التي تريد العودة إليها في مساحة هادئة وفاخرة بدلاً من فقدانها في المتجر."
+  },
+  {
+    "key": "wishlist.savedProduct",
+    "fr": "produit enregistré",
+    "ar": "منتج محفوظ"
+  },
+  {
+    "key": "wishlist.savedProducts",
+    "fr": "produits enregistrés",
+    "ar": "منتجات محفوظة"
+  },
+  {
+    "key": "wishlist.easy",
+    "fr": "Facile",
+    "ar": "سهل"
+  },
+  {
+    "key": "wishlist.revisitFlow",
+    "fr": "parcours de retour",
+    "ar": "تجربة العودة"
+  },
+  {
+    "key": "wishlist.curated",
+    "fr": "Sélection",
+    "ar": "منتقى"
+  },
+  {
+    "key": "wishlist.shortlist",
+    "fr": "liste restreinte",
+    "ar": "قائمة مختصرة"
+  },
+  {
+    "key": "wishlist.empty",
+    "fr": "Votre liste de favoris est encore vide.",
+    "ar": "قائمة مفضّلتك لا تزال فارغة."
+  },
+  {
+    "key": "wishlist.emptyDesc",
+    "fr": "Enregistrez les produits que vous aimez et retrouvez-les quand vous êtes prêt.",
+    "ar": "احفظ المنتجات التي تحبّها وعد إليها عندما تكون مستعداً."
+  },
+  {
+    "key": "wishlist.exploreCollection",
+    "fr": "Explorer la collection",
+    "ar": "استكشف المجموعة"
+  },
+  {
+    "key": "search.placeholder",
+    "fr": "Rechercher thés, café, dattes ou cadeaux…",
+    "ar": "ابحث عن الشاي أو القهوة أو التمور أو الهدايا…"
+  },
+  {
+    "key": "search.eyebrow",
+    "fr": "Rechercher dans la collection",
+    "ar": "ابحث في المجموعة"
+  },
+  {
+    "key": "search.title",
+    "fr": "Commencez à taper pour explorer.",
+    "ar": "ابدأ الكتابة للاستكشاف."
+  },
+  {
+    "key": "search.desc",
+    "fr": "Recherchez parmi les thés, rituels café, cadeaux chocolat et accessoires de maison sélectionnés.",
+    "ar": "ابحث في الشاي وطقوس القهوة وهدايا الشوكولاتة وإكسسوارات المنزل المنتقاة."
+  },
+  {
+    "key": "search.collection",
+    "fr": "Collection",
+    "ar": "مجموعة"
+  },
+  {
+    "key": "search.viewAllResults",
+    "fr": "Voir tous les résultats",
+    "ar": "عرض كل النتائج"
+  },
+  {
+    "key": "search.noProducts",
+    "fr": "Aucun produit trouvé",
+    "ar": "لا توجد منتجات"
+  },
+  {
+    "key": "search.tryBroader",
+    "fr": "Essayez un terme plus large ou parcourez toute la collection.",
+    "ar": "جرّب كلمة أوسع أو تصفّح المجموعة كاملة."
+  },
+  {
+    "key": "phoneOrder.title",
+    "fr": "Vous préférez commander par téléphone ?",
+    "ar": "تفضّل الطلب عبر الهاتف؟"
+  },
+  {
+    "key": "phoneOrder.subtitle",
+    "fr": "Appelez-nous ou écrivez-nous sur WhatsApp — nous prenons votre commande directement.",
+    "ar": "اتصل بنا أو راسلنا على واتساب — نستقبل طلبك مباشرةً."
+  },
+  {
+    "key": "phoneOrder.orderByPhone",
+    "fr": "Commander par appel",
+    "ar": "الطلب عبر الاتصال"
+  },
+  {
+    "key": "phoneOrder.whatsapp",
+    "fr": "Commander sur WhatsApp",
+    "ar": "الطلب عبر واتساب"
+  },
+  {
+    "key": "phoneOrder.copy",
+    "fr": "Copier le numéro",
+    "ar": "نسخ الرقم"
+  },
+  {
+    "key": "phoneOrder.copied",
+    "fr": "Numéro copié",
+    "ar": "تم نسخ الرقم"
+  },
+  {
+    "key": "phoneOrder.waProduct",
+    "fr": "Bonjour, je souhaite commander : {{name}} — {{url}}",
+    "ar": "مرحباً، أودّ طلب: {{name}} — {{url}}"
+  },
+  {
+    "key": "phoneOrder.waCart",
+    "fr": "Bonjour, je souhaite commander mon panier ({{count}} articles, total {{total}}).\n\nDétail de ma commande :\n{{items}}",
+    "ar": "مرحباً، أودّ طلب سلّتي ({{count}} عناصر، الإجمالي {{total}}).\n\nتفاصيل طلبي:\n{{items}}"
+  },
+  {
+    "key": "phoneOrder.waGeneric",
+    "fr": "Bonjour, je souhaite passer une commande.",
+    "ar": "مرحباً، أودّ تقديم طلب."
+  },
+  {
+    "key": "cart.yourSelection",
+    "fr": "Votre sélection",
+    "ar": "اختيارك"
+  },
+  {
+    "key": "cart.title",
+    "fr": "Panier",
+    "ar": "السلة"
+  },
+  {
+    "key": "cart.empty",
+    "fr": "Votre panier est vide",
+    "ar": "سلّتك فارغة"
+  },
+  {
+    "key": "cart.emptyDesc",
+    "fr": "Composez un nouveau rituel avec thé, café, dattes, chocolat et essentiels cadeaux.",
+    "ar": "كوّن طقساً جديداً من الشاي والقهوة والتمور والشوكولاتة وأساسيات الهدايا."
+  },
+  {
+    "key": "cart.exploreCollection",
+    "fr": "Explorer la collection",
+    "ar": "استكشف المجموعة"
+  },
+  {
+    "key": "cart.subtotal",
+    "fr": "Sous-total",
+    "ar": "المجموع الفرعي"
+  },
+  {
+    "key": "cart.discount",
+    "fr": "Réduction ({{code}})",
+    "ar": "خصم ({{code}})"
+  },
+  {
+    "key": "cart.shippingNote",
+    "fr": "Les frais de livraison et taxes finales sont calculés au paiement.",
+    "ar": "تُحتسب رسوم الشحن والضرائب النهائية عند الدفع."
+  },
+  {
+    "key": "cart.checkout",
+    "fr": "Paiement",
+    "ar": "الدفع"
+  },
+  {
+    "key": "cart.viewFull",
+    "fr": "Voir le panier complet",
+    "ar": "عرض السلة كاملة"
+  },
+  {
+    "key": "cart.continueShopping",
+    "fr": "Continuer mes achats",
+    "ar": "متابعة التسوّق"
+  },
+  {
+    "key": "cart.remove",
+    "fr": "Retirer",
+    "ar": "إزالة"
+  },
+  {
+    "key": "cart.total",
+    "fr": "Total",
+    "ar": "الإجمالي"
+  },
+  {
+    "key": "cart.items",
+    "fr": "{{count}} articles",
+    "ar": "{{count}} عناصر"
+  },
+  {
+    "key": "cart.stillEmpty",
+    "fr": "Votre panier est encore vide.",
+    "ar": "سلّتك لا تزال فارغة."
+  },
+  {
+    "key": "cart.stillEmptyDesc",
+    "fr": "Parcourez la nouvelle boutique de luxe et ajoutez des produits quand vous êtes prêt à composer votre rituel.",
+    "ar": "تصفّح المتجر الفاخر الجديد وأضف المنتجات عندما تكون مستعداً لتكوين طقسك."
+  },
+  {
+    "key": "cart.browseCollection",
+    "fr": "Parcourir la collection",
+    "ar": "تصفّح المجموعة"
+  },
+  {
+    "key": "cart.reviewEyebrow",
+    "fr": "Revue du panier",
+    "ar": "مراجعة السلة"
+  },
+  {
+    "key": "cart.reviewTitle",
+    "fr": "Un paiement plus serein commence ici.",
+    "ar": "دفع أكثر هدوءاً يبدأ من هنا."
+  },
+  {
+    "key": "cart.reviewDesc",
+    "fr": "Vérifiez vos produits sélectionnés, ajustez les quantités et passez au nouveau parcours de paiement premium.",
+    "ar": "راجع منتجاتك المحدّدة، وعدّل الكميات، وانتقل إلى مسار الدفع الفاخر الجديد."
+  },
+  {
+    "key": "cart.itemsSelected",
+    "fr": "articles sélectionnés",
+    "ar": "عناصر محدّدة"
+  },
+  {
+    "key": "cart.shipping",
+    "fr": "Livraison",
+    "ar": "الشحن"
+  },
+  {
+    "key": "cart.currentTotal",
+    "fr": "total actuel",
+    "ar": "الإجمالي الحالي"
+  },
+  {
+    "key": "cart.free",
+    "fr": "Offerte",
+    "ar": "مجاني"
+  },
+  {
+    "key": "cart.summary",
+    "fr": "Récapitulatif",
+    "ar": "الملخّص"
+  },
+  {
+    "key": "cart.orderOverview",
+    "fr": "Aperçu de la commande",
+    "ar": "نظرة عامة على الطلب"
+  },
+  {
+    "key": "cart.proceedCheckout",
+    "fr": "Passer au paiement",
+    "ar": "المتابعة إلى الدفع"
+  },
+  {
+    "key": "cart.each",
+    "fr": "{{price}} l'unité",
+    "ar": "{{price}} للوحدة"
+  },
+  {
+    "key": "shop.signInToSave",
+    "fr": "Connectez-vous pour enregistrer vos favoris",
+    "ar": "سجّل الدخول لحفظ المفضّلة"
+  },
+  {
+    "key": "shop.choose",
+    "fr": "Choisir",
+    "ar": "اختيار"
+  },
+  {
+    "key": "shop.adding",
+    "fr": "Ajout…",
+    "ar": "جارٍ الإضافة…"
+  },
+  {
+    "key": "shop.add",
+    "fr": "Ajouter",
+    "ar": "إضافة"
+  },
+  {
+    "key": "shop.startingFrom",
+    "fr": "À partir de",
+    "ar": "ابتداءً من"
+  },
+  {
+    "key": "shop.options",
+    "fr": "{{count}} options",
+    "ar": "{{count}} خيارات"
+  },
+  {
+    "key": "shop.eyebrow",
+    "fr": "Boutique sélectionnée",
+    "ar": "متجر منتقى"
+  },
+  {
+    "key": "shop.title",
+    "fr": "Découvrez la collection Vibio complète.",
+    "ar": "اكتشف مجموعة Vibio كاملة."
+  },
+  {
+    "key": "shop.subtitle",
+    "fr": "Parcourez thé, café, cadeaux gourmands et pièces artisanales pour la table dans une expérience d'achat plus calme et éditoriale.",
+    "ar": "تصفّح الشاي والقهوة والهدايا الفاخرة وقطع المائدة الحِرفية في تجربة تسوّق أهدأ وأكثر تحريرية."
+  },
+  {
+    "key": "shop.piecesAvailable",
+    "fr": "pièces disponibles",
+    "ar": "قطع متوفّرة"
+  },
+  {
+    "key": "shop.curated",
+    "fr": "Sélection",
+    "ar": "منتقى"
+  },
+  {
+    "key": "shop.collectionWorlds",
+    "fr": "univers de collection",
+    "ar": "عوالم المجموعة"
+  },
+  {
+    "key": "shop.usualDispatch",
+    "fr": "expédition habituelle",
+    "ar": "الشحن المعتاد"
+  },
+  {
+    "key": "shop.filters",
+    "fr": "Filtres",
+    "ar": "الفلاتر"
+  },
+  {
+    "key": "shop.sortNewest",
+    "fr": "Nouveautés",
+    "ar": "الأحدث"
+  },
+  {
+    "key": "shop.sortPriceAsc",
+    "fr": "Prix : croissant",
+    "ar": "السعر: تصاعدي"
+  },
+  {
+    "key": "shop.sortPriceDesc",
+    "fr": "Prix : décroissant",
+    "ar": "السعر: تنازلي"
+  },
+  {
+    "key": "shop.sortName",
+    "fr": "Nom A-Z",
+    "ar": "الاسم أ-ي"
+  },
+  {
+    "key": "shop.fourCols",
+    "fr": "Grille 4 colonnes",
+    "ar": "شبكة من 4 أعمدة"
+  },
+  {
+    "key": "shop.threeCols",
+    "fr": "Grille 3 colonnes",
+    "ar": "شبكة من 3 أعمدة"
+  },
+  {
+    "key": "shop.currentView",
+    "fr": "Vue actuelle",
+    "ar": "العرض الحالي"
+  },
+  {
+    "key": "shop.productsCount",
+    "fr": "{{count}} produits",
+    "ar": "{{count}} منتجات"
+  },
+  {
+    "key": "shop.noProducts",
+    "fr": "Aucun produit pour l'instant",
+    "ar": "لا توجد منتجات بعد"
+  },
+  {
+    "key": "shop.for",
+    "fr": "pour {{search}}",
+    "ar": "عن {{search}}"
+  },
+  {
+    "key": "shop.in",
+    "fr": "dans {{category}}",
+    "ar": "في {{category}}"
+  },
+  {
+    "key": "shop.from",
+    "fr": "À partir de {{price}} DH",
+    "ar": "ابتداءً من {{price}} درهم"
+  },
+  {
+    "key": "shop.to",
+    "fr": "Jusqu'à {{price}} DH",
+    "ar": "حتى {{price}} درهم"
+  },
+  {
+    "key": "shop.removeFilter",
+    "fr": "Retirer {{label}}",
+    "ar": "إزالة {{label}}"
+  },
+  {
+    "key": "shop.refineBrowse",
+    "fr": "Affiner la recherche",
+    "ar": "تحسين البحث"
+  },
+  {
+    "key": "shop.category",
+    "fr": "Catégorie",
+    "ar": "الفئة"
+  },
+  {
+    "key": "shop.allProducts",
+    "fr": "Tous les produits",
+    "ar": "كل المنتجات"
+  },
+  {
+    "key": "shop.priceRange",
+    "fr": "Fourchette de prix",
+    "ar": "نطاق السعر"
+  },
+  {
+    "key": "shop.minMad",
+    "fr": "Min (DH)",
+    "ar": "الأدنى (درهم)"
+  },
+  {
+    "key": "shop.maxMad",
+    "fr": "Max (DH)",
+    "ar": "الأقصى (درهم)"
+  },
+  {
+    "key": "shop.clearFilters",
+    "fr": "Effacer les filtres",
+    "ar": "مسح الفلاتر"
+  },
+  {
+    "key": "shop.curatedStorefront",
+    "fr": "Boutique sélectionnée",
+    "ar": "متجر مختار"
+  },
+  {
+    "key": "shop.discoverCollection",
+    "fr": "Découvrez la collection Vibio complète.",
+    "ar": "اكتشف مجموعة Vibio الكاملة."
+  },
+  {
+    "key": "shop.browseDescription",
+    "fr": "Parcourez thé, café, chocolats gourmands, soins naturels et cadeaux dans une sélection calme et raffinée.",
+    "ar": "تصفح الشاي والقهوة والشوكولاتة والعناية الطبيعية والهدايا في تشكيلة هادئة وراقية."
+  },
+  {
+    "key": "shop.exploreFilters",
+    "fr": "Explorer les filtres",
+    "ar": "استكشف الفلاتر"
+  },
+  {
+    "key": "shop.newArrivals",
+    "fr": "Nouveautés",
+    "ar": "وصل حديثًا"
+  },
+  {
+    "key": "shop.searchResults",
+    "fr": "Résultats pour",
+    "ar": "نتائج البحث عن"
+  },
+  {
+    "key": "shop.showingProducts",
+    "fr": "{{count}} produits",
+    "ar": "{{count}} منتجًا"
+  },
+  {
+    "key": "shop.previous",
+    "fr": "Précédent",
+    "ar": "السابق"
+  },
+  {
+    "key": "shop.next",
+    "fr": "Suivant",
+    "ar": "التالي"
+  },
+  {
+    "key": "checkout.stepAddress",
+    "fr": "Adresse",
+    "ar": "العنوان"
+  },
+  {
+    "key": "checkout.stepShipping",
+    "fr": "Livraison",
+    "ar": "الشحن"
+  },
+  {
+    "key": "checkout.stepPayment",
+    "fr": "Paiement",
+    "ar": "الدفع"
+  },
+  {
+    "key": "checkout.stepReview",
+    "fr": "Vérification",
+    "ar": "المراجعة"
+  },
+  {
+    "key": "checkout.stepOne",
+    "fr": "Étape 1",
+    "ar": "الخطوة 1"
+  },
+  {
+    "key": "checkout.stepTwo",
+    "fr": "Étape 2",
+    "ar": "الخطوة 2"
+  },
+  {
+    "key": "checkout.stepThree",
+    "fr": "Étape 3",
+    "ar": "الخطوة 3"
+  },
+  {
+    "key": "checkout.stepFour",
+    "fr": "Étape 4",
+    "ar": "الخطوة 4"
+  },
+  {
+    "key": "checkout.shippingAddress",
+    "fr": "Adresse de livraison",
+    "ar": "عنوان الشحن"
+  },
+  {
+    "key": "checkout.fullName",
+    "fr": "Nom complet",
+    "ar": "الاسم الكامل"
+  },
+  {
+    "key": "checkout.phone",
+    "fr": "Téléphone",
+    "ar": "الهاتف"
+  },
+  {
+    "key": "checkout.addressLine1",
+    "fr": "Adresse ligne 1",
+    "ar": "العنوان 1"
+  },
+  {
+    "key": "checkout.addressLine2",
+    "fr": "Adresse ligne 2",
+    "ar": "العنوان 2"
+  },
+  {
+    "key": "checkout.city",
+    "fr": "Ville",
+    "ar": "المدينة"
+  },
+  {
+    "key": "checkout.postalCode",
+    "fr": "Code postal",
+    "ar": "الرمز البريدي"
+  },
+  {
+    "key": "checkout.country",
+    "fr": "Pays",
+    "ar": "البلد"
+  },
+  {
+    "key": "checkout.continueShipping",
+    "fr": "Continuer vers la livraison",
+    "ar": "المتابعة إلى الشحن"
+  },
+  {
+    "key": "checkout.shippingMethod",
+    "fr": "Mode de livraison",
+    "ar": "طريقة الشحن"
+  },
+  {
+    "key": "checkout.standardDelivery",
+    "fr": "Livraison standard",
+    "ar": "الشحن العادي"
+  },
+  {
+    "key": "checkout.standardDays",
+    "fr": "3 à 5 jours ouvrés",
+    "ar": "من 3 إلى 5 أيام عمل"
+  },
+  {
+    "key": "checkout.expressDelivery",
+    "fr": "Livraison express",
+    "ar": "الشحن السريع"
+  },
+  {
+    "key": "checkout.expressDays",
+    "fr": "1 à 2 jours ouvrés",
+    "ar": "من يوم إلى يومين عمل"
+  },
+  {
+    "key": "checkout.free",
+    "fr": "Offerte",
+    "ar": "مجانًا"
+  },
+  {
+    "key": "checkout.back",
+    "fr": "Retour",
+    "ar": "رجوع"
+  },
+  {
+    "key": "checkout.continue",
+    "fr": "Continuer",
+    "ar": "متابعة"
+  },
+  {
+    "key": "checkout.paymentMethod",
+    "fr": "Mode de paiement",
+    "ar": "طريقة الدفع"
+  },
+  {
+    "key": "checkout.cashOnDelivery",
+    "fr": "Paiement à la livraison",
+    "ar": "الدفع عند الاستلام"
+  },
+  {
+    "key": "checkout.payWhenArrives",
+    "fr": "Payez à la réception de votre commande",
+    "ar": "ادفع عند وصول طلبك"
+  },
+  {
+    "key": "checkout.cardPayment",
+    "fr": "Carte bancaire",
+    "ar": "بطاقة بنكية"
+  },
+  {
+    "key": "checkout.comingSoon",
+    "fr": "Le paiement en ligne arrive bientôt",
+    "ar": "الدفع الإلكتروني قريبًا"
+  },
+  {
+    "key": "checkout.reviewOrder",
+    "fr": "Vérifier la commande",
+    "ar": "مراجعة الطلب"
+  },
+  {
+    "key": "checkout.reviewAndPlace",
+    "fr": "Vérifier et commander",
+    "ar": "مراجعة وإتمام الطلب"
+  },
+  {
+    "key": "checkout.shippingTo",
+    "fr": "Livraison à",
+    "ar": "الشحن إلى"
+  },
+  {
+    "key": "checkout.summary",
+    "fr": "Récapitulatif",
+    "ar": "الملخص"
+  },
+  {
+    "key": "checkout.orderOverview",
+    "fr": "Aperçu de la commande",
+    "ar": "تفاصيل الطلب"
+  },
+  {
+    "key": "checkout.promoCode",
+    "fr": "Code promo",
+    "ar": "رمز الخصم"
+  },
+  {
+    "key": "checkout.apply",
+    "fr": "Appliquer",
+    "ar": "تطبيق"
+  },
+  {
+    "key": "checkout.remove",
+    "fr": "Retirer",
+    "ar": "إزالة"
+  },
+  {
+    "key": "checkout.placingOrder",
+    "fr": "Commande en cours…",
+    "ar": "جارٍ تنفيذ الطلب…"
+  },
+  {
+    "key": "checkout.placeOrder",
+    "fr": "Commander",
+    "ar": "إتمام الطلب"
+  },
+  {
+    "key": "checkout.subtotal",
+    "fr": "Sous-total",
+    "ar": "المجموع الفرعي"
+  },
+  {
+    "key": "checkout.shipping",
+    "fr": "Livraison",
+    "ar": "الشحن"
+  },
+  {
+    "key": "checkout.discount",
+    "fr": "Réduction",
+    "ar": "الخصم"
+  },
+  {
+    "key": "checkout.total",
+    "fr": "Total",
+    "ar": "الإجمالي"
+  },
+  {
+    "key": "checkout.validationRequired",
+    "fr": "Ce champ est requis",
+    "ar": "هذا الحقل مطلوب"
+  },
+  {
+    "key": "checkout.validationName",
+    "fr": "Le nom doit contenir au moins 2 caractères",
+    "ar": "يجب أن يتكون الاسم من حرفين على الأقل"
+  },
+  {
+    "key": "checkout.validationPhone",
+    "fr": "Saisissez un numéro de téléphone valide",
+    "ar": "أدخل رقم هاتف صحيحًا"
+  },
+  {
+    "key": "checkout.signInToContinue",
+    "fr": "Connectez-vous pour continuer.",
+    "ar": "سجّل الدخول للمتابعة."
+  },
+  {
+    "key": "checkout.signInDescription",
+    "fr": "Le paiement est réservé aux clients connectés afin de sécuriser et relier les informations de votre commande à votre compte.",
+    "ar": "الدفع متاح للعملاء المسجلين للحفاظ على أمان تفاصيل طلبك وربطها بحسابك."
+  },
+  {
+    "key": "checkout.invalidPromo",
+    "fr": "Ce code promo n'est pas valide",
+    "ar": "رمز الخصم هذا غير صالح"
+  },
+  {
+    "key": "checkout.placeOrderFailed",
+    "fr": "Impossible de passer la commande",
+    "ar": "تعذر إتمام الطلب"
+  },
+  {
+    "key": "checkout.title",
+    "fr": "Paiement",
+    "ar": "الدفع"
+  },
+  {
+    "key": "checkout.headline",
+    "fr": "Finalisez votre commande en toute sérénité.",
+    "ar": "أتمم طلبك بهدوء ووضوح."
+  },
+  {
+    "key": "checkout.description",
+    "fr": "Un parcours plus clair, structuré et aligné avec l'expérience premium de Vibio.",
+    "ar": "تجربة دفع أوضح وأكثر تنظيمًا، متناسقة مع تجربة Vibio الراقية."
+  },
+  {
+    "key": "checkout.step",
+    "fr": "Étape {{number}}",
+    "ar": "الخطوة {{number}}"
+  },
+  {
+    "key": "checkout.promo",
+    "fr": "Promo",
+    "ar": "خصم"
+  },
+  {
+    "key": "checkout.countryDefault",
+    "fr": "Maroc",
+    "ar": "المغرب"
+  },
+  {
+    "key": "checkout.enterCode",
+    "fr": "Saisissez le code",
+    "ar": "أدخل الرمز"
+  },
+  {
+    "key": "account.orders",
+    "fr": "Commandes",
+    "ar": "الطلبات"
+  },
+  {
+    "key": "account.addresses",
+    "fr": "Adresses",
+    "ar": "العناوين"
+  },
+  {
+    "key": "account.settings",
+    "fr": "Paramètres",
+    "ar": "الإعدادات"
+  },
+  {
+    "key": "account.welcome",
+    "fr": "Bienvenue, {{name}}",
+    "ar": "مرحبًا، {{name}}"
+  },
+  {
+    "key": "account.accountSubtitle",
+    "fr": "Commandes, adresses, profil et favoris réunis au même endroit.",
+    "ar": "طلباتك وعناوينك وملفك ومفضلاتك في مكان واحد."
+  },
+  {
+    "key": "account.myOrders",
+    "fr": "Mes commandes",
+    "ar": "طلباتي"
+  },
+  {
+    "key": "account.trackPurchases",
+    "fr": "Suivez chaque achat au même endroit.",
+    "ar": "تابع كل مشترياتك في مكان واحد."
+  },
+  {
+    "key": "account.noOrders",
+    "fr": "Aucune commande pour le moment.",
+    "ar": "لا توجد طلبات بعد."
+  },
+  {
+    "key": "account.firstOrder",
+    "fr": "Votre première commande apparaîtra ici avec son suivi complet.",
+    "ar": "سيظهر طلبك الأول هنا مع تفاصيل التتبع."
+  },
+  {
+    "key": "account.startShopping",
+    "fr": "Commencer mes achats",
+    "ar": "ابدأ التسوق"
+  },
+  {
+    "key": "account.items",
+    "fr": "{{count}} article(s)",
+    "ar": "{{count}} عنصر"
+  },
+  {
+    "key": "account.free",
+    "fr": "Offerte",
+    "ar": "مجانًا"
+  },
+  {
+    "key": "account.settingsTitle",
+    "fr": "Gardez vos informations à jour.",
+    "ar": "حافظ على تحديث معلومات حسابك."
+  },
+  {
+    "key": "account.profileInformation",
+    "fr": "Informations du profil",
+    "ar": "معلومات الملف الشخصي"
+  },
+  {
+    "key": "account.fullName",
+    "fr": "Nom complet",
+    "ar": "الاسم الكامل"
+  },
+  {
+    "key": "account.email",
+    "fr": "E-mail",
+    "ar": "البريد الإلكتروني"
+  },
+  {
+    "key": "account.emailReadonly",
+    "fr": "L'e-mail ne peut pas être modifié ici.",
+    "ar": "لا يمكن تغيير البريد الإلكتروني هنا."
+  },
+  {
+    "key": "account.phone",
+    "fr": "Téléphone",
+    "ar": "الهاتف"
+  },
+  {
+    "key": "account.saveChanges",
+    "fr": "Enregistrer les modifications",
+    "ar": "حفظ التغييرات"
+  },
+  {
+    "key": "account.saving",
+    "fr": "Enregistrement…",
+    "ar": "جارٍ الحفظ…"
+  },
+  {
+    "key": "account.profileUpdated",
+    "fr": "Profil mis à jour",
+    "ar": "تم تحديث الملف الشخصي"
+  },
+  {
+    "key": "account.profileUpdateFailed",
+    "fr": "Échec de la mise à jour du profil",
+    "ar": "تعذر تحديث الملف الشخصي"
+  },
+  {
+    "key": "account.password",
+    "fr": "Mot de passe",
+    "ar": "كلمة المرور"
+  },
+  {
+    "key": "account.currentPassword",
+    "fr": "Mot de passe actuel",
+    "ar": "كلمة المرور الحالية"
+  },
+  {
+    "key": "account.newPassword",
+    "fr": "Nouveau mot de passe",
+    "ar": "كلمة المرور الجديدة"
+  },
+  {
+    "key": "account.confirmPassword",
+    "fr": "Confirmer le mot de passe",
+    "ar": "تأكيد كلمة المرور"
+  },
+  {
+    "key": "account.passwordChanged",
+    "fr": "Mot de passe modifié",
+    "ar": "تم تغيير كلمة المرور"
+  },
+  {
+    "key": "account.passwordChangeFailed",
+    "fr": "Impossible de modifier le mot de passe",
+    "ar": "تعذر تغيير كلمة المرور"
+  },
+  {
+    "key": "account.passwordMismatch",
+    "fr": "Les mots de passe ne correspondent pas",
+    "ar": "كلمتا المرور غير متطابقتين"
+  },
+  {
+    "key": "account.passwordRequired",
+    "fr": "Ce champ est requis",
+    "ar": "هذا الحقل مطلوب"
+  },
+  {
+    "key": "account.passwordLength",
+    "fr": "Au moins 8 caractères",
+    "ar": "8 أحرف على الأقل"
+  },
+  {
+    "key": "account.welcomeBack",
+    "fr": "Bon retour",
+    "ar": "مرحبًا بعودتك"
+  },
+  {
+    "key": "account.addressesDescription",
+    "fr": "Gardez vos informations de livraison prêtes pour un paiement plus rapide.",
+    "ar": "احتفظ بتفاصيل التوصيل جاهزة لدفع أسرع."
+  },
+  {
+    "key": "account.settingsDescription",
+    "fr": "Mettez à jour votre profil, votre mot de passe et vos préférences.",
+    "ar": "حدّث ملفك الشخصي وكلمة المرور والتفضيلات."
+  },
+  {
+    "key": "account.trackingReady",
+    "fr": "suivi disponible",
+    "ar": "التتبع جاهز"
+  },
+  {
+    "key": "account.savedEdit",
+    "fr": "sélection enregistrée",
+    "ar": "محفوظ"
+  },
+  {
+    "key": "account.details",
+    "fr": "Coordonnées",
+    "ar": "التفاصيل"
+  },
+  {
+    "key": "account.upToDate",
+    "fr": "à jour",
+    "ar": "محدّثة"
+  },
+  {
+    "key": "account.note",
+    "fr": "Note du compte",
+    "ar": "ملاحظة الحساب"
+  },
+  {
+    "key": "account.nextOrder",
+    "fr": "Votre prochaine commande sera plus simple.",
+    "ar": "سيكون طلبك التالي أسهل."
+  },
+  {
+    "key": "account.noteDescription",
+    "fr": "Enregistrez une adresse, gardez vos favoris à portée de main et profitez d'une expérience plus fluide.",
+    "ar": "احفظ عنوانًا واحتفظ بمفضلاتك قريبة واستمتع بتجربة أكثر سلاسة."
+  },
+  {
+    "key": "account.profile",
+    "fr": "Profil",
+    "ar": "الملف الشخصي"
+  },
+  {
+    "key": "account.member",
+    "fr": "Membre Vibio",
+    "ar": "عضو Vibio"
+  },
+  {
+    "key": "account.updateDetails",
+    "fr": "Mettre à jour vos informations",
+    "ar": "تحديث معلوماتك"
+  },
+  {
+    "key": "account.status.pending",
+    "fr": "En attente",
+    "ar": "قيد الانتظار"
+  },
+  {
+    "key": "account.status.confirmed",
+    "fr": "Confirmée",
+    "ar": "مؤكد"
+  },
+  {
+    "key": "account.status.processing",
+    "fr": "En préparation",
+    "ar": "قيد التحضير"
+  },
+  {
+    "key": "account.status.shipped",
+    "fr": "Expédiée",
+    "ar": "تم الشحن"
+  },
+  {
+    "key": "account.status.delivered",
+    "fr": "Livrée",
+    "ar": "تم التسليم"
+  },
+  {
+    "key": "account.status.cancelled",
+    "fr": "Annulée",
+    "ar": "ملغى"
+  },
+  {
+    "key": "account.status.refunded",
+    "fr": "Remboursée",
+    "ar": "مسترد"
+  },
+  {
+    "key": "account.orderPlaced",
+    "fr": "Commande passée avec succès",
+    "ar": "تم تنفيذ الطلب بنجاح"
+  },
+  {
+    "key": "account.orderConfirmation",
+    "fr": "Merci pour votre commande. Vous recevrez bientôt un e-mail de confirmation.",
+    "ar": "شكرًا لطلبك. ستصلك رسالة تأكيد بالبريد الإلكتروني قريبًا."
+  },
+  {
+    "key": "account.backToOrders",
+    "fr": "Retour aux commandes",
+    "ar": "العودة إلى الطلبات"
+  },
+  {
+    "key": "account.orderProgress",
+    "fr": "Suivi de la commande",
+    "ar": "تقدم الطلب"
+  },
+  {
+    "key": "account.trackingNumber",
+    "fr": "Numéro de suivi",
+    "ar": "رقم التتبع"
+  },
+  {
+    "key": "account.itemsTitle",
+    "fr": "Articles",
+    "ar": "العناصر"
+  },
+  {
+    "key": "account.orderTotal",
+    "fr": "Total de la commande",
+    "ar": "إجمالي الطلب"
+  },
+  {
+    "key": "account.addressAdded",
+    "fr": "Adresse ajoutée",
+    "ar": "تمت إضافة العنوان"
+  },
+  {
+    "key": "account.addressAddFailed",
+    "fr": "Échec de l'ajout de l'adresse",
+    "ar": "تعذر إضافة العنوان"
+  },
+  {
+    "key": "account.addressUpdated",
+    "fr": "Adresse mise à jour",
+    "ar": "تم تحديث العنوان"
+  },
+  {
+    "key": "account.addressUpdateFailed",
+    "fr": "Échec de la mise à jour de l'adresse",
+    "ar": "تعذر تحديث العنوان"
+  },
+  {
+    "key": "account.addressRemoved",
+    "fr": "Adresse supprimée",
+    "ar": "تم حذف العنوان"
+  },
+  {
+    "key": "account.addressesTitle",
+    "fr": "Détails de livraison, prêts à l'emploi.",
+    "ar": "تفاصيل التوصيل جاهزة."
+  },
+  {
+    "key": "account.addAddress",
+    "fr": "Ajouter une adresse",
+    "ar": "إضافة عنوان"
+  },
+  {
+    "key": "account.editAddress",
+    "fr": "Modifier l'adresse",
+    "ar": "تعديل العنوان"
+  },
+  {
+    "key": "account.newAddress",
+    "fr": "Nouvelle adresse",
+    "ar": "عنوان جديد"
+  },
+  {
+    "key": "account.setDefault",
+    "fr": "Définir comme adresse par défaut",
+    "ar": "تعيين كعنوان افتراضي"
+  },
+  {
+    "key": "account.updateAddress",
+    "fr": "Mettre à jour l'adresse",
+    "ar": "تحديث العنوان"
+  },
+  {
+    "key": "account.saveAddress",
+    "fr": "Enregistrer l'adresse",
+    "ar": "حفظ العنوان"
+  },
+  {
+    "key": "account.noAddresses",
+    "fr": "Aucune adresse enregistrée.",
+    "ar": "لا توجد عناوين محفوظة."
+  },
+  {
+    "key": "account.addAddressDescription",
+    "fr": "Ajoutez-en une pour simplifier votre prochain paiement.",
+    "ar": "أضف عنوانًا لتجربة دفع أكثر سلاسة."
+  },
+  {
+    "key": "account.default",
+    "fr": "Par défaut",
+    "ar": "افتراضي"
+  },
+  {
+    "key": "account.edit",
+    "fr": "Modifier",
+    "ar": "تعديل"
+  },
+  {
+    "key": "account.setDefaultShort",
+    "fr": "Définir par défaut",
+    "ar": "تعيين كافتراضي"
+  },
+  {
+    "key": "account.removeAddressConfirm",
+    "fr": "Supprimer cette adresse ?",
+    "ar": "حذف هذا العنوان؟"
+  },
+  {
+    "key": "account.remove",
+    "fr": "Supprimer",
+    "ar": "حذف"
+  },
+  {
+    "key": "account.updating",
+    "fr": "Mise à jour…",
+    "ar": "جارٍ التحديث…"
+  },
+  {
+    "key": "account.updatePassword",
+    "fr": "Mettre à jour le mot de passe",
+    "ar": "تحديث كلمة المرور"
+  },
+  {
+    "key": "account.dangerZone",
+    "fr": "Zone dangereuse",
+    "ar": "منطقة خطرة"
+  },
+  {
+    "key": "account.deleteDescription",
+    "fr": "La suppression du compte est définitive et retire les commandes, favoris et données personnelles enregistrées.",
+    "ar": "حذف الحساب نهائي وسيزيل الطلبات والمفضلات والبيانات الشخصية المحفوظة."
+  },
+  {
+    "key": "account.deleteContact",
+    "fr": "Contactez le support pour supprimer votre compte.",
+    "ar": "تواصل مع الدعم لحذف حسابك."
+  },
+  {
+    "key": "account.deleteAccount",
+    "fr": "Supprimer le compte",
+    "ar": "حذف الحساب"
+  },
+  {
+    "key": "account.clientAccount",
+    "fr": "Compte client",
+    "ar": "حساب العميل"
+  },
+  {
+    "key": "account.memberSpace",
+    "fr": "Votre espace membre Vibio.",
+    "ar": "مساحتك كعضو في Vibio."
+  },
+  {
+    "key": "account.layoutDescription",
+    "fr": "Commandes, adresses, profil et sélections enregistrées dans le même univers premium que la boutique.",
+    "ar": "الطلبات والعناوين والملف الشخصي والمفضلات ضمن نفس التجربة الراقية للمتجر."
+  },
+  {
+    "key": "account.secure",
+    "fr": "Sûr",
+    "ar": "آمن"
+  },
+  {
+    "key": "account.accountArea",
+    "fr": "espace client",
+    "ar": "مساحة الحساب"
+  },
+  {
+    "key": "account.tracked",
+    "fr": "Suivi",
+    "ar": "متابعة"
+  },
+  {
+    "key": "account.saved",
+    "fr": "Enregistrées",
+    "ar": "محفوظة"
+  },
+  {
+    "key": "account.preferences",
+    "fr": "préférences",
+    "ar": "التفضيلات"
+  },
+  {
+    "key": "account.firstName",
+    "fr": "Prénom",
+    "ar": "الاسم الأول"
+  },
+  {
+    "key": "account.lastName",
+    "fr": "Nom",
+    "ar": "اسم العائلة"
+  },
+  {
+    "key": "account.state",
+    "fr": "Région / Province",
+    "ar": "الجهة / المقاطعة"
+  },
+  {
+    "key": "account.nameTooShort",
+    "fr": "Le nom est trop court",
+    "ar": "الاسم قصير جدًا"
+  },
+  {
+    "key": "account.overview",
+    "fr": "Vue d'ensemble",
+    "ar": "نظرة عامة"
+  },
+  {
+    "key": "account.loyalty",
+    "fr": "Fidélité",
+    "ar": "الولاء"
+  },
+  {
+    "key": "account.memberNote",
+    "fr": "Note membre",
+    "ar": "ملاحظة العضو"
+  },
+  {
+    "key": "account.memberNoteDescription",
+    "fr": "Suivez vos commandes, adresses, produits enregistrés et informations de compte dans un espace membre calme et organisé.",
+    "ar": "تابع طلباتك وعناوينك ومنتجاتك المحفوظة ومعلومات حسابك في مساحة عضو هادئة ومنظمة."
+  },
+  {
+    "key": "account.signOut",
+    "fr": "Se déconnecter",
+    "ar": "تسجيل الخروج"
+  },
+  {
+    "key": "blog.eyebrow",
+    "fr": "Journal Vibio",
+    "ar": "مجلة Vibio"
+  },
+  {
+    "key": "blog.title",
+    "fr": "Histoires, guides et rituels.",
+    "ar": "قصص وإرشادات وطقوس."
+  },
+  {
+    "key": "blog.description",
+    "fr": "Guides, rituels et regards sur la marque.",
+    "ar": "إرشادات وطقوس ونظرة على العلامة التجارية."
+  },
+  {
+    "key": "blog.published",
+    "fr": "Articles publiés",
+    "ar": "مقالات منشورة"
+  },
+  {
+    "key": "blog.read",
+    "fr": "min de lecture",
+    "ar": "دقيقة قراءة"
+  },
+  {
+    "key": "blog.readArticle",
+    "fr": "Lire l'article",
+    "ar": "اقرأ المقال"
+  },
+  {
+    "key": "blog.back",
+    "fr": "Retour au journal",
+    "ar": "العودة إلى المجلة"
+  },
+  {
+    "key": "blog.related",
+    "fr": "À découvrir également",
+    "ar": "قد يعجبك أيضًا"
+  },
+  {
+    "key": "blog.publishedPiece",
+    "fr": "article publié",
+    "ar": "مقال منشور"
+  },
+  {
+    "key": "blog.publishedPieces",
+    "fr": "articles publiés",
+    "ar": "مقالات منشورة"
+  },
+  {
+    "key": "blog.exploreArticles",
+    "fr": "Explorer les articles",
+    "ar": "استكشف المقالات"
+  },
+  {
+    "key": "blog.guidesNotes",
+    "fr": "Guides, notes et histoires éditoriales.",
+    "ar": "أدلة وملاحظات وقصص تحريرية."
+  },
+  {
+    "key": "blog.andInspiration",
+    "fr": "Et inspiration",
+    "ar": "وإلهام"
+  },
+  {
+    "key": "blog.ritualsGiftingHosting",
+    "fr": "Pour les rituels, cadeaux et moments de partage.",
+    "ar": "للطقوس والهدايا واستقبال الضيوف."
+  },
+  {
+    "key": "blog.brandVoice",
+    "fr": "Voix de marque",
+    "ar": "صوت العلامة"
+  },
+  {
+    "key": "blog.calmerDiscovery",
+    "fr": "Une façon plus douce de découvrir les produits.",
+    "ar": "طريقة أكثر هدوءًا لاكتشاف المنتجات."
+  },
+  {
+    "key": "blog.emptyTitle",
+    "fr": "Le journal se prépare.",
+    "ar": "يتم إعداد المجلة."
+  },
+  {
+    "key": "blog.emptyDescription",
+    "fr": "Les articles, guides et notes apparaîtront ici dès que la collection éditoriale sera prête.",
+    "ar": "ستظهر المقالات والأدلة والملاحظات هنا عند اكتمال المجموعة التحريرية."
+  },
+  {
+    "key": "blog.more",
+    "fr": "Plus d'articles",
+    "ar": "المزيد من المقالات"
+  },
+  {
+    "key": "blog.moreTitle",
+    "fr": "Guides, rituels et regards sur la marque.",
+    "ar": "أدلة وطقوس ونظرة على العلامة."
+  },
+  {
+    "key": "blog.moreDescription",
+    "fr": "Un espace éditorial dédié aux produits naturels, à l'art de recevoir et aux rituels du quotidien.",
+    "ar": "مساحة تحريرية للمنتجات الطبيعية والاستضافة الراقية والطقوس اليومية."
+  },
+  {
+    "key": "blog.comingSoon",
+    "fr": "D'autres histoires bientôt.",
+    "ar": "قصص أخرى قريبًا."
+  },
+  {
+    "key": "blog.comingSoonDescription",
+    "fr": "La collection éditoriale s'enrichira de nouveaux guides, rituels et histoires produits.",
+    "ar": "ستنمو المجموعة التحريرية بأدلة وطقوس وقصص منتجات جديدة."
+  },
+  {
+    "key": "blog.minRead",
+    "fr": "min de lecture",
+    "ar": "دقيقة قراءة"
+  },
+  {
+    "key": "nav.shop",
+    "fr": "Boutique",
+    "ar": "المتجر"
+  },
+  {
+    "key": "nav.dates",
+    "fr": "Dattes",
+    "ar": "التمور"
+  },
+  {
+    "key": "nav.chocolates",
+    "fr": "Chocolats",
+    "ar": "الشوكولاتة"
+  },
+  {
+    "key": "nav.coffeeTea",
+    "fr": "Café & Thé",
+    "ar": "القهوة والشاي"
+  },
+  {
+    "key": "nav.giftBoxes",
+    "fr": "Coffrets cadeaux",
+    "ar": "علب الهدايا"
+  },
+  {
+    "key": "nav.journal",
+    "fr": "Journal",
+    "ar": "المدوّنة"
+  },
+  {
+    "key": "nav.about",
+    "fr": "À propos",
+    "ar": "من نحن"
+  },
+  {
+    "key": "nav.contact",
+    "fr": "Contact",
+    "ar": "تواصل معنا"
+  },
+  {
+    "key": "nav.menu",
+    "fr": "Menu",
+    "ar": "القائمة"
+  },
+  {
+    "key": "nav.searchPlaceholder",
+    "fr": "Trouvez votre rituel",
+    "ar": "ابحث عن طقسك"
+  },
+  {
+    "key": "nav.openSearch",
+    "fr": "Ouvrir la recherche",
+    "ar": "فتح البحث"
+  },
+  {
+    "key": "nav.openCart",
+    "fr": "Ouvrir le panier",
+    "ar": "فتح السلة"
+  },
+  {
+    "key": "nav.wishlist",
+    "fr": "Favoris",
+    "ar": "المفضّلة"
+  },
+  {
+    "key": "nav.account",
+    "fr": "Mon compte",
+    "ar": "حسابي"
+  },
+  {
+    "key": "nav.orders",
+    "fr": "Commandes",
+    "ar": "الطلبات"
+  },
+  {
+    "key": "nav.adminDashboard",
+    "fr": "Tableau de bord admin",
+    "ar": "لوحة تحكم المشرف"
+  },
+  {
+    "key": "nav.signOut",
+    "fr": "Se déconnecter",
+    "ar": "تسجيل الخروج"
+  },
+  {
+    "key": "nav.signedIn",
+    "fr": "Connecté",
+    "ar": "تم تسجيل الدخول"
+  },
+  {
+    "key": "nav.viewProfile",
+    "fr": "Voir le profil",
+    "ar": "عرض الملف الشخصي"
+  },
+  {
+    "key": "nav.member",
+    "fr": "Membre Vibio",
+    "ar": "عضو Vibio"
+  },
+  {
+    "key": "nav.brandNoteLabel",
+    "fr": "Note de marque",
+    "ar": "نبذة عن العلامة"
+  },
+  {
+    "key": "nav.brandNote",
+    "fr": "Vibio sélectionne thé, café, cadeaux gourmands et rituels naturels avec un regard de luxe moderne ancré dans l'artisanat marocain.",
+    "ar": "تنتقي Vibio الشاي والقهوة والهدايا الفاخرة والطقوس الطبيعية برؤية فاخرة عصرية متجذّرة في الحِرفية المغربية."
+  },
+  {
+    "key": "hero.landingTitle",
+    "fr": "Le plaisir de découvrir autrement.",
+    "ar": "متعة الاكتشاف بأسلوب مختلف."
+  },
+  {
+    "key": "hero.landingDescription",
+    "fr": "Des produits soigneusement sélectionnés pour vos moments de bien-être.",
+    "ar": "منتجات مختارة بعناية للحظات راحتكم ورفاهيتكم."
+  },
+  {
+    "key": "hero.landingShopCta",
+    "fr": "Découvrir la boutique",
+    "ar": "اكتشف المتجر"
+  },
+  {
+    "key": "hero.eyebrow",
+    "fr": "Naturel · Premium · Artisanal",
+    "ar": "طبيعي · فاخر · حِرفي"
+  },
+  {
+    "key": "hero.title",
+    "fr": "Premium nature,",
+    "ar": "طبيعة فاخرة،"
+  },
+  {
+    "key": "hero.titleAccent",
+    "fr": "sélectionnée",
+    "ar": "منتقاة"
+  },
+  {
+    "key": "hero.titleEnd",
+    "fr": "pour des rituels modernes.",
+    "ar": "لطقوس عصرية."
+  },
+  {
+    "key": "hero.titleSimpleA",
+    "fr": "Vibio apporte la nature",
+    "ar": "Vibio تقدّم الطبيعة"
+  },
+  {
+    "key": "hero.titleSimpleAccent",
+    "fr": "premium",
+    "ar": "الفاخرة"
+  },
+  {
+    "key": "hero.titleSimpleB",
+    "fr": "à votre table.",
+    "ar": "إلى مائدتك."
+  },
+  {
+    "key": "hero.description",
+    "fr": "Thés rares, dattes gourmandes, chocolats fins et essentiels naturels — sélectionnés pour une qualité discrète, un art du cadeau raffiné et le rituel du quotidien.",
+    "ar": "شاي نادر، تمور فاخرة، شوكولاتة راقية، وأساسيات طبيعية — منتقاة لجودة هادئة، وفنّ إهداء راقٍ، وطقوس يومية أصيلة."
+  },
+  {
+    "key": "hero.descriptionShort",
+    "fr": "Thés rares, dattes gourmandes et chocolats fins — sélectionnés pour ceux qui apprécient la qualité.",
+    "ar": "شاي نادر، تمور فاخرة، وشوكولاتة راقية — منتقاة لمن يقدّر الجودة."
+  },
+  {
+    "key": "hero.microcopy",
+    "fr": "Pensé pour un art de vivre calme et raffiné.",
+    "ar": "صُمّم لأسلوب حياة هادئ وراقٍ."
+  },
+  {
+    "key": "hero.signatureReserve",
+    "fr": "Réserve signature",
+    "ar": "المجموعة المميّزة"
+  },
+  {
+    "key": "hero.productSelection",
+    "fr": "Sélection Vibio",
+    "ar": "اختيار Vibio"
+  },
+  {
+    "key": "hero.emptyProducts",
+    "fr": "Aucun produit disponible pour le moment.",
+    "ar": "لا توجد منتجات متاحة حاليًا."
+  },
+  {
+    "key": "hero.emptyCategories",
+    "fr": "Aucune collection disponible pour le moment.",
+    "ar": "لا توجد مجموعات متاحة حاليًا."
+  },
+  {
+    "key": "hero.loadError",
+    "fr": "Impossible de charger cette sélection pour le moment.",
+    "ar": "تعذّر تحميل هذا الاختيار حاليًا."
+  },
+  {
+    "key": "hero.previousProduct",
+    "fr": "Produit précédent",
+    "ar": "المنتج السابق"
+  },
+  {
+    "key": "hero.nextProduct",
+    "fr": "Produit suivant",
+    "ar": "المنتج التالي"
+  },
+  {
+    "key": "hero.tags.sale",
+    "fr": "Offre",
+    "ar": "عرض"
+  },
+  {
+    "key": "hero.tags.featured",
+    "fr": "Vedette",
+    "ar": "مميّز"
+  },
+  {
+    "key": "hero.tags.selection",
+    "fr": "Sélection",
+    "ar": "اختيار"
+  },
+  {
+    "key": "hero.stats.products",
+    "fr": "Produits sélectionnés",
+    "ar": "منتجات منتقاة"
+  },
+  {
+    "key": "hero.stats.rating",
+    "fr": "Note clients",
+    "ar": "تقييم العملاء"
+  },
+  {
+    "key": "hero.stats.dispatch",
+    "fr": "Expédition moyenne",
+    "ar": "متوسط الشحن"
+  },
+  {
+    "key": "hero.rotating",
+    "fr": "VIBIO · RITUELS NATURELS · CADEAUX PREMIUM · CHALEUR MAROCAINE ·",
+    "ar": "VIBIO · طقوس طبيعية · هدايا فاخرة · دفء مغربي ·"
+  },
+  {
+    "key": "categories.eyebrow",
+    "fr": "Collections signature",
+    "ar": "المجموعات المميّزة"
+  },
+  {
+    "key": "categories.title",
+    "fr": "Explorez le vestiaire rituel de Vibio.",
+    "ar": "اكتشف عالم طقوس Vibio."
+  },
+  {
+    "key": "categories.description",
+    "fr": "Thé, café, cadeaux et art de la table mis en scène comme une collection de luxe cohérente — chaque catégorie un monde à part.",
+    "ar": "الشاي والقهوة والهدايا وأدوات التقديم، مُنسَّقة كمجموعة فاخرة متناغمة — كل فئة عالم قائم بذاته."
+  },
+  {
+    "key": "categories.viewFull",
+    "fr": "Voir la collection complète",
+    "ar": "عرض المجموعة كاملة"
+  },
+  {
+    "key": "categories.collection",
+    "fr": "Collection",
+    "ar": "مجموعة"
+  },
+  {
+    "key": "categories.featured",
+    "fr": "En vedette",
+    "ar": "مميّز"
+  },
+  {
+    "key": "categories.exploreCollection",
+    "fr": "Explorer la collection",
+    "ar": "اكتشف المجموعة"
+  },
+  {
+    "key": "categories.pieces",
+    "fr": "pièces",
+    "ar": "قطعة"
+  },
+  {
+    "key": "featured.eyebrow",
+    "fr": "Coups de cœur",
+    "ar": "أبرز الاختيارات"
+  },
+  {
+    "key": "featured.title",
+    "fr": "Des produits faits pour devenir un rituel.",
+    "ar": "منتجات صُنعت لتكون جزءاً من طقسك."
+  },
+  {
+    "key": "featured.microcopy",
+    "fr": "Sélectionnés avec retenue. Présentés avec intention.",
+    "ar": "منتقاة بتأنٍّ. مقدَّمة بعناية."
+  },
+  {
+    "key": "featured.description",
+    "fr": "Une sélection de nos pièces les plus aimées — choisies pour une navigation premium et le rituel du quotidien.",
+    "ar": "تشكيلة منتقاة من أكثر قطعنا تميّزاً — اختيرت لتجربة تصفّح فاخرة وطقوس يومية."
+  },
+  {
+    "key": "featured.browseAll",
+    "fr": "Voir tous les produits",
+    "ar": "تصفّح كل المنتجات"
+  },
+  {
+    "key": "featured.signatureEdit",
+    "fr": "Sélection signature",
+    "ar": "تشكيلة مميّزة"
+  },
+  {
+    "key": "featured.productsCurated",
+    "fr": "{{count}} produits sélectionnés",
+    "ar": "{{count}} منتجات منتقاة"
+  },
+  {
+    "key": "brandStory.eyebrow",
+    "fr": "Notre histoire",
+    "ar": "قصّتنا"
+  },
+  {
+    "key": "brandStory.title",
+    "fr": "Rituels marocains, sublimés pour le luxe moderne.",
+    "ar": "طقوس مغربية، مصاغة لفخامة عصرية."
+  },
+  {
+    "key": "brandStory.maisonLabel",
+    "fr": "Maison Vibio",
+    "ar": "دار Vibio"
+  },
+  {
+    "key": "brandStory.maisonTitle",
+    "fr": "Rituels naturels, discrètement raffinés.",
+    "ar": "طقوس طبيعية، براقٍ هادئ."
+  },
+  {
+    "key": "brandStory.heritageLabel",
+    "fr": "Note patrimoniale",
+    "ar": "لمسة تراثية"
+  },
+  {
+    "key": "brandStory.heritageTitle",
+    "fr": "Des ingrédients d'origine, pensés pour les tables modernes.",
+    "ar": "مكوّنات ذات أصل، مصاغة للموائد العصرية."
+  },
+  {
+    "key": "brandStory.heritageText",
+    "fr": "Un langage visuel apaisé bâti sur l'origine, la texture, l'emballage et l'art du cadeau réfléchi.",
+    "ar": "لغة بصرية هادئة قائمة على الأصل والملمس والتغليف وفنّ الإهداء المدروس."
+  },
+  {
+    "key": "brandStory.body",
+    "fr": "Vibio réunit thés rares, café artisanal, dattes premium, chocolats fins, soins naturels et essentiels cadeaux en un seul univers de vie cohérent. L'expérience est calme, sensorielle et choisie avec intention — pour celles et ceux qui valorisent autant la provenance que la présentation.",
+    "ar": "تجمع Vibio بين الشاي النادر والقهوة الحِرفية والتمور الفاخرة والشوكولاتة الراقية والعناية الطبيعية وأساسيات الهدايا في عالم حياة واحد متناغم. التجربة هادئة وحسّية ومنتقاة بعناية — لمن يقدّر الأصل بقدر ما يقدّر طريقة التقديم."
+  },
+  {
+    "key": "brandStory.promiseLabel",
+    "fr": "Promesse de marque",
+    "ar": "وعد العلامة"
+  },
+  {
+    "key": "brandStory.promise",
+    "fr": "Sélectionné avec goût. Présenté avec intention.",
+    "ar": "مُنتقى بذوق. مُقدَّم بعناية."
+  },
+  {
+    "key": "brandStory.pillars.p1Title",
+    "fr": "La provenance d'abord",
+    "ar": "الأصل أولاً"
+  },
+  {
+    "key": "brandStory.pillars.p1Text",
+    "fr": "Thés rares, café, dattes, chocolat et soins naturels choisis pour leur origine, leur fraîcheur et leur caractère.",
+    "ar": "شاي نادر وقهوة وتمور وشوكولاتة وعناية طبيعية، مختارة لأصلها ونضارتها وطابعها."
+  },
+  {
+    "key": "brandStory.pillars.p2Title",
+    "fr": "Une sélection prête au rituel",
+    "ar": "تنسيق مهيّأ للطقوس"
+  },
+  {
+    "key": "brandStory.pillars.p2Text",
+    "fr": "Chaque pièce est choisie pour paraître intentionnelle sur la table, dans le coffret et dans la routine quotidienne.",
+    "ar": "كل قطعة مختارة لتبدو مقصودة على المائدة وفي علبة الهدية وفي الروتين اليومي."
+  },
+  {
+    "key": "brandStory.pillars.p3Title",
+    "fr": "Raffinement marocain",
+    "ar": "رُقيّ مغربي"
+  },
+  {
+    "key": "brandStory.pillars.p3Text",
+    "fr": "Une sensibilité marocaine chaleureuse, sublimée par une retenue moderne, des couleurs douces et une présentation premium.",
+    "ar": "حسٌّ مغربي دافئ، مصقول برُقيّ عصري وألوان هادئة وتقديم فاخر."
+  },
+  {
+    "key": "brandStory.footLabel",
+    "fr": "Produits naturels · Cadeaux premium · Réception raffinée",
+    "ar": "منتجات طبيعية · هدايا فاخرة · ضيافة راقية"
+  },
+  {
+    "key": "brandStory.footText",
+    "fr": "Conçu comme une expérience de boutique, pas un simple catalogue de produits.",
+    "ar": "صُمّم كتجربة بوتيك، لا كمجرد كتالوج منتجات."
+  },
+  {
+    "key": "brandStory.cta",
+    "fr": "Découvrir notre journal",
+    "ar": "زيارة المدونة"
+  },
+  {
+    "key": "reviews.carouselTitle",
+    "fr": "Avis clients",
+    "ar": "آراء العملاء"
+  },
+  {
+    "key": "reviews.carousel",
+    "fr": "Carrousel des avis clients",
+    "ar": "عرض آراء العملاء"
+  },
+  {
+    "key": "reviews.previous",
+    "fr": "Avis précédents",
+    "ar": "الآراء السابقة"
+  },
+  {
+    "key": "reviews.next",
+    "fr": "Avis suivants",
+    "ar": "الآراء التالية"
+  },
+  {
+    "key": "reviews.pagination",
+    "fr": "Navigation des avis clients",
+    "ar": "التنقل بين آراء العملاء"
+  },
+  {
+    "key": "reviews.goToPage",
+    "fr": "Afficher la page {{page}} des avis",
+    "ar": "عرض الصفحة {{page}} من الآراء"
+  },
+  {
+    "key": "reviews.pageStatus",
+    "fr": "Page {{page}} sur {{count}}",
+    "ar": "الصفحة {{page}} من {{count}}"
+  },
+  {
+    "key": "reviews.ratingLabel",
+    "fr": "Note de {{rating}} sur 5",
+    "ar": "التقييم {{rating}} من 5"
+  },
+  {
+    "key": "reviews.moreText",
+    "fr": "Lire la suite",
+    "ar": "قراءة المزيد"
+  },
+  {
+    "key": "reviews.lessText",
+    "fr": "Réduire",
+    "ar": "عرض أقل"
+  },
+  {
+    "key": "reviews.loadMore",
+    "fr": "Charger plus d’avis",
+    "ar": "تحميل المزيد من الآراء"
+  },
+  {
+    "key": "reviews.loadError",
+    "fr": "Impossible de charger les avis supplémentaires pour le moment.",
+    "ar": "تعذّر تحميل المزيد من الآراء حالياً."
+  },
+  {
+    "key": "reviews.retry",
+    "fr": "Réessayer",
+    "ar": "إعادة المحاولة"
+  },
+  {
+    "key": "reviews.eyebrow",
+    "fr": "Voix des clients",
+    "ar": "أصوات العملاء"
+  },
+  {
+    "key": "reviews.title",
+    "fr": "La confiance de clients qui attendent plus qu'une grille de produits.",
+    "ar": "ثقة عملاء يتوقّعون أكثر من مجرّد عرض منتجات."
+  },
+  {
+    "key": "reviews.verified",
+    "fr": "Avis vérifié",
+    "ar": "رأي موثّق"
+  },
+  {
+    "key": "reviews.verifiedCustomer",
+    "fr": "Client vérifié",
+    "ar": "عميل موثّق"
+  },
+  {
+    "key": "reviews.on",
+    "fr": "Sur :",
+    "ar": "حول:"
+  },
+  {
+    "key": "reviews.viewProduct",
+    "fr": "Voir le produit",
+    "ar": "عرض المنتج"
+  },
+  {
+    "key": "reviews.bottomText",
+    "fr": "De vrais retours de clients qui valorisent la qualité, le rituel et un quotidien raffiné.",
+    "ar": "آراء حقيقية من عملاء يقدّرون الجودة والطقوس والحياة اليومية الراقية."
+  },
+  {
+    "key": "reviews.readMore",
+    "fr": "Lire plus d'avis clients",
+    "ar": "اقرأ المزيد من آراء العملاء"
+  },
+  {
+    "key": "reviews.stats.rating",
+    "fr": "Note moyenne",
+    "ar": "متوسط التقييم"
+  },
+  {
+    "key": "reviews.stats.repeat",
+    "fr": "Clients fidèles",
+    "ar": "عملاء متكرّرون"
+  },
+  {
+    "key": "reviews.stats.dispatch",
+    "fr": "Expédition moyenne",
+    "ar": "متوسط الشحن"
+  },
+  {
+    "key": "newsletter.eyebrow",
+    "fr": "Rejoignez le cercle",
+    "ar": "انضمّ إلى الدائرة"
+  },
+  {
+    "key": "newsletter.title",
+    "fr": "Recevez en avant-première nos nouvelles collections, notes de dégustation et idées cadeaux.",
+    "ar": "كن أول من يتلقّى مجموعاتنا الجديدة وملاحظات التذوّق ومختارات الهدايا."
+  },
+  {
+    "key": "newsletter.titleAccent",
+    "fr": "idées cadeaux",
+    "ar": "مختارات الهدايا"
+  },
+  {
+    "key": "newsletter.leftBody",
+    "fr": "La newsletter Vibio est pensée comme la boutique elle-même : calme, sélective, et envoyée uniquement quand quelque chose mérite vraiment d'être vu.",
+    "ar": "نشرة Vibio مصمّمة كالمتجر نفسه: هادئة ومنتقاة، وتُرسَل فقط حين يكون هناك ما يستحق الاطّلاع عليه حقاً."
+  },
+  {
+    "key": "newsletter.promise",
+    "fr": "Envoyée uniquement quand quelque chose mérite d'être vu.",
+    "ar": "تُرسَل فقط حين يكون هناك ما يستحق الاطّلاع."
+  },
+  {
+    "key": "newsletter.formEyebrow",
+    "fr": "Inscription",
+    "ar": "الاشتراك"
+  },
+  {
+    "key": "newsletter.formTitle",
+    "fr": "Une boîte de réception plus réfléchie.",
+    "ar": "بريد إلكتروني أكثر تأنّياً."
+  },
+  {
+    "key": "newsletter.formDescription",
+    "fr": "Nouveautés, accords de saison et histoires des artisans derrière chaque ingrédient.",
+    "ar": "وصولات جديدة وتوليفات موسمية وقصص من الحرفيين خلف كل مكوّن."
+  },
+  {
+    "key": "newsletter.emailPlaceholder",
+    "fr": "Votre adresse e-mail",
+    "ar": "عنوان بريدك الإلكتروني"
+  },
+  {
+    "key": "newsletter.subscribe",
+    "fr": "S'abonner",
+    "ar": "اشترك"
+  },
+  {
+    "key": "newsletter.chipPrivate",
+    "fr": "Éditions privées",
+    "ar": "إصدارات خاصة"
+  },
+  {
+    "key": "newsletter.chipSeasonal",
+    "fr": "Sorties de saison",
+    "ar": "إصدارات موسمية"
+  },
+  {
+    "key": "newsletter.chipNoNoise",
+    "fr": "Sans bruit",
+    "ar": "بلا ضجيج"
+  },
+  {
+    "key": "newsletter.noSpam",
+    "fr": "Sans spam",
+    "ar": "بلا إزعاج"
+  },
+  {
+    "key": "newsletter.note",
+    "fr": "Pas d'encombrement. Pas de bruit. Uniquement des sorties qui comptent et des offres au bon moment.",
+    "ar": "بلا فوضى. بلا ضجيج. إصدارات ذات قيمة فقط وعروض في وقتها المناسب."
+  },
+  {
+    "key": "newsletter.successTitle",
+    "fr": "C'est fait.",
+    "ar": "تمّ انضمامك."
+  },
+  {
+    "key": "newsletter.successBody",
+    "fr": "Merci d'avoir rejoint le cercle Vibio. Surveillez votre boîte de réception : nouveaux rituels, lancements sélectionnés et éditions privées.",
+    "ar": "شكراً لانضمامك إلى دائرة Vibio. ترقّب بريدك: طقوس جديدة وإطلاقات منتقاة وإصدارات خاصة."
+  },
+  {
+    "key": "about.maison",
+    "fr": "Maison Vibio",
+    "ar": "دار Vibio"
+  },
+  {
+    "key": "about.naturalRituals",
+    "fr": "Rituels naturels",
+    "ar": "طقوس طبيعية"
+  },
+  {
+    "key": "about.heroCardTitle",
+    "fr": "Une maison posée pour le thé, le café, les douceurs et les cadeaux.",
+    "ar": "دار متّزنة للشاي والقهوة والحلويات والهدايا."
+  },
+  {
+    "key": "about.eyebrow",
+    "fr": "Notre histoire",
+    "ar": "قصّتنا"
+  },
+  {
+    "key": "about.title",
+    "fr": "Rituels marocains, sublimés pour le luxe moderne.",
+    "ar": "طقوس مغربية، مصاغة لفخامة عصرية."
+  },
+  {
+    "key": "about.intro",
+    "fr": "Vibio a été créée pour les clients qui veulent plus qu'une simple liste de produits. Nous réunissons thés rares, café artisanal, dattes Medjool, chocolats gourmands, soins naturels et essentiels cadeaux en un univers unique, calme, premium et sensoriel.",
+    "ar": "أُنشئت Vibio لعملاء يريدون أكثر من مجرّد قائمة منتجات. نجمع الشاي النادر والقهوة الحِرفية وتمور المجهول والشوكولاتة الفاخرة والعناية الطبيعية وأساسيات الهدايا في عالم واحد هادئ وفاخر وحسّي."
+  },
+  {
+    "key": "about.promiseLabel",
+    "fr": "Promesse de marque",
+    "ar": "وعد العلامة"
+  },
+  {
+    "key": "about.promise",
+    "fr": "Sélectionné avec goût. Présenté avec intention.",
+    "ar": "مُنتقى بذوق. مُقدَّم بعناية."
+  },
+  {
+    "key": "about.pillar1Title",
+    "fr": "Sélectionné avec retenue",
+    "ar": "منتقى بتأنٍّ"
+  },
+  {
+    "key": "about.pillar1Text",
+    "fr": "Chaque thé, café, datte, chocolat et essentiel naturel est choisi pour son origine, sa texture, son goût et l'émotion qu'il apporte à la table.",
+    "ar": "كل شاي وقهوة وتمر وشوكولاتة وأساسيات طبيعية تُختار لأصلها وملمسها ومذاقها وللإحساس الذي تضفيه على المائدة."
+  },
+  {
+    "key": "about.pillar2Title",
+    "fr": "Chaleur marocaine, regard moderne",
+    "ar": "دفء مغربي، رؤية عصرية"
+  },
+  {
+    "key": "about.pillar2Text",
+    "fr": "Notre univers garde l'esprit généreux de l'hospitalité marocaine, sublimé par des tons calmes, un emballage raffiné et des codes de vente contemporains.",
+    "ar": "يحافظ عالمنا على روح الضيافة المغربية الكريمة، مصقولة بألوان هادئة وتغليف راقٍ ومعايير بيع عصرية."
+  },
+  {
+    "key": "about.pillar3Title",
+    "fr": "Un rituel, pas une transaction",
+    "ar": "طقس، لا مجرّد معاملة"
+  },
+  {
+    "key": "about.pillar3Text",
+    "fr": "De la découverte du produit au cadeau, chaque détail est pensé pour paraître réfléchi, sensoriel et discrètement premium.",
+    "ar": "من اكتشاف المنتج إلى الإهداء، صُمّم كل تفصيل ليبدو مدروساً وحسّياً وفاخراً بهدوء."
+  },
+  {
+    "key": "about.shopCollection",
+    "fr": "Découvrir la collection",
+    "ar": "تسوّق المجموعة"
+  },
+  {
+    "key": "about.speakTeam",
+    "fr": "Parler à notre équipe",
+    "ar": "تحدّث إلى فريقنا"
+  },
+  {
+    "key": "about.brandAtmosphere",
+    "fr": "Atmosphère de marque",
+    "ar": "أجواء العلامة"
+  },
+  {
+    "key": "about.warmNatural",
+    "fr": "Chaleureux, naturel, artisanal.",
+    "ar": "دافئ، طبيعي، حِرفي."
+  },
+  {
+    "key": "about.designPrinciple",
+    "fr": "Principe de design",
+    "ar": "مبدأ التصميم"
+  },
+  {
+    "key": "about.premiumNotDistant",
+    "fr": "Le premium n'a pas besoin de paraître distant.",
+    "ar": "الفخامة لا يجب أن تبدو بعيدة."
+  },
+  {
+    "key": "about.premiumNotDistantText",
+    "fr": "L'esprit Vibio est élevé mais accueillant : lumière douce, textures naturelles, produits généreux et composition raffinée.",
+    "ar": "روح Vibio راقية لكنها مرحّبة: ضوء ناعم، خامات طبيعية، منتجات سخية، وتكوين راقٍ."
+  },
+  {
+    "key": "about.guidesEyebrow",
+    "fr": "Ce qui guide Vibio",
+    "ar": "ما يوجّه Vibio"
+  },
+  {
+    "key": "about.guidesTitle",
+    "fr": "Un art de vivre sélectionné, pas un simple catalogue.",
+    "ar": "أسلوب حياة منتقى، لا مجرّد كتالوج منتجات."
+  },
+  {
+    "key": "about.guidesText",
+    "fr": "Chaque point de contact se veut composé : la photographie, l'espacement, le texte, les fiches produits, l'emballage et la manière dont les ingrédients sont présentés ensemble. C'est ainsi que Vibio transforme des produits naturels du quotidien en une expérience de vente raffinée.",
+    "ar": "كل نقطة تواصل مصمّمة لتبدو متناغمة: التصوير، التباعد، النصّ، بطاقات المنتجات، التغليف، وطريقة عرض المكوّنات معاً. هكذا تحوّل Vibio المنتجات الطبيعية اليومية إلى تجربة بيع راقية."
+  },
+  {
+    "key": "about.valueProvLabel",
+    "fr": "Provenance",
+    "ar": "الأصل"
+  },
+  {
+    "key": "about.valueProvTitle",
+    "fr": "L'origine compte",
+    "ar": "الأصل مهم"
+  },
+  {
+    "key": "about.valueProvText",
+    "fr": "Nous privilégions les produits au sourcing clair, au caractère naturel et à l'histoire digne d'être présentée.",
+    "ar": "نفضّل المنتجات ذات المصدر الواضح والطابع الطبيعي والقصّة التي تستحق العرض."
+  },
+  {
+    "key": "about.valuePresLabel",
+    "fr": "Présentation",
+    "ar": "التقديم"
+  },
+  {
+    "key": "about.valuePresTitle",
+    "fr": "La beauté dans la retenue",
+    "ar": "الجمال في التأنّي"
+  },
+  {
+    "key": "about.valuePresText",
+    "fr": "Le luxe s'exprime par l'équilibre, la composition, l'espacement et une mise en scène tactile des produits.",
+    "ar": "تتجلّى الفخامة في التوازن والتكوين والتباعد والعرض الملموس للمنتجات."
+  },
+  {
+    "key": "about.valueGiftLabel",
+    "fr": "Cadeau",
+    "ar": "الإهداء"
+  },
+  {
+    "key": "about.valueGiftTitle",
+    "fr": "Pensé pour être personnel",
+    "ar": "مصمّم ليكون شخصياً"
+  },
+  {
+    "key": "about.valueGiftText",
+    "fr": "Nos sélections sont conçues pour des rituels quotidiens réfléchis et des moments cadeaux premium.",
+    "ar": "اختياراتنا مصمّمة لطقوس يومية مدروسة ولحظات إهداء فاخرة."
+  },
+  {
+    "key": "about.exploreGifting",
+    "fr": "Explorer l'atelier cadeaux",
+    "ar": "استكشف ركن الهدايا"
+  },
+  {
+    "key": "about.povEyebrow",
+    "fr": "Le point de vue Vibio",
+    "ar": "وجهة نظر Vibio"
+  },
+  {
+    "key": "about.povTitle",
+    "fr": "Un luxe discret pour les rituels du quotidien.",
+    "ar": "فخامة هادئة لطقوس الحياة اليومية."
+  },
+  {
+    "key": "about.povText",
+    "fr": "Vibio repose sur une idée simple : les produits naturels méritent le même soin, la même atmosphère et le même traitement éditorial que tout objet de luxe. Le résultat : une façon plus calme de découvrir, offrir et savourer ce qui fait déjà partie de la vie quotidienne.",
+    "ar": "تقوم Vibio على فكرة بسيطة: المنتجات الطبيعية تستحق العناية والأجواء والمعالجة التحريرية ذاتها التي يحظى بها أي شيء فاخر. والنتيجة طريقة أهدأ لاكتشاف وإهداء والاستمتاع بما هو أصلاً جزء من الحياة اليومية."
+  },
+  {
+    "key": "about.chipTeaCoffee",
+    "fr": "Thé & café",
+    "ar": "شاي وقهوة"
+  },
+  {
+    "key": "about.chipDatesSweets",
+    "fr": "Dattes & douceurs",
+    "ar": "تمور وحلويات"
+  },
+  {
+    "key": "about.chipChocolate",
+    "fr": "Chocolat gourmand",
+    "ar": "شوكولاتة فاخرة"
+  },
+  {
+    "key": "about.chipGiftBoxes",
+    "fr": "Coffrets cadeaux",
+    "ar": "علب الهدايا"
+  },
+  {
+    "key": "category.collectionFocus",
+    "fr": "Focus collection",
+    "ar": "تركيز المجموعة"
+  },
+  {
+    "key": "category.viewAllCollections",
+    "fr": "Voir toutes les collections",
+    "ar": "عرض كل المجموعات"
+  },
+  {
+    "key": "category.product",
+    "fr": "produit",
+    "ar": "منتج"
+  },
+  {
+    "key": "category.products",
+    "fr": "produits",
+    "ar": "منتجات"
+  },
+  {
+    "key": "category.curatedSelectionLabel",
+    "fr": "Sélection soignée",
+    "ar": "تشكيلة منتقاة"
+  },
+  {
+    "key": "category.curatedSelectionTitle",
+    "fr": "Pensée pour des rituels raffinés.",
+    "ar": "مصمّمة لطقوس راقية."
+  },
+  {
+    "key": "category.premiumLabel",
+    "fr": "Expérience premium",
+    "ar": "تجربة فاخرة"
+  },
+  {
+    "key": "category.premiumTitle",
+    "fr": "Sélectionnée avec intention.",
+    "ar": "منتقاة بعناية."
+  },
+  {
+    "key": "category.piecesAvailable",
+    "fr": "Pièces disponibles",
+    "ar": "قطع متوفّرة"
+  },
+  {
+    "key": "category.collectionWorlds",
+    "fr": "Univers de collection",
+    "ar": "عوالم المجموعة"
+  },
+  {
+    "key": "category.usualDispatch",
+    "fr": "Expédition habituelle",
+    "ar": "الشحن المعتاد"
+  },
+  {
+    "key": "category.productsEyebrow",
+    "fr": "Produits",
+    "ar": "المنتجات"
+  },
+  {
+    "key": "category.curatedTitle",
+    "fr": "Pièces sélectionnées de cette collection.",
+    "ar": "قطع منتقاة من هذه المجموعة."
+  },
+  {
+    "key": "category.curatedSubtitle",
+    "fr": "Choisies pour celles et ceux qui valorisent des ingrédients naturels, une présentation raffinée et une expérience d'achat plus calme et luxueuse.",
+    "ar": "مختارة لمن يقدّرون المكوّنات الطبيعية والتقديم الراقي وتجربة تسوّق أكثر هدوءاً وفخامة."
+  },
+  {
+    "key": "category.available",
+    "fr": "{{count}} disponibles",
+    "ar": "{{count}} متوفّرة"
+  },
+  {
+    "key": "category.backToShop",
+    "fr": "Retour à la boutique",
+    "ar": "العودة إلى المتجر"
+  },
+  {
+    "key": "category.emptyTitle",
+    "fr": "Aucune pièce disponible pour l'instant.",
+    "ar": "لا توجد قطع متوفّرة بعد."
+  },
+  {
+    "key": "category.emptyBody",
+    "fr": "Cette collection est en cours de sélection. Explorez toute la boutique pendant que de nouveaux produits sont préparés.",
+    "ar": "يجري إعداد هذه المجموعة. تصفّح المتجر بالكامل ريثما تُحضَّر منتجات جديدة."
+  },
+  {
+    "key": "category.exploreAll",
+    "fr": "Explorer tous les produits",
+    "ar": "استكشف كل المنتجات"
+  },
+  {
+    "key": "category.notFound",
+    "fr": "Catégorie introuvable",
+    "ar": "الفئة غير موجودة"
+  },
+  {
+    "key": "legal.updated",
+    "fr": "Dernière mise à jour : avril 2026",
+    "ar": "آخر تحديث: أبريل 2026"
+  },
+  {
+    "key": "legal.terms.eyebrow",
+    "fr": "Juridique",
+    "ar": "قانوني"
+  },
+  {
+    "key": "legal.terms.title",
+    "fr": "Conditions de vente",
+    "ar": "شروط البيع"
+  },
+  {
+    "key": "legal.terms.intro",
+    "fr": "Ces conditions expliquent les règles applicables lorsque vous consultez la boutique Vibio, créez un compte ou passez une commande.",
+    "ar": "توضح هذه الشروط القواعد المطبقة عند تصفح متجر فيبيو أو إنشاء حساب أو تقديم طلب."
+  },
+  {
+    "key": "legal.terms.sections.storefront.title",
+    "fr": "Utilisation de la boutique",
+    "ar": "استخدام المتجر"
+  },
+  {
+    "key": "legal.terms.sections.storefront.body",
+    "fr": "En naviguant sur vibio.ma ou en y achetant un produit, vous acceptez ces conditions. Vous devez avoir au moins 18 ans pour commander. Vos identifiants sont personnels et ne doivent pas être partagés.",
+    "ar": "بتصفح vibio.ma أو الشراء منه، فإنك توافق على هذه الشروط. يجب ألا يقل عمرك عن 18 عامًا لتقديم طلب. بيانات حسابك شخصية ولا ينبغي مشاركتها."
+  },
+  {
+    "key": "legal.terms.sections.orders.title",
+    "fr": "Commandes et prix",
+    "ar": "الطلبات والأسعار"
+  },
+  {
+    "key": "legal.terms.sections.orders.body",
+    "fr": "Les prix sont affichés en DH et incluent la TVA applicable, sauf indication contraire. Nous pouvons corriger une erreur de prix ou annuler une commande si un produit est indisponible ; tout paiement est alors intégralement remboursé.",
+    "ar": "تظهر الأسعار بالدرهم المغربي وتشمل الضريبة المطبقة ما لم يذكر خلاف ذلك. نحتفظ بحق تصحيح أخطاء الأسعار أو إلغاء الطلب عند عدم توفر المنتج، مع رد المبلغ كاملًا."
+  },
+  {
+    "key": "legal.terms.sections.shipping.title",
+    "fr": "Expédition et livraison",
+    "ar": "الشحن والتوصيل"
+  },
+  {
+    "key": "legal.terms.sections.shipping.body",
+    "fr": "Les commandes sont expédiées depuis Casablanca. Les délais indiqués au paiement sont estimatifs. Le risque est transféré lors de la livraison à l’adresse fournie.",
+    "ar": "تُرسل الطلبات من الدار البيضاء. مواعيد التوصيل الموضحة عند الدفع تقديرية. تنتقل مسؤولية الطرد إليك عند تسليمه إلى العنوان الذي قدمته."
+  },
+  {
+    "key": "legal.terms.sections.intellectualProperty.title",
+    "fr": "Propriété intellectuelle",
+    "ar": "الملكية الفكرية"
+  },
+  {
+    "key": "legal.terms.sections.intellectualProperty.body",
+    "fr": "Les photos, textes, logos et éléments graphiques de vibio.ma appartiennent à Vibio ou à ses partenaires. Toute reproduction nécessite une autorisation écrite.",
+    "ar": "جميع الصور والنصوص والشعارات وتصميم vibio.ma مملوكة لفيبيو أو لشركائها. يمنع نسخها أو إعادة نشرها دون إذن كتابي."
+  },
+  {
+    "key": "legal.terms.sections.liability.title",
+    "fr": "Responsabilité",
+    "ar": "المسؤولية"
+  },
+  {
+    "key": "legal.terms.sections.liability.body",
+    "fr": "Vibio ne peut être tenue responsable des préjudices indirects liés à l’utilisation de la boutique. Ces conditions ne limitent pas vos droits légaux de consommateur.",
+    "ar": "لا تتحمل فيبيو الأضرار غير المباشرة الناتجة عن استخدام المتجر. لا تحد هذه الشروط من حقوق المستهلك القانونية."
+  },
+  {
+    "key": "legal.privacy.eyebrow",
+    "fr": "Juridique",
+    "ar": "الخصوصية"
+  },
+  {
+    "key": "legal.privacy.title",
+    "fr": "Politique de confidentialité",
+    "ar": "سياسة الخصوصية"
+  },
+  {
+    "key": "legal.privacy.intro",
+    "fr": "Vibio traite vos données avec le même soin que ses produits. Cette politique précise les données collectées, leur usage et le contrôle dont vous disposez.",
+    "ar": "تتعامل فيبيو مع بياناتك بعناية، وتوضح هذه السياسة البيانات التي نجمعها وسبب استخدامها والتحكم المتاح لك."
+  },
+  {
+    "key": "legal.privacy.sections.collect.title",
+    "fr": "Données collectées",
+    "ar": "البيانات التي نجمعها"
+  },
+  {
+    "key": "legal.privacy.sections.collect.body",
+    "fr": "Lors d’un compte, d’une commande ou d’une inscription à la newsletter, nous collectons les informations fournies : nom, e-mail, adresse de livraison et historique des commandes. Des données techniques limitées peuvent aussi être collectées.",
+    "ar": "عند إنشاء حساب أو طلب أو الاشتراك في النشرة، نجمع الاسم والبريد الإلكتروني وعنوان التوصيل وسجل الطلبات. وقد نجمع بيانات تقنية محدودة مثل نوع الجهاز والصفحات التي تمت زيارتها."
+  },
+  {
+    "key": "legal.privacy.sections.use.title",
+    "fr": "Utilisation des données",
+    "ar": "استخدام البيانات"
+  },
+  {
+    "key": "legal.privacy.sections.use.body",
+    "fr": "Vos données servent à traiter les commandes, livrer les colis, répondre à vos demandes et envoyer les communications auxquelles vous avez consenti. Les statistiques nous aident à améliorer la boutique.",
+    "ar": "تُستخدم بياناتك لمعالجة الطلبات وتوصيلها والرد على طلبات الدعم وإرسال التحديثات التي وافقت عليها. تساعدنا بيانات التحليل على تحسين المتجر."
+  },
+  {
+    "key": "legal.privacy.sections.sharing.title",
+    "fr": "Partage",
+    "ar": "المشاركة"
+  },
+  {
+    "key": "legal.privacy.sections.sharing.body",
+    "fr": "Nous partageons uniquement les données nécessaires avec les prestataires de paiement, transporteurs et services d’e-mail. Nous ne vendons pas vos données personnelles.",
+    "ar": "نشارك البيانات فقط مع شركاء تنفيذ الطلب مثل خدمات الدفع وشركات الشحن ومنصة البريد الإلكتروني. لا نبيع بياناتك الشخصية."
+  },
+  {
+    "key": "legal.privacy.sections.rights.title",
+    "fr": "Vos droits",
+    "ar": "حقوقك"
+  },
+  {
+    "key": "legal.privacy.sections.rights.body",
+    "fr": "Vous pouvez consulter, corriger ou supprimer vos données depuis votre compte ou en écrivant à contact@vibio.ma. Les demandes sont traitées sous 30 jours.",
+    "ar": "يمكنك الوصول إلى بياناتك أو تصحيحها أو حذفها من حسابك أو عبر مراسلتنا على contact@vibio.ma. تتم معالجة الطلبات خلال 30 يومًا."
+  },
+  {
+    "key": "legal.privacy.sections.cookies.title",
+    "fr": "Cookies",
+    "ar": "ملفات تعريف الارتباط"
+  },
+  {
+    "key": "legal.privacy.sections.cookies.body",
+    "fr": "Les cookies essentiels maintiennent votre session et votre panier. Les cookies facultatifs servent aux statistiques et peuvent être désactivés dans les préférences de votre navigateur.",
+    "ar": "تحافظ الملفات الأساسية على تسجيل الدخول وسلة التسوق. تدعم الملفات الاختيارية التحليلات ويمكن تعطيلها من إعدادات المتصفح."
+  },
+  {
+    "key": "legal.returns.eyebrow",
+    "fr": "Service client",
+    "ar": "خدمة العملاء"
+  },
+  {
+    "key": "legal.returns.title",
+    "fr": "Retours et remboursements",
+    "ar": "الإرجاع واسترداد الأموال"
+  },
+  {
+    "key": "legal.returns.intro",
+    "fr": "Nous voulons que chaque commande vous convienne. Si un article ne correspond pas à vos attentes, voici la procédure à suivre.",
+    "ar": "نريد أن تكون كل طلباتك مناسبة لك. إذا لم يكن المنتج كما توقعت، فهذه هي خطوات الإرجاع."
+  },
+  {
+    "key": "legal.returns.steps.request.title",
+    "fr": "Demander sous 14 jours",
+    "ar": "الطلب خلال 14 يومًا"
+  },
+  {
+    "key": "legal.returns.steps.request.body",
+    "fr": "Écrivez à contact@vibio.ma depuis l’adresse de votre commande dans les 14 jours suivant la livraison, avec votre numéro de commande et une brève explication.",
+    "ar": "راسل contact@vibio.ma من بريد طلبك خلال 14 يومًا من التوصيل، مع رقم الطلب وشرح مختصر للمشكلة."
+  },
+  {
+    "key": "legal.returns.steps.prepare.title",
+    "fr": "Préparer le colis",
+    "ar": "تجهيز الطرد"
+  },
+  {
+    "key": "legal.returns.steps.prepare.body",
+    "fr": "Retournez les articles dans leur emballage d’origine, inutilisés et scellés si nécessaire. Les produits alimentaires ne sont repris que s’ils sont endommagés ou défectueux à l’arrivée.",
+    "ar": "أعد المنتجات في عبوتها الأصلية، غير مستخدمة ومغلقة عند الحاجة. لا تُقبل المواد الغذائية إلا إذا وصلت تالفة أو معيبة."
+  },
+  {
+    "key": "legal.returns.steps.ship.title",
+    "fr": "Renvoyer le colis",
+    "ar": "إرسال الطرد"
+  },
+  {
+    "key": "legal.returns.steps.ship.body",
+    "fr": "Nous fournissons une étiquette prépayée pour les retours nationaux. Les retours internationaux sont à la charge du client, sauf erreur ou dommage.",
+    "ar": "نوفر ملصقًا مدفوعًا مسبقًا للمرتجعات المحلية. يتحمل العملاء الدوليون تكلفة الإرجاع إلا في حال الخطأ أو التلف."
+  },
+  {
+    "key": "legal.returns.steps.refund.title",
+    "fr": "Remboursement sous 7 jours",
+    "ar": "استرداد خلال 7 أيام"
+  },
+  {
+    "key": "legal.returns.steps.refund.body",
+    "fr": "Après réception et contrôle, le remboursement est effectué sur le moyen de paiement d’origine sous sept jours ouvrés. Une confirmation vous est envoyée par e-mail.",
+    "ar": "بعد استلام المنتج وفحصه، نعيد المبلغ إلى وسيلة الدفع الأصلية خلال سبعة أيام عمل، ونرسل تأكيدًا عبر البريد الإلكتروني."
+  },
+  {
+    "key": "legal.returns.helpTitle",
+    "fr": "Besoin d’aide ?",
+    "ar": "هل تحتاج إلى مساعدة؟"
+  },
+  {
+    "key": "legal.returns.helpText",
+    "fr": "Notre équipe répond aux questions sur les retours sous un jour ouvré. Écrivez-nous avec votre numéro de commande et des photos si le colis est endommagé.",
+    "ar": "يجيب فريقنا عن أسئلة الإرجاع خلال يوم عمل. أرسل رقم طلبك وصورًا إذا وصل الطرد تالفًا."
+  },
+  {
+    "key": "footer.taglineA",
+    "fr": "Rituels naturels,",
+    "ar": "طقوس طبيعية،"
+  },
+  {
+    "key": "footer.taglineB",
+    "fr": "luxe moderne.",
+    "ar": "فخامة عصرية."
+  },
+  {
+    "key": "footer.description",
+    "fr": "Vibio sélectionne thés rares, café artisanal, cadeaux gourmands et essentiels bien-être avec une sensibilité marocaine raffinée.",
+    "ar": "تنتقي Vibio الشاي النادر والقهوة الحِرفية والهدايا الفاخرة وأساسيات العافية بحسٍّ مغربي راقٍ."
+  },
+  {
+    "key": "footer.shop",
+    "fr": "Boutique",
+    "ar": "المتجر"
+  },
+  {
+    "key": "footer.company",
+    "fr": "Entreprise",
+    "ar": "الشركة"
+  },
+  {
+    "key": "footer.links.coffeeTea",
+    "fr": "Café & Thé",
+    "ar": "القهوة والشاي"
+  },
+  {
+    "key": "footer.links.datesSweets",
+    "fr": "Dattes & Douceurs",
+    "ar": "التمور والحلويات"
+  },
+  {
+    "key": "footer.links.chocolates",
+    "fr": "Chocolats gourmands",
+    "ar": "شوكولاتة فاخرة"
+  },
+  {
+    "key": "footer.links.giftBoxes",
+    "fr": "Coffrets cadeaux",
+    "ar": "علب الهدايا"
+  },
+  {
+    "key": "footer.links.ourStory",
+    "fr": "Notre histoire",
+    "ar": "قصّتنا"
+  },
+  {
+    "key": "footer.links.journal",
+    "fr": "Journal",
+    "ar": "المدوّنة"
+  },
+  {
+    "key": "footer.links.contact",
+    "fr": "Contact",
+    "ar": "تواصل معنا"
+  },
+  {
+    "key": "footer.links.wishlist",
+    "fr": "Favoris",
+    "ar": "المفضّلة"
+  },
+  {
+    "key": "footer.contactLabel",
+    "fr": "Atelier contact",
+    "ar": "ركن التواصل"
+  },
+  {
+    "key": "footer.contactTitle",
+    "fr": "Un moment cadeau ou une commande sur mesure ?",
+    "ar": "تخطّط لهدية مميّزة أو طلب خاص؟"
+  },
+  {
+    "key": "footer.contactText",
+    "fr": "Notre équipe est disponible pour vous aider à composer la bonne sélection.",
+    "ar": "فريقنا متاح لمساعدتك في تكوين الاختيار المناسب."
+  },
+  {
+    "key": "footer.speak",
+    "fr": "Parler à Vibio",
+    "ar": "تحدّث إلى Vibio"
+  },
+  {
+    "key": "footer.legal.privacy",
+    "fr": "Politique de confidentialité",
+    "ar": "سياسة الخصوصية"
+  },
+  {
+    "key": "footer.legal.terms",
+    "fr": "Conditions d'utilisation",
+    "ar": "شروط الاستخدام"
+  },
+  {
+    "key": "footer.legal.returns",
+    "fr": "Retours & Remboursements",
+    "ar": "الإرجاع والاسترداد"
+  },
+  {
+    "key": "footer.copyright",
+    "fr": "© {{year}} Vibio. Conçu avec soin au Maroc.",
+    "ar": "© {{year}} Vibio. صُنع بعناية في المغرب."
+  },
+  {
+    "key": "catalogueDesign.selections",
+    "fr": "Nos Sélections VIBIO",
+    "ar": "مختارات VIBIO"
+  },
+  {
+    "key": "catalogueDesign.selectionsSubtitle",
+    "fr": "Des idées cadeaux, des incontournables à découvrir.",
+    "ar": "أفكار للهدايا ومنتجات مميزة تستحق الاكتشاف."
+  },
+  {
+    "key": "catalogueDesign.allSelections",
+    "fr": "Voir toutes les sélections",
+    "ar": "اكتشف جميع المختارات"
+  },
+  {
+    "key": "catalogueDesign.tea",
+    "fr": "Notre sélection Thés d’exception",
+    "ar": "مختاراتنا من الشاي الاستثنائي"
+  },
+  {
+    "key": "catalogueDesign.coffee",
+    "fr": "Cafés d’exception",
+    "ar": "قهوة استثنائية"
+  },
+  {
+    "key": "catalogueDesign.gifts",
+    "fr": "Coffrets cadeaux",
+    "ar": "علب الهدايا"
+  },
+  {
+    "key": "catalogueDesign.rituals",
+    "fr": "Choisissez votre rituel",
+    "ar": "اختر طقوسك"
+  },
+  {
+    "key": "catalogueDesign.morning",
+    "fr": "Le rituel du matin",
+    "ar": "طقوس الصباح"
+  },
+  {
+    "key": "catalogueDesign.sweet",
+    "fr": "La pause douceur",
+    "ar": "استراحة حلوة"
+  },
+  {
+    "key": "catalogueDesign.sharing",
+    "fr": "Recevoir & partager",
+    "ar": "الضيافة والمشاركة"
+  },
+  {
+    "key": "catalogueDesign.giving",
+    "fr": "À offrir",
+    "ar": "لإهداء مميز"
+  },
+  {
+    "key": "catalogueDesign.shopTitle",
+    "fr": "Notre Boutique",
+    "ar": "متجرنا"
+  },
+  {
+    "key": "catalogueDesign.shopSubtitle",
+    "fr": "Une sélection d’exception pour tous vos moments",
+    "ar": "مختارات استثنائية لكل لحظاتك"
+  },
+  {
+    "key": "catalogueDesign.categories",
+    "fr": "Catégories",
+    "ar": "الفئات"
+  },
+  {
+    "key": "catalogueDesign.price",
+    "fr": "Prix",
+    "ar": "السعر"
+  },
+  {
+    "key": "catalogueDesign.brands",
+    "fr": "Marques",
+    "ar": "العلامات التجارية"
+  },
+  {
+    "key": "catalogueDesign.brandsUnavailable",
+    "fr": "Marques non renseignées dans le catalogue.",
+    "ar": "لم تُحدَّد العلامات التجارية في الكتالوج بعد."
+  },
+  {
+    "key": "catalogueDesign.sort",
+    "fr": "Trier par :",
+    "ar": "ترتيب حسب:"
+  },
+  {
+    "key": "catalogueDesign.pagination",
+    "fr": "Pages du catalogue",
+    "ar": "صفحات الكتالوج"
+  },
+  {
+    "key": "catalogueDesign.addToCart",
+    "fr": "Ajouter au panier",
+    "ar": "أضف إلى السلة"
+  },
+  {
+    "key": "catalogueDesign.closeFilters",
+    "fr": "Fermer les filtres",
+    "ar": "إغلاق الفلاتر"
+  },
+  {
+    "key": "catalogueDesign.allArticles",
+    "fr": "Voir tous les articles",
+    "ar": "عرض جميع المقالات"
+  },
+  {
+    "key": "homeDesign.storeIn",
+    "fr": "à {{city}}",
+    "ar": "في {{city}}"
+  },
+  {
+    "key": "homeDesign.univers",
+    "fr": "Nos univers",
+    "ar": "عوالمنا"
+  },
+  {
+    "key": "homeDesign.favorites",
+    "fr": "Nos coups de cœur",
+    "ar": "مختاراتنا المفضّلة"
+  },
+  {
+    "key": "homeDesign.experience",
+    "fr": "L’expérience VIBIO",
+    "ar": "تجربة VIBIO"
+  },
+  {
+    "key": "homeDesign.store",
+    "fr": "Notre boutique",
+    "ar": "متجرنا"
+  },
+  {
+    "key": "homeDesign.curated",
+    "fr": "Une sélection soignée",
+    "ar": "تشكيلة منتقاة بعناية"
+  },
+  {
+    "key": "homeDesign.natural",
+    "fr": "Produits naturels sélectionnés",
+    "ar": "منتجات طبيعية ومنتقاة"
+  },
+  {
+    "key": "homeDesign.delivery",
+    "fr": "Livraison partout au Maroc",
+    "ar": "التوصيل في جميع أنحاء المغرب"
+  },
+  {
+    "key": "homeDesign.payment",
+    "fr": "Paiement sécurisé",
+    "ar": "دفع آمن"
+  },
+  {
+    "key": "homeDesign.boutique",
+    "fr": "Notre boutique à Mohammedia",
+    "ar": "متجرنا في المحمدية"
+  },
+  {
+    "key": "homeDesign.services",
+    "fr": "Les services VIBIO",
+    "ar": "خدمات VIBIO"
+  },
+  {
+    "key": "homeDesign.whatsapp",
+    "fr": "Commander par WhatsApp",
+    "ar": "اطلب عبر واتساب"
+  },
+  {
+    "key": "siteInfo.name",
+    "fr": "Vibio",
+    "ar": "Vibio",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.address",
+    "fr": "boutique H1, Résidence Joyau du parc groupe 2, Mohammédia, Maroc",
+    "ar": "boutique H1, Résidence Joyau du parc groupe 2, Mohammédia, Maroc",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.city",
+    "fr": "Mohammédia",
+    "ar": "Mohammédia",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.country",
+    "fr": "Maroc",
+    "ar": "Maroc",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.phone",
+    "fr": "+212 708-073308",
+    "ar": "+212 708-073308",
+    "kind": "phone",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.whatsapp",
+    "fr": "+212 708-073308",
+    "ar": "+212 708-073308",
+    "kind": "phone",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.email",
+    "fr": "contact@vibio.ma",
+    "ar": "contact@vibio.ma",
+    "kind": "email",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.mapEmbedUrl",
+    "fr": "https://www.google.com/maps?q=boutique%20H1%2C%20R%C3%A9sidence%20Joyau%20du%20parc%20groupe%202%2C%20Mohamm%C3%A9dia%2C%20Maroc&output=embed",
+    "ar": "https://www.google.com/maps?q=boutique%20H1%2C%20R%C3%A9sidence%20Joyau%20du%20parc%20groupe%202%2C%20Mohamm%C3%A9dia%2C%20Maroc&output=embed",
+    "kind": "url",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.mapLinkUrl",
+    "fr": "https://www.google.com/maps/place/Vibio/@33.7073813,-7.4333853,14z/data=!4m10!1m2!2m1!1sboutique+H1,+R%C3%A9sidence+Joyau+du+parc+groupe+2,+Mohamm%C3%A9dia,+Maroc!3m6!1s0xda7b78553afd5a9:0x6d33ed31e046236!8m2!3d33.7073813!4d-7.3973364!15sCkJib3V0aXF1ZSBIMSwgUsOpc2lkZW5jZSBKb3lhdSBkdSBwYXJjIGdyb3VwZSAyLCBNb2hhbW3DqWRpYSwgTWFyb2OSAQ1vcmdhbmljX3N0b3Jl4AEA!16s%2Fg%2F11zy2bc490?hl=fr-FR&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "ar": "https://www.google.com/maps/place/Vibio/@33.7073813,-7.4333853,14z/data=!4m10!1m2!2m1!1sboutique+H1,+R%C3%A9sidence+Joyau+du+parc+groupe+2,+Mohamm%C3%A9dia,+Maroc!3m6!1s0xda7b78553afd5a9:0x6d33ed31e046236!8m2!3d33.7073813!4d-7.3973364!15sCkJib3V0aXF1ZSBIMSwgUsOpc2lkZW5jZSBKb3lhdSBkdSBwYXJjIGdyb3VwZSAyLCBNb2hhbW3DqWRpYSwgTWFyb2OSAQ1vcmdhbmljX3N0b3Jl4AEA!16s%2Fg%2F11zy2bc490?hl=fr-FR&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "kind": "url",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.heroImage",
+    "fr": "/HeroStatic.png",
+    "ar": "/HeroStatic.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.experienceImage",
+    "fr": "/HeroStatic.png",
+    "ar": "/HeroStatic.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.boutiqueImage",
+    "fr": "/ShopSectionIMage.png",
+    "ar": "/ShopSectionIMage.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.aboutInteriorImage",
+    "fr": "/about/interieur.png",
+    "ar": "/about/interieur.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.aboutProductsImage",
+    "fr": "/about/productssim.png",
+    "ar": "/about/productssim.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.aboutExteriorImage",
+    "fr": "/about/external.png",
+    "ar": "/about/external.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.storePhoto1",
+    "fr": "/about/interieur.png",
+    "ar": "/about/interieur.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.storePhotoAlt1",
+    "fr": "Vibio store 1",
+    "ar": "Vibio store 1",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.storePhoto2",
+    "fr": "/about/productssim.jpg",
+    "ar": "/about/productssim.jpg",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.storePhotoAlt2",
+    "fr": "Vibio store 2",
+    "ar": "Vibio store 2",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.storePhoto3",
+    "fr": "/about/external.png",
+    "ar": "/about/external.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.storePhotoAlt3",
+    "fr": "Vibio store 3",
+    "ar": "Vibio store 3",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.monToFriOpen",
+    "fr": "09:00",
+    "ar": "09:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.monToFriClose",
+    "fr": "19:00",
+    "ar": "19:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.monToFriClosed",
+    "fr": "false",
+    "ar": "false",
+    "kind": "closed",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.saturdayOpen",
+    "fr": "10:00",
+    "ar": "10:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.saturdayClose",
+    "fr": "18:00",
+    "ar": "18:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.saturdayClosed",
+    "fr": "false",
+    "ar": "false",
+    "kind": "closed",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.sundayOpen",
+    "fr": "09:00",
+    "ar": "09:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.sundayClose",
+    "fr": "19:00",
+    "ar": "19:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.sundayClosed",
+    "fr": "true",
+    "ar": "true",
+    "kind": "closed",
+    "shared": true
+  },
+  {
+    "key": "blog.featuredRitual",
+    "fr": "Featured ritual",
+    "ar": "Featured ritual"
+  },
+  {
+    "key": "blog.featuredArticle",
+    "fr": "Featured article",
+    "ar": "Featured article"
+  },
+  {
+    "key": "siteInfo.shopImage",
+    "fr": "/HeroStatic.png",
+    "ar": "/HeroStatic.png",
+    "kind": "image",
+    "shared": true
+  }
+]

@@ -10,7 +10,7 @@ import { toast } from 'sonner';
 import VisitStoreCTA from '@/components/store/VisitStoreCTA';
 import CallbackForm from '@/components/common/CallbackForm';
 import { submissionsApi } from '@/lib/api';
-import { storeConfig } from '@/lib/storeConfig';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 type Form = {
   name: string;
@@ -22,6 +22,7 @@ type Form = {
 
 export default function ContactPage() {
   const { t } = useTranslation();
+  const { storeConfig } = useStoreConfig();
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
 
@@ -98,7 +99,7 @@ export default function ContactPage() {
                   {
                     icon: Mail,
                     title: t('contact.emailUs'),
-                    content: 'contact@vibio.ma',
+                    content: t('siteInfo.email', { defaultValue: 'contact@vibio.ma' }),
                     sub: t('contact.emailSub'),
                   },
                   {

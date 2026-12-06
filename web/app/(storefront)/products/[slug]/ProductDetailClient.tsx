@@ -21,7 +21,7 @@ import { formatPrice } from '@/lib/utils';
 import { commerceApi, reviewsApi } from '@/lib/api';
 import { localizedText } from '@/lib/i18n/localized';
 import { deliveryFee } from '@/lib/commerce';
-import { hasWhatsApp, whatsappHref } from '@/lib/storeConfig';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 import { useCart } from '@/hooks/useCart';
 import { useWishlist } from '@/hooks/useWishlist';
 import ProductCard from '@/components/shop/ProductCard';
@@ -35,6 +35,7 @@ export default function ProductDetailClient({
   initialProduct: Product;
 }) {
   const { t, i18n } = useTranslation();
+  const { hasWhatsApp, whatsappHref } = useStoreConfig();
   const { data: session } = useSession();
   const router = useRouter();
   const { addItem } = useCart();

@@ -11,10 +11,11 @@ import PhoneOrder from '@/components/common/PhoneOrder';
 import { useQuery } from '@tanstack/react-query';
 import { commerceApi } from '@/lib/api';
 import { deliveryFee } from '@/lib/commerce';
-import { hasWhatsApp, whatsappHref } from '@/lib/storeConfig';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 export default function CartPage() {
   const { t } = useTranslation();
+  const { hasWhatsApp, whatsappHref } = useStoreConfig();
   const { cart, updateItem, removeItem, isLoading } = useCart();
   const cartData: any = cart;
   const { data: settings } = useQuery({ queryKey: ['commerce'], queryFn: commerceApi.get, staleTime: 0, refetchInterval: 30000 });

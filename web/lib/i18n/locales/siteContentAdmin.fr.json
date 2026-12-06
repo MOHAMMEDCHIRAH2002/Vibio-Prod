@@ -1,0 +1,29 @@
+{
+  "heading": "Textes et informations du site",
+  "help": "Modifiez les textes français et arabes, les politiques, les coordonnées et les images. Les champs non modifiés conservent leur contenu actuel. Les produits et réglages commerciaux restent dans leurs gestionnaires dédiés. Publiez pour rendre les changements visibles sous 30 secondes.",
+  "search": "Rechercher un texte, une page ou une clé…",
+  "section": "Section",
+  "all": "Toutes les sections",
+  "publish": "Publier ({{count}})",
+  "saving": "Publication…",
+  "saved": "Contenu publié",
+  "failed": "Impossible de charger ou publier le contenu.",
+  "cacheWarning": "Contenu enregistré. Le cache sera actualisé automatiquement sous 30 secondes.",
+  "limit": "Publiez au maximum 100 champs à la fois.",
+  "conflict": "Un autre administrateur a modifié le contenu. Rechargez la version publiée avant de recommencer. Vos changements seront abandonnés.",
+  "reload": "Recharger",
+  "shared": "Valeur commune aux deux langues",
+  "variables": "Conservez les variables suivantes :",
+  "value": "Valeur",
+  "open": "Ouvert",
+  "closed": "Fermé",
+  "restore": "Restaurer le contenu par défaut",
+  "upload": "Importer une image",
+  "empty": "Aucun champ ne correspond à cette recherche.",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "managers": { "content": "Sections et annonce", "selections": "Sélections", "rituels": "Rituels", "products": "Produits", "categories": "Catégories", "blog": "Blog", "commerce": "Livraison et paiement" },
+  "groups": {
+    "siteInfo": "Coordonnées, horaires et images", "hero": "Accueil — Hero", "nav": "Navigation", "footer": "Pied de page", "about": "À propos", "contact": "Contact", "store": "Boutique physique", "legal_privacy": "Politique de confidentialité", "legal_terms": "Conditions générales de vente", "legal_returns": "Retours et remboursements", "legal_updated": "Date des politiques", "newsletter": "Newsletter", "brandStory": "Expérience VIBIO", "reviews": "Avis clients", "homeDesign": "Accueil", "catalogueDesign": "Catalogue", "shop": "Boutique en ligne", "cart": "Panier", "checkout": "Commande", "account": "Mon compte", "auth": "Connexion et inscription", "cookies": "Cookies", "common": "Libellés communs", "search": "Recherche", "wishlist": "Favoris", "blog": "Blog", "featured": "Produits à la une", "categories": "Univers", "category": "Pages catégories", "phoneOrder": "Commande téléphonique", "commerce": "Informations commerciales", "product": "Fiche produit", "productInquiry": "Questions produits", "curations": "Sélections et rituels"
+  }
+}

@@ -9,10 +9,12 @@ import styles from './HeroSection.module.css';
 export default function HeroSection() {
   const { t } = useTranslation();
 
+  const configuredImage = t('siteInfo.heroImage', { defaultValue: '' });
   return (
     <section className={`home-hero ${styles.hero}`} aria-labelledby="home-hero-title">
       <Image
-        src={heroImage}
+        src={configuredImage || heroImage}
+        unoptimized={!!configuredImage}
         alt=""
         fill
         priority

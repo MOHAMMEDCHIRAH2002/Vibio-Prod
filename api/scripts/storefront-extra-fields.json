@@ -1,0 +1,229 @@
+[
+  {
+    "key": "siteInfo.name",
+    "fr": "Vibio",
+    "ar": "Vibio",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.address",
+    "fr": "boutique H1, Résidence Joyau du parc groupe 2, Mohammédia, Maroc",
+    "ar": "boutique H1, Résidence Joyau du parc groupe 2, Mohammédia, Maroc",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.city",
+    "fr": "Mohammédia",
+    "ar": "Mohammédia",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.country",
+    "fr": "Maroc",
+    "ar": "Maroc",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.phone",
+    "fr": "+212 708-073308",
+    "ar": "+212 708-073308",
+    "kind": "phone",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.whatsapp",
+    "fr": "+212 708-073308",
+    "ar": "+212 708-073308",
+    "kind": "phone",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.email",
+    "fr": "contact@vibio.ma",
+    "ar": "contact@vibio.ma",
+    "kind": "email",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.mapEmbedUrl",
+    "fr": "https://www.google.com/maps?q=boutique%20H1%2C%20R%C3%A9sidence%20Joyau%20du%20parc%20groupe%202%2C%20Mohamm%C3%A9dia%2C%20Maroc&output=embed",
+    "ar": "https://www.google.com/maps?q=boutique%20H1%2C%20R%C3%A9sidence%20Joyau%20du%20parc%20groupe%202%2C%20Mohamm%C3%A9dia%2C%20Maroc&output=embed",
+    "kind": "url",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.mapLinkUrl",
+    "fr": "https://www.google.com/maps/place/Vibio/@33.7073813,-7.4333853,14z/data=!4m10!1m2!2m1!1sboutique+H1,+R%C3%A9sidence+Joyau+du+parc+groupe+2,+Mohamm%C3%A9dia,+Maroc!3m6!1s0xda7b78553afd5a9:0x6d33ed31e046236!8m2!3d33.7073813!4d-7.3973364!15sCkJib3V0aXF1ZSBIMSwgUsOpc2lkZW5jZSBKb3lhdSBkdSBwYXJjIGdyb3VwZSAyLCBNb2hhbW3DqWRpYSwgTWFyb2OSAQ1vcmdhbmljX3N0b3Jl4AEA!16s%2Fg%2F11zy2bc490?hl=fr-FR&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "ar": "https://www.google.com/maps/place/Vibio/@33.7073813,-7.4333853,14z/data=!4m10!1m2!2m1!1sboutique+H1,+R%C3%A9sidence+Joyau+du+parc+groupe+2,+Mohamm%C3%A9dia,+Maroc!3m6!1s0xda7b78553afd5a9:0x6d33ed31e046236!8m2!3d33.7073813!4d-7.3973364!15sCkJib3V0aXF1ZSBIMSwgUsOpc2lkZW5jZSBKb3lhdSBkdSBwYXJjIGdyb3VwZSAyLCBNb2hhbW3DqWRpYSwgTWFyb2OSAQ1vcmdhbmljX3N0b3Jl4AEA!16s%2Fg%2F11zy2bc490?hl=fr-FR&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "kind": "url",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.heroImage",
+    "fr": "/HeroStatic.png",
+    "ar": "/HeroStatic.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.experienceImage",
+    "fr": "/HeroStatic.png",
+    "ar": "/HeroStatic.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.boutiqueImage",
+    "fr": "/ShopSectionIMage.png",
+    "ar": "/ShopSectionIMage.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.aboutInteriorImage",
+    "fr": "/about/interieur.png",
+    "ar": "/about/interieur.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.aboutProductsImage",
+    "fr": "/about/productssim.png",
+    "ar": "/about/productssim.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.aboutExteriorImage",
+    "fr": "/about/external.png",
+    "ar": "/about/external.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.storePhoto1",
+    "fr": "/about/interieur.png",
+    "ar": "/about/interieur.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.storePhotoAlt1",
+    "fr": "Vibio store 1",
+    "ar": "Vibio store 1",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.storePhoto2",
+    "fr": "/about/productssim.jpg",
+    "ar": "/about/productssim.jpg",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.storePhotoAlt2",
+    "fr": "Vibio store 2",
+    "ar": "Vibio store 2",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.storePhoto3",
+    "fr": "/about/external.png",
+    "ar": "/about/external.png",
+    "kind": "image",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.storePhotoAlt3",
+    "fr": "Vibio store 3",
+    "ar": "Vibio store 3",
+    "kind": "text",
+    "shared": false
+  },
+  {
+    "key": "siteInfo.monToFriOpen",
+    "fr": "09:00",
+    "ar": "09:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.monToFriClose",
+    "fr": "19:00",
+    "ar": "19:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.monToFriClosed",
+    "fr": "false",
+    "ar": "false",
+    "kind": "closed",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.saturdayOpen",
+    "fr": "10:00",
+    "ar": "10:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.saturdayClose",
+    "fr": "18:00",
+    "ar": "18:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.saturdayClosed",
+    "fr": "false",
+    "ar": "false",
+    "kind": "closed",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.sundayOpen",
+    "fr": "09:00",
+    "ar": "09:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.sundayClose",
+    "fr": "19:00",
+    "ar": "19:00",
+    "kind": "time",
+    "shared": true
+  },
+  {
+    "key": "siteInfo.sundayClosed",
+    "fr": "true",
+    "ar": "true",
+    "kind": "closed",
+    "shared": true
+  },
+  {
+    "key": "blog.featuredRitual",
+    "fr": "Featured ritual",
+    "ar": "Featured ritual"
+  },
+  {
+    "key": "blog.featuredArticle",
+    "fr": "Featured article",
+    "ar": "Featured article"
+  },
+  {
+    "key": "siteInfo.shopImage",
+    "fr": "/HeroStatic.png",
+    "ar": "/HeroStatic.png",
+    "kind": "image",
+    "shared": true
+  }
+]

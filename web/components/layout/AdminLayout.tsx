@@ -52,6 +52,7 @@ const navGroups = [
   {
     titleKey: "admin.groupBrand",
     items: [
+      { href: "/admin/content/texts", icon: BookOpen, labelKey: "siteContentAdmin.heading" },
       { href: "/admin/content", icon: ImageIcon, labelKey: "homepageAdmin.heading" },
       { href: "/admin/selections", icon: Package, labelKey: "curations.selections" },
       { href: "/admin/rituels", icon: Star, labelKey: "curations.rituels" },
@@ -251,8 +252,8 @@ export default function AdminLayout({
                   <div className={cn("space-y-1.5", compact ? "mt-0" : "mt-3")}>
                     {group.items.map(({ href, icon: Icon, labelKey }) => {
                       const active =
-                        href === "/admin"
-                          ? pathname === "/admin"
+                        href === "/admin" || href === "/admin/content"
+                          ? pathname === href
                           : pathname.startsWith(href);
                       const label = t(labelKey);
 

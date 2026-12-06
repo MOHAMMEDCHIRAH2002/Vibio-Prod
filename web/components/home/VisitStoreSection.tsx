@@ -3,12 +3,13 @@ import Image from '@/components/common/OptimizedImage';
 import Link from 'next/link';
 import { MapPin, Clock, Navigation } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { storeConfig } from '@/lib/storeConfig';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 import VisitStoreCTA from '@/components/store/VisitStoreCTA';
 import styles from './HomepageRefinement.module.css';
 
 export default function VisitStoreSection() {
   const { t } = useTranslation();
+  const { storeConfig } = useStoreConfig();
   return (
     <section className={styles.boutique} aria-labelledby="home-boutique-title">
       <div className={styles.boutiquePanel}>
@@ -30,7 +31,8 @@ export default function VisitStoreSection() {
         </div>
         <div className={styles.boutiqueImage}>
           <Image
-            src="/ShopSectionIMage.png"
+            src={t('siteInfo.boutiqueImage', { defaultValue: '/ShopSectionIMage.png' })}
+            unoptimized={/^https?:/.test(t('siteInfo.boutiqueImage', { defaultValue: '/ShopSectionIMage.png' }))}
             alt={storeConfig.name + ' — ' + storeConfig.city}
             fill
             sizes="(max-width: 767px) 100vw, 55vw"
@@ -51,8 +53,7 @@ export default function VisitStoreSection() {
           <div>
             <h3>{t('store.hoursLabel')}</h3>
             <p className="ltr-nums">
-              {t('store.days.monToFri')}: 09:00 – 19:00 ·{' '}
-              {t('store.days.saturday')}: 10:00 – 18:00
+              {storeConfig.hours.map(hour => `${t(`store.days.${hour.key}`)}: ${hour.closed ? t('store.closed') : `${hour.open} - ${hour.close}`}`).join(' / ')}
             </p>
           </div>
         </div>

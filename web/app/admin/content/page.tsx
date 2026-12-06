@@ -189,6 +189,7 @@ export default function AdminContentPage() {
   return (
     <div className="admin-page space-y-5">
       <h1 className="font-heading text-3xl">{t('homepageAdmin.heading')}</h1>
+      <Link href="/admin/content/texts" className="inline-flex text-sm font-semibold text-[#1F4D33] underline">{t('siteContentAdmin.heading')}</Link>
       {query.isPending ? (
         <p>{t('common.loading')}</p>
       ) : query.isError ? (

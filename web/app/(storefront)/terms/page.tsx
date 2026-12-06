@@ -7,7 +7,7 @@ export default function TermsPage() {
   const sections = ['storefront', 'orders', 'shipping', 'intellectualProperty', 'liability'];
 
   return (
-    <section dir={i18n.resolvedLanguage === 'ar' ? 'rtl' : 'ltr'} className="px-4 py-6 text-start sm:px-6 lg:px-8">
+    <section dir={i18n.resolvedLanguage === 'ar' ? 'rtl' : 'ltr'} className="[&_p]:whitespace-pre-line px-4 py-6 text-start sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1100px]">
         <div className="surface-shell p-6 sm:p-8 lg:p-10">
           <p className="section-eyebrow">{t('legal.terms.eyebrow')}</p>

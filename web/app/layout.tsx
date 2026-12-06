@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Manrope, Cormorant_Garamond, Tajawal } from 'next/fo
 import './globals.css';
 import { Providers } from './providers';
 import dynamic from 'next/dynamic';
+import { getSiteContent } from '@/lib/siteContentServer';
 
 const ScrollProgress = dynamic(() => import('@/components/common/ScrollProgress'), { ssr: false });
 
@@ -67,12 +68,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const siteContent = await getSiteContent();
   return (
     <html lang="en" className={`${jakarta.variable} ${manrope.variable} ${cormorant.variable} ${tajawal.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-primary-bg font-body antialiased text-text-dark">
         <ScrollProgress />
-        <Providers>{children}</Providers>
+        <Providers initialSiteContent={siteContent}>{children}</Providers>
       </body>
     </html>
   );
