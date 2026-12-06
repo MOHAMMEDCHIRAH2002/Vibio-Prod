@@ -7,6 +7,7 @@ import { Toaster } from 'sonner';
 import { seedApiSession } from '@/lib/api';
 import I18nProvider from '@/components/i18n/I18nProvider';
 import CookieConsent from '@/components/common/CookieConsent';
+import FloatingWhatsApp from '@/components/common/FloatingWhatsApp';
 import { LazyMotion, domAnimation } from 'framer-motion';
 
 // Pre-seeds the axios session cache as soon as NextAuth establishes the session.
@@ -42,6 +43,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <I18nProvider>
           <LazyMotion features={domAnimation}>
             {children}
+            <FloatingWhatsApp />
             <CookieConsent />
           </LazyMotion>
         </I18nProvider>

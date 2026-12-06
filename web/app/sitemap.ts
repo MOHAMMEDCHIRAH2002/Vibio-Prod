@@ -16,10 +16,12 @@ async function fetchJson(path: string) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, categories, posts] = await Promise.all([
+  const [products, categories, posts, selections, rituals] = await Promise.all([
     fetchJson('/products?limit=1000'),
     fetchJson('/categories'),
     fetchJson('/blog?limit=1000'),
+    fetchJson('/curations/selections'),
+    fetchJson('/curations/rituels'),
   ]);
 
   const staticRoutes = [
@@ -28,7 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/about`, priority: 0.7 },
     { url: `${SITE_URL}/blog`, priority: 0.8 },
     { url: `${SITE_URL}/contact`, priority: 0.6 },
-    // { url: `${SITE_URL}/gifts`, priority: 0.7 },
   ].map(({ url, priority }) => ({
     url,
     lastModified: new Date(),
@@ -57,5 +58,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'monthly' as const,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...categoryRoutes, ...blogRoutes];
+  const curatedRoutes = ([['selections', selections], ['rituels', rituals]] as const).flatMap(([kind, groups]) => (groups || []).map((group: any) => ({ url: `${SITE_URL}/${kind}/${group.slug}`, lastModified: new Date(group.updatedAt), priority: 0.7, changeFrequency: 'weekly' as const })));
+  return [...staticRoutes, ...productRoutes, ...categoryRoutes, ...blogRoutes, ...curatedRoutes];
 }

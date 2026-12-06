@@ -258,7 +258,7 @@ export default function SettingsPage() {
             </div>
           </div> */}
 
-          <div className="rounded-[28px] border border-[#E9D6CC] bg-[#FCE9E2] p-6">
+          {/* <div className="rounded-[28px] border border-[#E9D6CC] bg-[#FCE9E2] p-6">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-[#C9571A]">
                 <Shield className="h-4 w-4" />
@@ -278,7 +278,7 @@ export default function SettingsPage() {
             >
               {t('account.deleteAccount')}
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

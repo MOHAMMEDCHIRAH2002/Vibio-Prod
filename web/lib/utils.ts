@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatPrice(price: number | string | { toNumber?: () => number } | null | undefined, currency = 'MAD'): string {
+export function formatPrice(price: number | string | { toNumber?: () => number } | null | undefined, currency = 'DH'): string {
   const num = price == null ? 0 : typeof price === 'object' && typeof (price as any).toNumber === 'function' ? (price as any).toNumber() : Number(price);
   return `${isNaN(num) ? '0.00' : num.toFixed(2)} ${currency}`;
 }

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from '@/components/common/OptimizedImage';
 import Link from 'next/link';
 import { m as motion } from 'framer-motion';
-import { ArrowRight, Heart, ShoppingBag, Star } from 'lucide-react';
+import { ArrowRight, Heart, ShoppingBag, ShoppingCart, Star } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { useTranslation } from 'react-i18next';
@@ -18,13 +18,14 @@ import {
   getDiscountPercent,
   getMinVariantPrice,
 } from '@/lib/utils';
+import styles from './CatalogueProductCard.module.css';
 import { localizedText } from '@/lib/i18n/localized';
 
 interface ProductCardProps {
   product: Product;
   priority?: boolean;
   index?: number;
-  presentation?: 'default' | 'home';
+  presentation?: 'default' | 'home' | 'catalogue';
 }
 
 export default function ProductCard({
@@ -40,11 +41,12 @@ export default function ProductCard({
   const { isWishlisted, toggle } = useWishlist();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [hoverImage, setHoverImage] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
   const minPrice = getMinVariantPrice(product.variants);
   const displayPrice =
-    presentation === 'home'
-      ? (product.variants?.[0]?.price ?? product.basePrice)
+    presentation !== 'default'
+      ? Number(product.variants?.[0]?.price ?? product.basePrice)
       : minPrice || product.basePrice;
   const isOnSale =
     !!product.comparePrice && product.comparePrice > displayPrice;
@@ -57,7 +59,7 @@ export default function ProductCard({
   const handleQuickAdd = (event: React.MouseEvent) => {
     event.preventDefault();
     if (!defaultVariant) return;
-    if (product.variants.length > 1) {
+    if (presentation === 'default' && product.variants.length > 1) {
       router.push(`/products/${product.slug}`);
       return;
     }
@@ -73,106 +75,46 @@ export default function ProductCard({
     toggle.mutate(product.id);
   };
 
-  if (presentation === 'home') {
+  if (presentation !== 'default') {
+    const variantLabel = defaultVariant
+      ? localizedText(defaultVariant.value, defaultVariant.value_ar, i18n.language).replace(/(\d)\s*(kg|g|ml|l)\b/gi, '$1 $2')
+      : '';
     return (
-      <motion.article
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: index * 0.06 }}
-        className="home-product-card"
-      >
-        <div className="home-product-media">
-          <Link href={'/products/' + product.slug} aria-label={product.name}>
-            {product.images?.[0] ? (
-              <Image
-                src={
-                  hoverImage && product.images[1]
-                    ? product.images[1]
-                    : product.images[0]
-                }
-                alt={localizedText(
-                  product.name,
-                  product.name_ar,
-                  i18n.language,
-                )}
-                fill
-                sizes="(max-width: 767px) 45vw, 25vw"
-                className="object-contain"
-                onMouseEnter={() => setHoverImage(true)}
-                onMouseLeave={() => setHoverImage(false)}
-              />
-            ) : (
-              <span className="home-category-monogram" aria-hidden="true">
-                {product.name.charAt(0)}
-              </span>
-            )}
+      <article className={styles.card} data-catalogue-product={product.id}>
+        <div className={styles.media}>
+          <Link href={'/products/' + product.slug} aria-label={localizedText(product.name, product.name_ar, i18n.language)} className={styles.imageLink}>
+            {product.images?.[0] && !imageFailed ? (
+              <Image src={hoverImage && product.images[1] ? product.images[1] : product.images[0]}
+                alt={localizedText(product.name, product.name_ar, i18n.language)} fill
+                sizes="(max-width: 599px) 46vw, (max-width: 1023px) 30vw, 24vw" priority={priority}
+                className={styles.image} onMouseEnter={() => setHoverImage(true)} onMouseLeave={() => setHoverImage(false)}
+                onError={() => { if (hoverImage) setHoverImage(false); else setImageFailed(true); }} />
+            ) : <span className={styles.monogram} aria-hidden="true">{product.name.charAt(0)}</span>}
           </Link>
-          {isOnSale ? (
-            <span className="home-product-badge home-product-sale">
-              –{discountPercent}%
-            </span>
-          ) : product.isFeatured ? (
-            <span className="home-product-badge">
-              {t('featured.signatureEdit')}
-            </span>
-          ) : null}
-          <button
-            type="button"
-            onClick={handleWishlist}
-            aria-label={t('nav.wishlist')}
-            className="home-product-wishlist"
-          >
-            <Heart size={17} className={cn(wishlisted && 'fill-current')} />
+          {isOnSale && <span className={styles.badge}>-{discountPercent}%</span>}
+          <button type="button" onClick={handleWishlist} aria-label={t('nav.wishlist')} aria-pressed={wishlisted} className={styles.wishlist}>
+            <Heart size={19} className={cn(wishlisted && 'fill-current')} />
           </button>
         </div>
-        <div className="home-product-copy">
-          <p className="home-product-category">
-            {product.category?.name ?? t('featured.signatureEdit')}
-          </p>
-          <Link href={'/products/' + product.slug}>
-            <h3>
-              {localizedText(product.name, product.name_ar, i18n.language)}
-            </h3>
+        <div className={styles.copy}>
+          <Link href={'/products/' + product.slug} className={styles.productLink}>
+            <h3 className={styles.name}>{localizedText(product.name, product.name_ar, i18n.language)}</h3>
           </Link>
-          {/* <p className="home-product-description">
-            {localizedText(
-              product.shortDesc || product.description,
-              product.shortDesc_ar || product.description_ar,
-              i18n.language,
-            )}
-          </p> */}
-          <div className="home-product-price">
-            <span className="home-product-from">{t('common.from')}</span>
+          {variantLabel && <p className={styles.variant}><bdi>{variantLabel}</bdi></p>}
+          <div className={styles.price}>
             <strong className="ltr-nums">{formatPrice(displayPrice)}</strong>
-            {isOnSale && (
-              <del className="ltr-nums">
-                {formatPrice(product.comparePrice!)}
-              </del>
-            )}
+            {isOnSale && <del className="ltr-nums">{formatPrice(product.comparePrice!)}</del>}
           </div>
           {defaultVariant ? (
-            <button
-              type="button"
-              onClick={handleQuickAdd}
-              disabled={addItem.isPending}
-              className="home-button"
-            >
-              <ShoppingBag size={14} />
-              {product.variants.length > 1
-                ? t('shop.choose')
-                : addItem.isPending
-                  ? t('shop.adding')
-                  : t('shop.add')}
+            <button type="button" onClick={handleQuickAdd} disabled={addItem.isPending} className={styles.add}>
+              <ShoppingCart size={15} aria-hidden="true" />
+              {addItem.isPending ? t('shop.adding') : t('catalogueDesign.addToCart')}
             </button>
           ) : (
-            <Link href={'/products/' + product.slug} className="home-button">
-              {t('common.view')}
-              <ArrowRight size={14} />
-            </Link>
+            <Link href={'/products/' + product.slug} className={styles.add}>{t('common.view')} <ArrowRight size={14} className="rtl-flip" /></Link>
           )}
         </div>
-      </motion.article>
+      </article>
     );
   }
 

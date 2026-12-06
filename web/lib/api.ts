@@ -1,6 +1,7 @@
 import axios, { AxiosError, AxiosRequestConfig } from 'axios';
 import { getSession, signOut } from 'next-auth/react';
 import i18n from './i18n/config';
+import type { Brand, CommerceSettings, DeliveryMethod } from './commerce';
 import { localizeApiData } from './i18n/localized';
 import type {
   Cart,
@@ -17,7 +18,7 @@ import type {
 } from '@/types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
-type ApiRequestConfig = AxiosRequestConfig & { skipLocalization?: boolean; publicRequest?: boolean };
+export type ApiRequestConfig = AxiosRequestConfig & { skipLocalization?: boolean; publicRequest?: boolean };
 const SESSION_REFRESH_SKEW_MS = 60 * 1000; // refresh if token expires within 60 s
 
 type SessionLike = Awaited<ReturnType<typeof getSession>>;
@@ -219,6 +220,19 @@ export const productsApi = {
   },
 };
 
+export const brandsApi = {
+  list: () => request<Brand[]>({ method: 'GET', url: '/brands', publicRequest: true, skipLocalization: true }),
+  create: (data: { name: string; name_ar?: string }) => request<Brand>({ method: 'POST', url: '/admin/brands', data }),
+  update: (id: string, data: { name: string; name_ar?: string }) => request<Brand>({ method: 'PATCH', url: `/admin/brands/${id}`, data }),
+  delete: (id: string) => request({ method: 'DELETE', url: `/admin/brands/${id}` }),
+};
+export const commerceApi = {
+  get: () => request<CommerceSettings>({ method: 'GET', url: '/commerce', publicRequest: true, skipLocalization: true }),
+  admin: () => request<CommerceSettings>({ method: 'GET', url: '/admin/commerce', skipLocalization: true }),
+  saveDelivery: (data: Omit<DeliveryMethod, 'id'>, id?: string) => request({ method: id ? 'PATCH' : 'POST', url: `/admin/commerce/delivery${id ? `/${id}` : ''}`, data }),
+  payments: (data: { codEnabled: boolean; cardEnabled: boolean }) => request({ method: 'PATCH', url: '/admin/commerce/payments', data }),
+};
+
 // Categories
 export const categoriesApi = {
   listPublic: () => request<Category[]>({ method: 'GET', url: '/categories', skipLocalization: true, publicRequest: true }),
@@ -389,6 +403,8 @@ export const wishlistApi = {
 
 // Reviews
 export const reviewsApi = {
+  recent: (limit = 4) =>
+    request<Review[]>({ method: 'GET', url: '/reviews/recent', params: { limit }, publicRequest: true, skipLocalization: true }),
   byProduct: (productId: string) =>
     request<Review[]>({ method: 'GET', url: `/products/${productId}/reviews` }),
   create: (productId: string, data: any) =>
@@ -425,6 +441,16 @@ export const blogApi = {
   update: (id: string, data: any) =>
     request<BlogPost>({ method: 'PATCH', url: `/admin/blog/${id}`, data }),
   delete: (id: string) => request<void>({ method: 'DELETE', url: `/admin/blog/${id}` }),
+};
+
+export const curationsApi = {
+  list: (kind: import('./curations').CurationKind, admin = false) => request<import('./curations').CuratedGroup[]>({ method: 'GET', url: `${admin ? '/admin' : ''}/curations/${kind}`, publicRequest: !admin, skipLocalization: true }),
+  detail: (kind: import('./curations').CurationKind, id: string) => request<import('./curations').CuratedGroup>({ method: 'GET', url: `/admin/curations/${kind}/${encodeURIComponent(id)}`, skipLocalization: true }),
+  create: (kind: import('./curations').CurationKind, data: import('./curations').CurationInput) => request<import('./curations').CuratedGroup>({ method: 'POST', url: `/admin/curations/${kind}`, data }),
+  update: (kind: import('./curations').CurationKind, id: string, data: Partial<import('./curations').CurationInput>) => request<import('./curations').CuratedGroup>({ method: 'PATCH', url: `/admin/curations/${kind}/${id}`, data }),
+  remove: (kind: import('./curations').CurationKind, id: string) => request<void>({ method: 'DELETE', url: `/admin/curations/${kind}/${id}` }),
+  reorder: (kind: import('./curations').CurationKind, ids: string[]) => request<void>({ method: 'PATCH', url: `/admin/curations/${kind}/reorder`, data: { ids } }),
+  upload: (file: File) => { const data = new FormData(); data.append('file', file); return request<string>({ method: 'POST', url: '/upload', data, headers: { 'Content-Type': 'multipart/form-data' }, timeout: 60000 }); },
 };
 
 // Stats

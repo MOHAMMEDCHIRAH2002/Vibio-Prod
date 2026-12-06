@@ -1,0 +1,49 @@
+.section { width: min(1360px, calc(100% - 64px)); margin: 24px auto; padding: 24px; border: 1px solid #e6dfd0; border-radius: 20px; background: linear-gradient(120deg, #f5f1e8, #f7f5eb); color: #1f4d33; text-align: start; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+.header > div:first-child { min-width: 0; }
+.arrows { display: flex; flex-shrink: 0; gap: 7px; }
+.arrows button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #d6dfc8; border-radius: 50%; background: #fffdf6; color: #315b35; transition: background 160ms, border-color 160ms; }
+.arrows button:hover:not(:disabled) { background: #e8efdc; border-color: #aebf96; }
+.arrows button:disabled { opacity: .35; cursor: default; }
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; padding-block: 3px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.card { display: flex; flex-direction: column; min-width: 0; min-height: 184px; padding: 18px; border: 1px solid #e3e3d4; border-radius: 16px; background: #fffef9; box-shadow: 0 3px 12px #32452c05; scroll-snap-align: start; }
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.stars { display: flex; gap: 2px; color: #5f8f45; }
+.cardTop time { color: #879079; font-size: 10px; line-height: 1.5; }
+.cardTitle { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 12px; color: #2a482e; font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.body { margin-top: 8px; color: #62715a; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; white-space: pre-line; }
+.readMore { align-self: flex-start; min-height: 32px; color: #4b703e; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.person { display: flex; align-items: center; gap: 10px; padding-top: 16px; margin-top: auto; }
+.person > div { min-width: 0; }
+.initials { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: #e8efdd; color: #4f723d; font-size: 10px; font-weight: 600; }
+.name { color: #345333; font-size: 12px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.product { display: block; margin-top: 2px; color: #7d866b; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.product:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 32px; margin-top: 8px; }
+.pagination button { display: grid; place-items: center; width: 28px; height: 32px; border-radius: 8px; }
+.pagination button > span { width: 6px; height: 6px; border-radius: 999px; background: #c7d0ba; transition: width 160ms, background 160ms; }
+.pagination button[aria-current='true'] > span { width: 19px; background: #5f8f45; }
+.loadMore { display: grid; justify-items: center; gap: 8px; margin-top: 6px; color: #738065; font-size: 12px; }
+.loadMore button { min-height: 40px; padding: 8px 16px; border: 1px solid #cedabe; border-radius: 12px; background: #fffdf6; color: #3c6334; font-size: 12px; }
+.loadMore button:disabled { opacity: .6; cursor: wait; }
+.section button:focus-visible, .track:focus-visible, .product:focus-visible { outline: 2px solid #5f8f45; outline-offset: 2px; }
+.section[data-count='1'] .header, .section[data-count='1'] .track { max-width: 680px; margin-inline: auto; }
+.section[data-count='1'] .header { margin-bottom: 16px; }
+.section[data-count='1'] .track { grid-auto-columns: 100%; }
+@media (max-width: 1023px) {
+  .section { width: calc(100% - 40px); padding: 22px; }
+  .track { grid-auto-columns: calc((100% - 16px) / 2); }
+}
+@media (max-width: 599px) {
+  .section { width: calc(100% - 32px); margin-block: 20px; padding: 18px 14px 10px; border-radius: 17px; }
+  .header { gap: 12px; margin-bottom: 12px; }
+  .arrows { gap: 4px; }
+  .arrows button { width: 40px; height: 40px; }
+  .track { grid-auto-columns: 100%; gap: 12px; }
+  .card { padding: 16px; }
+  .pagination button { width: 32px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrows button, .pagination button > span { transition: none; }
+}

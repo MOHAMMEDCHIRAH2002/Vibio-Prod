@@ -6,6 +6,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../common/prisma/prisma.service';
 import { CreateProductDto, CreateVariantDto } from './dto/create-product.dto';
 import { heroProductSelect, selectHeroProducts } from './hero-products';
+import { curationKind } from '../curations/curations.service';
 
 @Injectable()
 export class ProductsService {
@@ -27,17 +28,30 @@ export class ProductsService {
     inStock?: boolean;
     sort?: string;
     admin?: boolean;
+    brands?: string[];
+    groupKind?: string;
+    groupSlug?: string;
   }) {
     const { page = 1, limit = 12, category, search, minPrice, maxPrice, inStock, sort = 'newest', admin = false } = query as any;
+    if (!Number.isInteger(+page) || +page < 1 || !Number.isInteger(+limit) || +limit < 1 || +limit > 500 || [minPrice, maxPrice].some(value => value !== undefined && (!Number.isFinite(value) || value < 0))) throw new BadRequestException('Invalid pagination or price filter');
     const skip = (page - 1) * limit;
 
     const where: Prisma.ProductWhereInput = admin
       ? { deletedAt: null }
       : { isActive: true, deletedAt: null };
 
+    let groupId: string | undefined;
+    if (query.groupKind || query.groupSlug) {
+      const group = await this.prisma.curatedGroup.findFirst({ where: { kind: curationKind(query.groupKind || ''), slug: query.groupSlug || '', isActive: true }, select: { id: true } });
+      if (!group) throw new NotFoundException('Collection not found');
+      groupId = group.id;
+      where.curatedMemberships = { some: { groupId } };
+    }
+
     if (category) {
       where.category = { slug: category };
     }
+    if (query.brands?.length) where.brandId = { in: query.brands };
     if (minPrice !== undefined || maxPrice !== undefined) {
       where.basePrice = {};
       if (minPrice !== undefined) where.basePrice.gte = minPrice;
@@ -66,6 +80,7 @@ export class ProductsService {
           skip,
           take: +limit,
           include: {
+            brand: true,
             category: { select: { name: true, name_ar: true, slug: true } },
             variants: { orderBy: { price: 'asc' } },
             tags: { select: { name: true, name_ar: true, slug: true } },
@@ -78,6 +93,7 @@ export class ProductsService {
           skip,
           take: +limit,
           include: {
+            brand: true,
             category: { select: { name: true, name_ar: true, slug: true } },
             variants: { take: 1, orderBy: { price: 'asc' }, select: { id: true, name: true, name_ar: true, value: true, value_ar: true, price: true, stock: true } },
             tags: { select: { name: true, name_ar: true, slug: true } },
@@ -86,6 +102,34 @@ export class ProductsService {
           orderBy,
         };
 
+    if (sort === 'manual' && groupId) {
+      const [members, total] = await Promise.all([
+        this.prisma.curatedGroupProduct.findMany({ where: { groupId, product: { is: where } }, orderBy: [{ position: 'asc' }, { productId: 'asc' }], skip, take: +limit, select: { productId: true } }),
+        this.prisma.product.count({ where }),
+      ]);
+      const records = await this.prisma.product.findMany({ ...listQuery, where: { ...where, id: { in: members.map(row => row.productId) } }, skip: 0, take: +limit } as any);
+      const byId = new Map(records.map(product => [product.id, product]));
+      return { products: members.map(row => byId.get(row.productId)).filter(Boolean), total, page: +page, limit: +limit, pages: Math.ceil(total / +limit) };
+    }
+    if (sort === 'popularity') {
+      // Paid or delivered merchandise only; cancelled/refunded orders never count.
+      const sold = await this.prisma.orderItem.groupBy({
+        by: ['productId'],
+        where: { product: { is: where }, order: { is: { status: { notIn: ['CANCELLED', 'REFUNDED'] }, paymentStatus: { notIn: ['FAILED', 'REFUNDED'] }, OR: [{ paymentStatus: 'PAID' }, { status: 'DELIVERED' }] } } },
+        _sum: { quantity: true },
+        orderBy: [{ _sum: { quantity: 'desc' } }, { productId: 'asc' }],
+      });
+      const soldIds = sold.map(item => item.productId);
+      const pageIds = soldIds.slice(skip, skip + +limit);
+      const remaining = +limit - pageIds.length;
+      const [ranked, unsold, total] = await Promise.all([
+        pageIds.length ? this.prisma.product.findMany({ ...listQuery, where: { ...where, id: { in: pageIds } }, skip: 0, take: pageIds.length } as any) : [],
+        remaining ? this.prisma.product.findMany({ ...listQuery, where: { ...where, id: { notIn: soldIds } }, skip: Math.max(0, skip - soldIds.length), take: remaining, orderBy: [{ createdAt: 'desc' }, { id: 'asc' }] } as any) : [],
+        this.prisma.product.count({ where }),
+      ]);
+      const byId = new Map(ranked.map(product => [product.id, product] as const));
+      return { products: [...pageIds.map(id => byId.get(id)), ...unsold], total, page: +page, limit: +limit, pages: Math.ceil(total / +limit) };
+    }
     const [products, total] = await Promise.all([
       this.prisma.product.findMany(listQuery as any),
       this.prisma.product.count({ where }),
@@ -127,6 +171,8 @@ export class ProductsService {
     const product = await this.prisma.product.findFirst({
       where: { id, deletedAt: null },
       include: {
+        brand: true,
+        relatedProducts: { select: { id: true } },
         category: true,
         variants: { orderBy: { price: 'asc' } },
         tags: true,
@@ -141,6 +187,8 @@ export class ProductsService {
     const product = await this.prisma.product.findFirst({
       where: { slug, isActive: true, deletedAt: null },
       include: {
+        brand: true,
+        relatedProducts: { where: { isActive: true, deletedAt: null }, include: { variants: { orderBy: { price: 'asc' } }, category: true, brand: true } },
         category: true,
         variants: { orderBy: { price: 'asc' } },
         tags: true,
@@ -159,11 +207,13 @@ export class ProductsService {
   }
 
   async create(dto: CreateProductDto) {
-    const { variants, tags, tags_ar: tagsAr, ...data } = dto;
+    const { variants, tags, tags_ar: tagsAr, relatedProductIds, ...data } = dto;
+    await this.validateAssociations(data.brandId, relatedProductIds);
 
     const product = await this.prisma.product.create({
       data: {
         ...data,
+        relatedProducts: relatedProductIds ? { connect: relatedProductIds.map(id => ({ id })) } : undefined,
         basePrice: data.basePrice,
         comparePrice: data.comparePrice,
         tags: tags?.length
@@ -190,7 +240,8 @@ export class ProductsService {
   }
 
   async update(id: string, dto: Partial<CreateProductDto>) {
-    const { variants, tags, tags_ar: tagsAr, ...data } = dto;
+    const { variants, tags, tags_ar: tagsAr, relatedProductIds, ...data } = dto;
+    await this.validateAssociations(data.brandId, relatedProductIds, id);
     const existing = await this.prisma.product.findFirst({
       where: { id, deletedAt: null },
       select: { slug: true },
@@ -213,6 +264,7 @@ export class ProductsService {
         where: { id },
         data: {
           ...data,
+          relatedProducts: relatedProductIds ? { set: relatedProductIds.map(id => ({ id })) } : undefined,
           tags: tags
             ? {
                 set: [],
@@ -227,7 +279,7 @@ export class ProductsService {
               }
             : undefined,
         },
-        include: { variants: { orderBy: { price: 'asc' } }, category: true, tags: true },
+        include: { variants: { orderBy: { price: 'asc' } }, category: true, tags: true, brand: true, relatedProducts: { select: { id: true } } },
       });
     });
 
@@ -313,6 +365,11 @@ export class ProductsService {
         await tx.variant.create({ data: { ...variantData, productId } });
       }
     }
+  }
+
+  private async validateAssociations(brandId?: string | null, ids?: string[], productId?: string) {
+    if (brandId && !await this.prisma.brand.findUnique({ where: { id: brandId } })) throw new BadRequestException('Unknown brand');
+    if (ids !== undefined && (ids.length > 30 || ids.includes(productId || '') || new Set(ids).size !== ids.length || await this.prisma.product.count({ where: { id: { in: ids }, deletedAt: null } }) !== ids.length)) throw new BadRequestException('Invalid related products');
   }
 
   async invalidateProductCaches(...slugs: string[]) {

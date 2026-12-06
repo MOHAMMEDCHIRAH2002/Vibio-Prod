@@ -1,0 +1,10 @@
+{
+  "schemaIsolation": true,
+  "publicDataModified": false,
+  "checks": [
+    "Migration preserves configured FR/AR titles, images, visibility and archived JSON; category products become explicit assignments",
+    "Admin-only CRUD, unique slugs per kind, valid URLs, existing product IDs, duplicate products and publish-image validation enforced over HTTP",
+    "Explicit membership/order across categories, multiple group memberships, all shop sorts, combined filters and pagination; later category changes never change assignments",
+    "Reordering, hide/unhide with preserved assignments, inactive-product exclusion and group deletion without deleting products or changing stock"
+  ]
+}

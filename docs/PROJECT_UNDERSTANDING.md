@@ -79,7 +79,7 @@ There is no root npm workspace/package script. `api/` and `web/` each have their
 
 | Area | Routes |
 | --- | --- |
-| Shopping | `/`, `/shop`, `/shop/[slug]` for categories, `/products/[slug]`, `/gifts`, `/cart`, `/checkout`, `/wishlist` |
+| Shopping | `/`, `/shop`, `/shop/[slug]` for categories, `/products/[slug]`, `/cart`, `/checkout`, `/wishlist` |
 | Customer | `/account`, `/account/orders`, `/account/orders/[id]`, `/account/addresses`, `/account/settings`, `/account/loyalty` |
 | Information | `/about`, `/store`, `/contact`, `/blog`, `/blog/[slug]`, `/privacy`, `/terms`, `/returns` |
 | Authentication | `/login`, `/register`, `/forgot-password`, `/reset-password`, `/auth/callback`; NextAuth handler at `/api/auth/[...nextauth]` |

@@ -347,7 +347,7 @@ export default function CataloguePage() {
                                   <span>
                                     {t("catalogue.price")}:{" "}
                                     {v.before?.price ?? "—"} → {v.after.price}{" "}
-                                    MAD
+                                    DH
                                   </span>
                                 )}
                               </p>

@@ -40,6 +40,15 @@ export interface Tag {
 }
 
 export interface Product {
+  brandId?: string | null;
+  brand?: import('@/lib/commerce').Brand | null;
+  origin?: string | null;
+  origin_ar?: string | null;
+  characteristics?: string | null;
+  characteristics_ar?: string | null;
+  usageInstructions?: string | null;
+  usageInstructions_ar?: string | null;
+  relatedProducts?: Product[];
   id: string;
   slug: string;
   name: string;
@@ -74,6 +83,8 @@ export type HeroProduct = Pick<Product,
 > & { variants: Pick<Variant, 'price'>[] };
 
 export interface Review {
+  reviewerName?: string;
+  reviewerName_ar?: string | null;
   id: string;
   productId: string;
   userId: string;

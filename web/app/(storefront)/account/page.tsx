@@ -35,7 +35,7 @@ export default function AccountPage() {
         <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr] lg:items-end">
           <div>
             <div className="lux-pill w-fit px-4 py-2">
-              <Sparkles className="h-3.5 w-3.5" />
+              {/* <Sparkles className="h-3.5 w-3.5" /> */}
               {t('account.welcomeBack')}
             </div>
             <h2 className="mt-7 font-heading text-[clamp(2.5rem,4vw,4rem)] leading-[0.96] tracking-[-0.05em] text-[#1E2519]">

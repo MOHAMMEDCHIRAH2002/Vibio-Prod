@@ -132,6 +132,17 @@ model CategorySlugAlias {
 }
 
 model Product {
+  brandId      String?
+  brand        Brand? @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  origin       String?
+  origin_ar    String?
+  characteristics String? @db.Text
+  characteristics_ar String? @db.Text
+  usageInstructions String? @db.Text
+  usageInstructions_ar String? @db.Text
+  relatedProducts Product[] @relation("RelatedProducts")
+  relatedTo Product[] @relation("RelatedProducts")
+  curatedMemberships CuratedGroupProduct[]
   // Nullable Arabic values are generated into the Prisma client and fall back
   // to the French fields at the API/frontend localization boundary.
   id           String                   @id @default(cuid())
@@ -166,11 +177,46 @@ model Product {
 
   @@index([searchVector], type: Gin)
   @@index([categoryId])
+  @@index([brandId])
   // Add index for price sorting used in storefront queries
   @@index([basePrice])
   @@index([isActive, createdAt])
   @@index([isFeatured, isActive])
   @@map("products")
+}
+
+model Brand {
+  id String @id @default(cuid())
+  name String @unique
+  name_ar String?
+  products Product[]
+  @@map("brands")
+}
+
+model DeliveryMethod {
+  id String @id
+  name String
+  name_ar String?
+  enabled Boolean @default(true)
+  fee Decimal @db.Decimal(10, 2)
+  minDays Int
+  maxDays Int
+  freeAbove Decimal? @db.Decimal(10, 2)
+  zones Json @default("[]")
+  @@map("delivery_methods")
+}
+
+model CommerceSettings {
+  id String @id @default("store")
+  codEnabled Boolean @default(true)
+  cardEnabled Boolean @default(false)
+  @@map("commerce_settings")
+}
+
+model HomepageContent {
+  id String @id @default("home")
+  content Json @default("{}")
+  @@map("homepage_content")
 }
 
 model Variant {
@@ -205,6 +251,7 @@ model Tag {
 // ─── Orders ──────────────────────────────────────────────────────────────────
 
 model Order {
+  shippingMethodId String?
   id                  String               @id @default(cuid())
   orderNumber         String               @unique
   userId              String
@@ -399,6 +446,44 @@ model Submission {
   @@index([type, createdAt])
   @@index([createdAt])
   @@map("submissions")
+}
+
+enum CurationKind {
+  SELECTION
+  RITUAL
+}
+
+model CuratedGroup {
+  id             String @id @default(cuid())
+  kind           CurationKind
+  slug           String
+  title          String
+  title_ar       String @default("")
+  description    String @default("")
+  description_ar String @default("")
+  image          String @default("")
+  isActive       Boolean @default(false)
+  sortOrder      Int @default(0)
+  products       CuratedGroupProduct[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([kind, slug])
+  @@index([kind, isActive, sortOrder])
+  @@map("curated_groups")
+}
+
+model CuratedGroupProduct {
+  groupId   String
+  productId String
+  position  Int
+  group     CuratedGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, productId])
+  @@index([groupId, position])
+  @@index([productId])
+  @@map("curated_group_products")
 }
 
 model Wishlist {

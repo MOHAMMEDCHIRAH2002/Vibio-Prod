@@ -10,7 +10,7 @@ const STORE_PHONE = storeConfig.phone;
 const STORE_WHATSAPP = storeConfig.whatsapp;
 
 export type PhoneOrderContext =
-  | { kind: 'product'; name: string; url?: string }
+  | { kind: 'product'; name: string; url?: string; brand?: string; format?: string; quantity?: number; price?: string }
   | {
       kind: 'cart' | 'checkout';
       itemCount: number;
@@ -37,7 +37,7 @@ export default function PhoneOrder({ context, className, variant = 'panel' }: Pr
 
   const waMessage = (() => {
     if (context?.kind === 'product') {
-      return t('phoneOrder.waProduct', { name: context.name, url: context.url || '' });
+      return [t('phoneOrder.waProduct', { name: context.name, url: context.url || '' }), context.brand ? `${t('commerce.brand')}: ${context.brand}` : '', context.format ? `${t('commerce.format')}: ${context.format}` : '', context.quantity ? `${t('commerce.quantity')}: ${context.quantity}` : '', context.price ? `${t('commerce.unitPrice')}: ${context.price}` : ''].filter(Boolean).join('\n');
     }
     if (context?.kind === 'cart' || context?.kind === 'checkout') {
       const items = context.items
@@ -71,13 +71,13 @@ export default function PhoneOrder({ context, className, variant = 'panel' }: Pr
         className,
       )}
     >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A7A57]">
+      {/* <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A7A57]">
         {t('phoneOrder.title')}
       </p>
-      <p className="mt-2 text-sm leading-6 text-[#5B6455]">{t('phoneOrder.subtitle')}</p>
+      <p className="mt-2 text-sm leading-6 text-[#5B6455]">{t('phoneOrder.subtitle')}</p> */}
 
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-        {STORE_PHONE && (
+        {/* {STORE_PHONE && (
           <a
             href={telHref}
             className="inline-flex items-center justify-center gap-2 rounded-[14px] bg-[#2d5016] px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#3a6b1e]"
@@ -85,23 +85,13 @@ export default function PhoneOrder({ context, className, variant = 'panel' }: Pr
             <Phone className="h-4 w-4" />
             {t('phoneOrder.orderByPhone')}
           </a>
-        )}
+        )} */}
 
-        {STORE_WHATSAPP && (
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#25D366] bg-[#25D366]/10 px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#128C3E] transition-colors duration-200 hover:bg-[#25D366]/20"
-          >
-            <MessageCircle className="h-4 w-4" />
-            {t('phoneOrder.whatsapp')}
-          </a>
-        )}
+        
       </div>
 
       {/* Number shown clearly (desktop) with copy — the tel: link handles mobile dialing. */}
-      {STORE_PHONE && (
+      {/* {STORE_PHONE && (
         <div className="mt-3 inline-flex items-center gap-3 rounded-full border border-[#E4DAC8] bg-white px-4 py-2">
           <a href={telHref} dir="ltr" className="text-sm font-semibold tracking-[0.02em] text-[#1E2519]">
             {STORE_PHONE}
@@ -115,7 +105,7 @@ export default function PhoneOrder({ context, className, variant = 'panel' }: Pr
             {copied ? <Check className="h-3.5 w-3.5 text-[#2d5016]" /> : <Copy className="h-3.5 w-3.5" />}
           </button>
         </div>
-      )}
+      )} */}
     </div>
   );
 }

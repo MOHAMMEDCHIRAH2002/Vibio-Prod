@@ -1,163 +1,129 @@
 'use client';
 
 import Link from 'next/link';
-import { m as motion } from 'framer-motion';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Quote, Star, ArrowRight } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { localizedText } from '@/lib/i18n/localized';
+import styles from './ReviewsCarousel.module.css';
 
-interface Review {
+export interface HomeReview {
   id: string | number;
   rating: number;
   title?: string;
-  body: string;
+  title_ar?: string | null;
+  body?: string;
+  createdAt?: string;
+  body_ar?: string | null;
   reviewerName?: string;
+  reviewerName_ar?: string | null;
   user?: { name?: string };
-  product?: { slug: string; name: string };
+  product?: { slug: string; name: string; name_ar?: string | null };
 }
 
-interface Props {
-  reviews: Review[];
-}
+function ReviewCard({ review }: { review: HomeReview }) {
+  const { t, i18n } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+  const bodyId = useId();
+  const name = localizedText(review.reviewerName || review.user?.name || t('reviews.verifiedCustomer'), review.reviewerName_ar, i18n.resolvedLanguage);
+  const initials = name.split(' ').filter(Boolean).slice(0, 2).map(part => part[0]?.toUpperCase()).join('');
+  const title = localizedText(review.title, review.title_ar, i18n.resolvedLanguage);
+  const body = localizedText(review.body, review.body_ar, i18n.resolvedLanguage);
+  const date = review.createdAt ? new Date(review.createdAt) : null;
+  const validDate = date && !Number.isNaN(date.getTime());
 
-function truncate(text: string, max: number) {
-  if (!text) return '';
-  return text.length > max ? `${text.slice(0, max).trim()}…` : text;
-}
-
-function getReviewerName(review: Review) {
-  return review.reviewerName || review.user?.name || 'Customer';
-}
-
-function getInitials(name: string) {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase())
-    .join('');
-}
-
-function renderStars(rating: number) {
   return (
-    <div className="flex items-center gap-0.5">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <Star
-          key={star}
-          className={
-            star <= rating
-              ? 'h-3.5 w-3.5 fill-[#3E9B50] text-[#3E9B50]'
-              : 'h-3.5 w-3.5 text-[#D9D3C7]'
-          }
-        />
-      ))}
-    </div>
+    <article className={styles.card} data-review-id={review.id}>
+      <div className={styles.cardTop}>
+        <div className={styles.stars} role="img" aria-label={t('reviews.ratingLabel', { rating: review.rating })}>
+          {[1, 2, 3, 4, 5].map(star => <Star key={star} size={14} fill={star <= review.rating ? 'currentColor' : 'none'} aria-hidden="true" />)}
+        </div>
+        {validDate && <time dateTime={review.createdAt}>{new Intl.DateTimeFormat(i18n.resolvedLanguage === 'ar' ? 'ar-MA' : 'fr-MA', { day: 'numeric', month: 'short', year: 'numeric' }).format(date)}</time>}
+      </div>
+      {title && <h3 className={styles.cardTitle} title={title}>{title}</h3>}
+      <p className={styles.body} id={bodyId}>{expanded || body.length <= 180 ? body : `${body.slice(0, 180).trim()}…`}</p>
+      {body.length > 180 && <button type="button" className={styles.readMore} onClick={() => setExpanded(value => !value)} aria-expanded={expanded} aria-controls={bodyId}>{t(expanded ? 'reviews.lessText' : 'reviews.moreText')}</button>}
+      <div className={styles.person}>
+        <span className={styles.initials} aria-hidden="true">{initials}</span>
+        <div>
+          <p className={styles.name}>{name}</p>
+          {review.product && <Link href={`/products/${encodeURIComponent(review.product.slug)}`} className={styles.product}>{t('reviews.on')} {localizedText(review.product.name, review.product.name_ar, i18n.resolvedLanguage)}</Link>}
+        </div>
+      </div>
+    </article>
   );
 }
+export default function ReviewCardsClient({ reviews, header }: { reviews: HomeReview[]; header: ReactNode }) {
+  const { t, i18n } = useTranslation();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const offsetsRef = useRef([0]);
+  const [pagination, setPagination] = useState({ page: 0, count: 1 });
+  const direction = i18n.dir();
 
-function getCardSpan(index: number, total: number) {
-  if (index === 0) return 'lg:col-span-6';
-  if (total === 2) return 'lg:col-span-6';
-  return 'lg:col-span-3';
-}
+  const measure = () => {
+    const track = trackRef.current;
+    const card = track?.querySelector('article');
+    if (!track || !card) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = card.getBoundingClientRect().width + gap;
+    if (!step) return;
+    const visible = Math.max(1, Math.round((track.clientWidth + gap) / step));
+    const count = Math.max(1, Math.ceil(reviews.length / visible));
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    const offsets = Array.from({ length: count }, (_, page) => Math.min(page * visible * step, max));
+    offsetsRef.current = offsets;
+    const position = Math.abs(track.scrollLeft);
+    const page = offsets.reduce((closest, offset, index) => Math.abs(offset - position) < Math.abs(offsets[closest] - position) ? index : closest, 0);
+    setPagination(previous => previous.page === page && previous.count === count ? previous : { page, count });
+  };
 
-export default function ReviewCardsClient({ reviews }: Props) {
-  const { t } = useTranslation();
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    measure();
+    return () => observer.disconnect();
+    // Measurements depend on the item count and reading direction, not review text.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reviews.length, direction]);
+
+  const goTo = (page: number) => {
+    const offset = offsetsRef.current[Math.max(0, Math.min(page, offsetsRef.current.length - 1))];
+    trackRef.current?.scrollTo({
+      left: direction === 'rtl' ? -offset : offset,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  };
+  const firstDot = Math.max(0, Math.min(pagination.page - 3, pagination.count - 7));
+  const dots = Array.from({ length: Math.min(7, pagination.count) }, (_, index) => firstDot + index);
+
   return (
-    <div className="mt-10 grid gap-4 lg:grid-cols-12">
-      {reviews.map((review, index) => {
-        const reviewerName = getReviewerName(review);
-        const initials = getInitials(reviewerName);
-        const isFeatured = index === 0;
-
-        return (
-          <motion.div
-            key={review.id}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1], delay: index * 0.09 }}
-            className={getCardSpan(index, reviews.length)}
-          >
-            <article
-              className={[
-                'group relative flex h-full flex-col overflow-hidden rounded-[32px] border border-[#E6DDCF] bg-[#FFFEFA]',
-                'shadow-[0_18px_50px_rgba(30,37,25,0.045)] transition-all duration-500',
-                'hover:-translate-y-1 hover:border-[#D5C3A6] hover:shadow-[0_28px_70px_rgba(30,37,25,0.085)]',
-                isFeatured ? 'min-h-[360px] p-7' : 'min-h-[320px] p-6',
-              ].join(' ')}
-            >
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(216,179,106,0.08),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.92),rgba(250,247,241,0.55))]" />
-
-              <Quote className="pointer-events-none absolute right-6 top-6 h-12 w-12 text-[#EAE2D3] transition-colors duration-300 group-hover:text-[#DDD0BF]" />
-
-              <div className="relative z-10 flex items-center justify-between gap-4">
-                {renderStars(review.rating)}
-                <span className="rounded-full border border-[#E8DFD1] bg-white/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6D775E]">
-                  {t('reviews.verified')}
-                </span>
-              </div>
-
-              {review.title && (
-                <h3
-                  className={[
-                    'relative z-10 mt-5 font-heading tracking-[-0.045em] text-[#1E2519]',
-                    isFeatured
-                      ? 'text-[clamp(1.55rem,1.9vw,2rem)] leading-[1.02]'
-                      : 'text-[1.45rem] leading-[1.06]',
-                  ].join(' ')}
-                >
-                  {truncate(review.title, isFeatured ? 56 : 38)}
-                </h3>
-              )}
-
-              <p
-                className={[
-                  'relative z-10 mt-4 flex-1 text-[#576255]',
-                  isFeatured ? 'max-w-[40rem] text-[15px] leading-8' : 'text-[14px] leading-7',
-                ].join(' ')}
-              >
-                &ldquo;{truncate(review.body, isFeatured ? 240 : 120)}&rdquo;
-              </p>
-
-              <div className="relative z-10 mt-6 border-t border-[#ECE4D8] pt-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E2D8C8] bg-[#F3EFE6] text-[12px] font-semibold uppercase tracking-[0.12em] text-[#1E2519]">
-                      {initials || 'CU'}
-                    </div>
-
-                    <div>
-                      <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1E2519]">
-                        {reviewerName}
-                      </p>
-                      {review.product ? (
-                        <Link
-                          href={`/products/${review.product.slug}`}
-                          className="mt-1 inline-flex items-center gap-1 text-sm text-[#6C8349] transition-colors hover:text-[#4D6631]"
-                        >
-                          {t('reviews.on')} {truncate(review.product.name, 34)}
-                        </Link>
-                      ) : (
-                        <p className="mt-1 text-sm text-[#7A7A72]">{t('reviews.verifiedCustomer')}</p>
-                      )}
-                    </div>
-                  </div>
-
-                  {isFeatured && review.product && (
-                    <Link
-                      href={`/products/${review.product.slug}`}
-                      className="group/link hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#273E1C] transition-colors hover:text-[#4D6631] sm:inline-flex"
-                    >
-                      {t('reviews.viewProduct')}
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1 rtl-flip" />
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </article>
-          </motion.div>
-        );
-      })}
-    </div>
+    <>
+      <div className={styles.header}>
+        {header}
+        <div className={styles.arrows}>
+          <button type="button" onClick={() => goTo(pagination.page - 1)} disabled={pagination.page === 0} aria-label={t('reviews.previous')} aria-controls="home-review-slides"><ChevronLeft size={18} className="rtl-flip" /></button>
+          <button type="button" onClick={() => goTo(pagination.page + 1)} disabled={pagination.page === pagination.count - 1} aria-label={t('reviews.next')} aria-controls="home-review-slides"><ChevronRight size={18} className="rtl-flip" /></button>
+        </div>
+      </div>
+      <div id="home-review-slides" ref={trackRef} className={styles.track} onScroll={measure} tabIndex={0} role="group" aria-label={t('reviews.carousel')}
+        onKeyDown={event => {
+          if (event.target !== event.currentTarget) return;
+          if (event.key === 'Home') { event.preventDefault(); goTo(0); }
+          else if (event.key === 'End') { event.preventDefault(); goTo(pagination.count - 1); }
+          else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const physical = event.key === 'ArrowRight' ? 1 : -1;
+            goTo(pagination.page + physical * (direction === 'rtl' ? -1 : 1));
+          }
+        }}>
+        {reviews.map(review => <ReviewCard key={review.id} review={review} />)}
+      </div>
+      <div className={styles.pagination} role="group" aria-label={t('reviews.pagination')}>
+        {dots.map(page => <button type="button" key={page} onClick={() => goTo(page)} aria-label={t('reviews.goToPage', { page: page + 1 })} aria-current={page === pagination.page ? 'true' : undefined} aria-controls="home-review-slides"><span /></button>)}
+        <span className="sr-only" role="status" aria-live="polite">{t('reviews.pageStatus', { page: pagination.page + 1, count: pagination.count })}</span>
+      </div>
+    </>
   );
 }

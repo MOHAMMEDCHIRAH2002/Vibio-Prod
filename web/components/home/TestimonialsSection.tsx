@@ -1,6 +1,6 @@
 import { SERVER_API_URL } from '@/lib/serverApiUrl';
 import ReviewsSectionClient from './ReviewsSectionClient';
-import { localizeServerData } from '@/lib/i18n/server';
+import type { HomeReview } from './ReviewCardsClient';
 
 async function getRecentReviews() {
   try {
@@ -9,7 +9,8 @@ async function getRecentReviews() {
       { next: { revalidate: 300 } },
     );
     if (!res.ok) return [];
-    return localizeServerData(await res.json());
+    const data = await res.json();
+    return Array.isArray(data) ? data as HomeReview[] : [];
   } catch {
     return [];
   }
@@ -20,7 +21,5 @@ export default async function TestimonialsSection() {
 
   if (!reviews.length) return null;
 
-  const displayedReviews = (reviews as any[]).slice(0, 4);
-
-  return <ReviewsSectionClient reviews={displayedReviews} />;
+  return <ReviewsSectionClient reviews={reviews} />;
 }

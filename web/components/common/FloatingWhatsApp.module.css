@@ -1,0 +1,35 @@
+.button {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #f5f1e85c;
+  border-radius: 50%;
+  background: #1f4d33;
+  color: #fffdf8;
+  box-shadow: 0 4px 16px #173c262b;
+  transition: background-color 180ms, box-shadow 180ms;
+}
+
+.button svg { width: 27px; height: 27px; }
+.button:hover { background: #315f40; box-shadow: 0 6px 20px #173c2638; }
+.button:focus-visible { outline: 2px solid #5f8f45; outline-offset: 4px; }
+
+@media (max-width: 1023px) {
+  .button {
+    right: max(16px, env(safe-area-inset-right, 0px));
+    /* Leave the lower edge free for primary mobile controls and browser UI. */
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

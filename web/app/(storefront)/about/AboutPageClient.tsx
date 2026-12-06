@@ -210,15 +210,6 @@ export default function AboutPageClient() {
                 ))}
               </div>
 
-              <div className="mt-9 border-t border-[#E9DDCA] pt-7">
-                <Link
-                  href="/gifts"
-                  className="inline-flex items-center gap-3 text-sm font-semibold text-[#273E1C] transition hover:gap-4"
-                >
-                  {t('about.exploreGifting')}
-                  <ArrowRight className="h-4 w-4 rtl-flip" />
-                </Link>
-              </div>
             </div>
           </div>
 

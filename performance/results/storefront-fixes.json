@@ -1,0 +1,85 @@
+{
+  "scope": "Cart availability, commerce/brand routes, homepage content controls and social placement",
+  "rootCauses": [
+    {
+      "issue": "Add-to-cart timeout",
+      "cause": "Memurai Windows service stopped; the cart Redis client queued/retried requests beyond the frontend timeout.",
+      "evidence": "Local Redis refused port 6379; live cart contract failed before restart and passed after Redis became available."
+    },
+    {
+      "issue": "Commerce and brand 404s",
+      "cause": "The running Nest process was started before the commerce module was implemented.",
+      "evidence": "Verified project PID 16116 ran api/dist/src/main. Rebuilt and restarted the project API; public commerce/brands now return 200 and protected endpoints return 401 for guests."
+    },
+    {
+      "issue": "Homepage content not configurable",
+      "cause": "Selections, rituals and announcement were hardcoded; the old admin content editor simulated saving with a timer.",
+      "fix": "New validated, admin-protected database-backed homepage content API and real editor."
+    },
+    {
+      "issue": "Social links interfere with homepage composition",
+      "cause": "A full-width social/QR strip was inserted beneath every storefront navbar.",
+      "fix": "Removed the strip and integrated QR with the existing footer social area."
+    }
+  ],
+  "modifiedFiles": [
+    ".gitignore",
+    "api/package.json",
+    "api/prisma/schema.prisma",
+    "api/prisma/migrations/20261206010000_homepage_content/migration.sql",
+    "api/src/app.module.ts",
+    "api/src/cart/cart.service.ts",
+    "api/src/content/content.dto.ts",
+    "api/src/content/content.module.ts",
+    "api/scripts/start-local-redis.ps1",
+    "web/app/admin/content/page.tsx",
+    "web/components/home/ServiceHighlights.tsx",
+    "web/components/home/SelectionsAndRituals.tsx",
+    "web/components/layout/AdminLayout.tsx",
+    "web/components/layout/StorefrontLayout.tsx",
+    "web/components/layout/Footer.tsx",
+    "web/components/layout/Footer.module.css",
+    "web/hooks/useHomepageContent.ts",
+    "web/lib/homepageContent.ts",
+    "web/lib/api.ts",
+    "web/lib/i18n/locales/fr.json",
+    "web/lib/i18n/locales/ar.json",
+    "performance/commerce-integration.cjs",
+    "performance/check-homepage-content.cjs"
+  ],
+  "migration": {
+    "name": "20261206010000_homepage_content",
+    "appliedTo": "Local PostgreSQL only",
+    "changes": "Creates homepage_content table; existing products, stock and orders are untouched"
+  },
+  "adminLocation": "/admin/content",
+  "controls": [
+    "Announcement visibility and 3 bilingual text/link items",
+    "Selections visibility, bilingual title/subtitle and 3 bilingual cards with image/link overrides",
+    "Rituals visibility, bilingual title and 4 bilingual cards with image/link overrides",
+    "Individual card visibility; blank links/images retain existing category-aware defaults"
+  ],
+  "validation": {
+    "backendBuild": "Passed npm run build; final Nest compilation also passed",
+    "frontendBuild": "Passed production compilation, TypeScript and static generation in isolated temporary copy",
+    "lint": "Passed targeted frontend lint",
+    "typeCheck": "Passed full frontend TypeScript check",
+    "apiContract": "4/4 passed, including real Redis guest cart add/update/remove and stock preservation",
+    "regressions": "4/4 passed",
+    "isolatedIntegration": "All checks passed; see commerce-validation.json",
+    "browser": "Passed admin save/reload and visibility controls; FR/AR layouts at 1440, 1024, 768, 390 and 375px without horizontal overflow. Existing Arabic Hero hydration warnings recorded separately in homepage-content-browser.json.",
+    "social": "Footer social block visually checked at 1440 and 375px; QR asset decoded successfully by the browser."
+  },
+  "localRedis": {
+    "status": "Running as a standalone development instance on 127.0.0.1:6379",
+    "dataDirectory": "api/.local/redis (gitignored)",
+    "persistence": "Append-only persistence enabled; 1 unexpired key recovered from original service snapshot without overwriting newer keys",
+    "restart": "From repository root: & .\\api\\scripts\\start-local-redis.ps1",
+    "windowsService": "Remains stopped; this account cannot control the service. Switching back to the service requires using the current data directory or migrating its data."
+  },
+  "limitations": [
+    "Existing Arabic Hero hydration warning: dev trace shows French server heading vs Arabic client heading in unchanged HeroSection.tsx. Documented separately; unrelated Hero/i18n architecture was not rewritten.",
+    "Temporary Windows production build emitted EPERM while copying the dependency junction into standalone output; compilation/type/static generation passed, but standalone deployment packaging was not verified."
+  ],
+  "productionDataModified": false
+}

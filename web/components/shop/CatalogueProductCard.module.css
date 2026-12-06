@@ -1,0 +1,32 @@
+.card { display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden; border: 1px solid #e9e1d3; border-radius: 16px; background: linear-gradient(145deg, #fffdf8, #f7f0e4); box-shadow: 0 3px 12px #30432c05; transition: box-shadow 180ms, border-color 180ms; }
+.card:hover { border-color: #c7d2b8; box-shadow: 0 8px 22px #30432c10; }
+.media { position: relative; aspect-ratio: 1.13; background: #f4eee1; }
+.imageLink { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.image { object-fit: contain; padding: 10px; transition: transform 250ms ease; }
+.card:hover .image { transform: scale(1.025); }
+.monogram { color: #5f8f45; font-family: Georgia, serif; font-size: 56px; }
+.wishlist { position: absolute; top: 4px; inset-inline-end: 4px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fffcf5e6; color: #244630; transition: background 150ms; }
+.wishlist:hover { background: #fff; }
+.badge { position: absolute; top: 12px; inset-inline-start: 10px; padding: 3px 7px; border-radius: 4px; background: #bf6235; color: #fff; font-size: 10px; }
+.copy { display: flex; flex: 1; flex-direction: column; align-items: stretch; padding: 13px 13px 12px; text-align: start; }
+.productLink { display: block; }
+.name { min-height: 2.7em; color: #253a28; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.variant { margin-top: 3px; color: #69725f; font-size: 12px; line-height: 1.4; text-align: start; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; margin-top: 7px; margin-bottom: 13px; color: #1f3727; }
+.price strong { font-size: 17px; font-weight: 700; }
+.price del { font-size: 11px; color: #8b8c7c; }
+.add { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; width: 100%; margin-top: auto; padding: 9px 7px; border-radius: 12px; background: #1f4d33; color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; text-align: center; transition: background 160ms; }
+.add:hover { background: #376734; }
+.add:disabled { opacity: .65; cursor: wait; }
+.card a:focus-visible, .card button:focus-visible { outline: 2px solid #5f8f45; outline-offset: -3px; }
+@media (max-width: 599px) {
+  .copy { padding: 10px 9px; }
+  .name { font-size: 13px; }
+  .price strong { font-size: 15px; }
+  .add { min-height: 44px; font-size: 11px; gap: 5px; }
+  .image { padding: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .image, .add, .wishlist { transition: none; }
+  .card:hover .image { transform: none; }
+}

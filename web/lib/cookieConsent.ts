@@ -27,7 +27,7 @@ export function getConsent(): CookieConsent | null {
     const parsed = JSON.parse(raw) as CookieConsent;
     // Re-ask if the consent schema changed.
     if (parsed?.version !== CONSENT_VERSION) return null;
-    return { ...parsed, necessary: true };
+    return { ...parsed, necessary: true, analytics: parsed.analytics === true, marketing: parsed.marketing === true };
   } catch {
     return null;
   }

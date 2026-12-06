@@ -17,6 +17,7 @@ import { AdminGuard } from '../auth/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { UpdateOrderStatusDto } from './dto/update-order-status.dto';
 import { AdminOrderDto } from './dto/admin-order.dto';
+import { CheckoutDto } from './dto/checkout.dto';
 
 @ApiTags('orders')
 @ApiBearerAuth()
@@ -45,7 +46,7 @@ export class OrdersController {
   create(
     @CurrentUser('id') userId: string,
     @Req() req: Request & { user?: any },
-    @Body() body: { shippingAddress: any; paymentMethod: string; notes?: string; promoCode?: string; redeemPoints?: number; idempotencyKey?: string },
+    @Body() body: CheckoutDto,
   ) {
     const sessionId = userId || (req.headers['x-session-id'] as string);
     // Prefer the standard Idempotency-Key header; fall back to the body field.

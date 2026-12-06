@@ -55,7 +55,7 @@ export default async function BlogPage() {
             <div className="relative grid gap-10 px-6 py-10 sm:px-8 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-14">
               <div className="max-w-3xl">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#E2D5BE] bg-white/80 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-[#6F7D58] shadow-[0_18px_50px_rgba(39,62,28,0.06)] backdrop-blur">
-                  <Sparkles className="h-3.5 w-3.5" />
+                  {/* <Sparkles className="h-3.5 w-3.5" /> */}
                   {copy.eyebrow}
                 </div>
 

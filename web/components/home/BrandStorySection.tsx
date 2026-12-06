@@ -37,7 +37,7 @@ export default function BrandStorySection() {
             <span>{t('brandStory.promiseLabel')}</span>
             <p>« {t('brandStory.promise')} »</p>
           </blockquote>
-          <Link href="/about" className="home-button">
+          <Link href="/blog" className="home-button">
             {t('brandStory.cta')} <ArrowRight size={16} className="rtl-flip" />
           </Link>
         </div>

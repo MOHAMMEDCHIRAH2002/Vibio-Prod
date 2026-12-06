@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { ContentModule } from './content/content.module';
+import { CurationsModule } from './curations/curations.module';
+import { CommerceModule } from './commerce/commerce.module';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { CacheModule } from '@nestjs/cache-manager';
@@ -23,6 +26,9 @@ import { PrismaModule } from './common/prisma/prisma.module';
 
 @Module({
   imports: [
+    ContentModule,
+    CurationsModule,
+    CommerceModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
     CacheModule.registerAsync({

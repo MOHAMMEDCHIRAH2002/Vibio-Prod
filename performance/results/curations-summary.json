@@ -1,0 +1,117 @@
+{
+  "adminRoutes": [
+    "/admin/selections",
+    "/admin/rituels"
+  ],
+  "publicRoutes": [
+    "/selections",
+    "/selections/[slug]",
+    "/rituels/[slug]"
+  ],
+  "migration": "20261206020000_curated_groups",
+  "migrationAppliedLocally": true,
+  "existingDataPreservation": {
+    "localOnly": true,
+    "existingProductsVariantsCategoriesOrdersHomepageUnchanged": true,
+    "groups": 7,
+    "assignments": 11
+  },
+  "behavior": [
+    "Independent selections and rituals; categories remain unchanged",
+    "Bilingual titles/descriptions, image uploads, SEO slugs, publishing, deletion, card order and manually ordered product memberships",
+    "Homepage cards link to dedicated pages using the existing shop filters, sorting and product cards",
+    "Existing card content/images migrated; previous category products copied once into independent assignments",
+    "Existing homepage section headings, subtitles and visibility remain managed in /admin/content"
+  ],
+  "validation": {
+    "frontendTypecheck": "passed",
+    "frontendTargetedLint": "passed",
+    "backendNestBuild": "passed",
+    "frontendProductionBuild": "passed compilation/types/static generation",
+    "regressionTests": "4 passed",
+    "liveApiContractTests": "4 passed",
+    "commerceIntegration": "passed in disposable schema",
+    "curationsIntegration": {
+      "schemaIsolation": true,
+      "publicDataModified": false,
+      "checks": [
+        "Migration preserves configured FR/AR titles, images, visibility and archived JSON; category products become explicit assignments",
+        "Admin-only CRUD, unique slugs per kind, valid URLs, existing product IDs, duplicate products and publish-image validation enforced over HTTP",
+        "Explicit membership/order across categories, multiple group memberships, all shop sorts, combined filters and pagination; later category changes never change assignments",
+        "Reordering, hide/unhide with preserved assignments, inactive-product exclusion and group deletion without deleting products or changing stock"
+      ]
+    },
+    "browser": {
+      "checks": [
+        "Admin creates and publishes both entity types, selects products across categories, saves explicit product order; image-upload UI sends multipart data (Cloudinary response stubbed)",
+        "Admin edit retains assignments and saves bilingual content; card ordering persists",
+        "Admin publication toggle hides and republishes a page without losing assignments",
+        "Dedicated selection/ritual routes reuse catalogue cards, default manual order, price sorting, mobile filter drawer and add-to-cart payload",
+        "Homepage uses dynamic entities and their dedicated routes, with no category destinations",
+        "Arabic product-listing title, RTL direction and mobile Arabic admin editor verified",
+        "Admin deletion confirmation removes the group; catalogue products remain preserved by API integration assertions"
+      ],
+      "layouts": [
+        {
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "overflow": false
+        }
+      ],
+      "pageErrors": [],
+      "externalCloudinaryUploadTested": false,
+      "screenshots": "C:\\Users\\AYVAR-~1\\AppData\\Local\\Temp\\vibio-curations-browser"
+    }
+  },
+  "limitations": [
+    "External Cloudinary upload was not exercised; multipart UI was verified with a stubbed upload response and the existing storage service is reused.",
+    "The isolated Windows production build reports an EPERM standalone tracing-copy warning caused by the temporary node_modules junction. Deployment packaging was not verified."
+  ],
+  "modifiedFiles": [
+    "api/prisma/schema.prisma",
+    "api/prisma/migrations/20261206020000_curated_groups/migration.sql",
+    "api/src/curations/curations.dto.ts",
+    "api/src/curations/curations.service.ts",
+    "api/src/curations/curations.module.ts",
+    "api/src/app.module.ts",
+    "api/src/products/products.controller.ts",
+    "api/src/products/products.service.ts",
+    "api/src/content/content.dto.ts",
+    "api/src/content/content.module.ts",
+    "web/lib/api.ts",
+    "web/lib/curations.ts",
+    "web/lib/homepageContent.ts",
+    "web/lib/i18n/locales/fr.json",
+    "web/lib/i18n/locales/ar.json",
+    "web/components/admin/CurationsManager.tsx",
+    "web/components/home/SelectionsAndRituals.tsx",
+    "web/components/shop/ShopCatalogue.tsx",
+    "web/components/shop/CurationPage.tsx",
+    "web/components/shop/CurationCatalogue.tsx",
+    "web/components/layout/AdminLayout.tsx",
+    "web/app/admin/content/page.tsx",
+    "web/app/admin/selections/page.tsx",
+    "web/app/admin/rituels/page.tsx",
+    "web/app/(storefront)/selections/page.tsx",
+    "web/app/(storefront)/selections/[slug]/page.tsx",
+    "web/app/(storefront)/rituels/[slug]/page.tsx",
+    "web/app/sitemap.ts",
+    "performance/curations-integration.cjs",
+    "performance/check-curations-browser.cjs"
+  ]
+}

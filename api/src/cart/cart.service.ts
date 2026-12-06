@@ -1,4 +1,10 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  BadRequestException,
+  Logger,
+  OnModuleDestroy,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Redis from 'ioredis';
 import { PrismaService } from '../common/prisma/prisma.service';
@@ -24,15 +30,40 @@ export interface Cart {
 }
 
 @Injectable()
-export class CartService {
+export class CartService implements OnModuleDestroy {
   private redis: Redis;
+  private readonly logger = new Logger(CartService.name);
 
   constructor(
     private prisma: PrismaService,
     private config: ConfigService,
   ) {
-    const redisUrl: string = this.config.get('REDIS_URL') || 'redis://localhost:6379';
-    this.redis = new Redis(redisUrl);
+    const redisUrl: string =
+      this.config.get('REDIS_URL') || 'redis://localhost:6379';
+    this.redis = new Redis(redisUrl, {
+      connectTimeout: 2000,
+      commandTimeout: 3000,
+      maxRetriesPerRequest: 1,
+      enableOfflineQueue: false,
+      retryStrategy: (attempt) => Math.min(attempt * 250, 5000),
+    });
+    this.redis.on('error', (error) =>
+      this.logger.warn(`Cart Redis unavailable: ${error.message}`),
+    );
+  }
+
+  onModuleDestroy() {
+    this.redis.disconnect();
+  }
+
+  private async redisCommand<T>(command: () => Promise<T>): Promise<T> {
+    try {
+      return await command();
+    } catch {
+      throw new ServiceUnavailableException(
+        'Le panier est temporairement indisponible. Veuillez réessayer dans un instant.',
+      );
+    }
   }
 
   private getCartKey(id: string): string {
@@ -41,7 +72,7 @@ export class CartService {
 
   async getCart(sessionId: string): Promise<Cart> {
     const key = this.getCartKey(sessionId);
-    const data = await this.redis.get(key);
+    const data = await this.redisCommand(() => this.redis.get(key));
     if (!data) return { items: [], subtotal: 0 };
 
     const cart: Cart = JSON.parse(data);
@@ -51,40 +82,62 @@ export class CartService {
       where: { id: { in: cart.items.map((item) => item.variantId) } },
       include: {
         product: {
-          select: { id: true, name: true, name_ar: true, slug: true, images: true, isActive: true },
+          select: {
+            id: true,
+            name: true,
+            name_ar: true,
+            slug: true,
+            images: true,
+            isActive: true,
+          },
         },
       },
     });
-    const currentVariants = new Map(variants.map((variant) => [variant.id, variant]));
+    const currentVariants = new Map(
+      variants.map((variant) => [variant.id, variant]),
+    );
 
     cart.items = cart.items.flatMap((item) => {
       const variant = currentVariants.get(item.variantId);
-      if (!variant || !variant.product.isActive || variant.stock <= 0) return [];
+      if (!variant || !variant.product.isActive || variant.stock <= 0)
+        return [];
 
-      return [{
-        ...item,
-        productId: variant.productId,
-        name: variant.product.name,
-        name_ar: variant.product.name_ar,
-        variantName: `${variant.name}: ${variant.value}`,
-        variantName_ar: `${variant.name_ar || variant.name}: ${variant.value_ar || variant.value}`,
-        slug: variant.product.slug,
-        price: Number(variant.price),
-        quantity: Math.min(item.quantity, variant.stock),
-        image: variant.product.images[0],
-        stock: variant.stock,
-      }];
+      return [
+        {
+          ...item,
+          productId: variant.productId,
+          name: variant.product.name,
+          name_ar: variant.product.name_ar,
+          variantName: `${variant.name}: ${variant.value}`,
+          variantName_ar: `${variant.name_ar || variant.name}: ${variant.value_ar || variant.value}`,
+          slug: variant.product.slug,
+          price: Number(variant.price),
+          quantity: Math.min(item.quantity, variant.stock),
+          image: variant.product.images[0],
+          stock: variant.stock,
+        },
+      ];
     });
 
     return this.saveCart(sessionId, cart);
   }
 
-  async addItem(sessionId: string, variantId: string, quantity = 1): Promise<Cart> {
+  async addItem(
+    sessionId: string,
+    variantId: string,
+    quantity = 1,
+  ): Promise<Cart> {
     const variant = await this.prisma.variant.findUnique({
       where: { id: variantId },
       include: {
         product: {
-          select: { name: true, name_ar: true, slug: true, images: true, isActive: true },
+          select: {
+            name: true,
+            name_ar: true,
+            slug: true,
+            images: true,
+            isActive: true,
+          },
         },
       },
     });
@@ -123,12 +176,19 @@ export class CartService {
     return this.saveCart(sessionId, cart);
   }
 
-  async updateItem(sessionId: string, variantId: string, quantity: number): Promise<Cart> {
+  async updateItem(
+    sessionId: string,
+    variantId: string,
+    quantity: number,
+  ): Promise<Cart> {
     if (quantity <= 0) return this.removeItem(sessionId, variantId);
 
-    const variant = await this.prisma.variant.findUnique({ where: { id: variantId } });
+    const variant = await this.prisma.variant.findUnique({
+      where: { id: variantId },
+    });
     if (!variant) throw new BadRequestException('Variant not found');
-    if (variant.stock < quantity) throw new BadRequestException('Insufficient stock');
+    if (variant.stock < quantity)
+      throw new BadRequestException('Insufficient stock');
 
     const cart = await this.getCart(sessionId);
     const idx = cart.items.findIndex((i) => i.variantId === variantId);
@@ -144,11 +204,15 @@ export class CartService {
   }
 
   async clearCart(sessionId: string): Promise<void> {
-    await this.redis.del(this.getCartKey(sessionId));
+    await this.redisCommand(() => this.redis.del(this.getCartKey(sessionId)));
   }
 
   async mergeGuestCart(userId: string, guestSessionId: string): Promise<Cart> {
-    if (!guestSessionId || guestSessionId === userId || guestSessionId === 'guest') {
+    if (
+      !guestSessionId ||
+      guestSessionId === userId ||
+      guestSessionId === 'guest'
+    ) {
       return this.getCart(userId);
     }
 
@@ -158,7 +222,9 @@ export class CartService {
     const user = await this.getCart(userId);
 
     for (const item of guest.items) {
-      const existingIdx = user.items.findIndex((i) => i.variantId === item.variantId);
+      const existingIdx = user.items.findIndex(
+        (i) => i.variantId === item.variantId,
+      );
       if (existingIdx > -1) {
         const newQty = Math.min(
           user.items[existingIdx].quantity + item.quantity,
@@ -170,7 +236,7 @@ export class CartService {
       }
     }
 
-    await this.redis.del(guestKey);
+    await this.redisCommand(() => this.redis.del(guestKey));
     return this.saveCart(userId, user);
   }
 
@@ -183,7 +249,9 @@ export class CartService {
     cart.total = cart.subtotal;
 
     const key = this.getCartKey(sessionId);
-    await this.redis.set(key, JSON.stringify(cart), 'EX', 86400 * 7);
+    await this.redisCommand(() =>
+      this.redis.set(key, JSON.stringify(cart), 'EX', 86400 * 7),
+    );
     return cart;
   }
 }

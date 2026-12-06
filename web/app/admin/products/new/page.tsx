@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle, ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import { categoriesApi, productsApi } from '@/lib/api';
 import { toast } from 'sonner';
+import ProductCommerceFields, { emptyProductCommerce } from '@/components/admin/ProductCommerceFields';
 import { localizedText } from '@/lib/i18n/localized';
 import { useTranslation } from 'react-i18next';
 
@@ -36,6 +37,7 @@ export default function NewProductPage() {
   const queryClient = useQueryClient();
 
   const [form, setForm] = useState({
+    ...emptyProductCommerce,
     name: '',
     name_ar: '',
     slug: '',
@@ -70,6 +72,8 @@ export default function NewProductPage() {
       const basePrice = prices.length ? Math.min(...prices) : 0;
 
       const payload = {
+        ...Object.fromEntries(Object.keys(emptyProductCommerce).map(key => [key, form[key as keyof typeof emptyProductCommerce]])),
+        brandId: form.brandId || null,
         name: form.name,
         slug: form.slug,
         description: form.description,
@@ -174,6 +178,7 @@ export default function NewProductPage() {
 
       <section className="grid gap-5 xl:grid-cols-[1.55fr_0.75fr]">
         <div className="space-y-5">
+          <ProductCommerceFields value={form} onChange={setField} />
           {/* Basic info */}
           <div className="admin-panel p-6">
             <p className="admin-eyebrow">{t('adminProductForm.basicInfo')}</p>

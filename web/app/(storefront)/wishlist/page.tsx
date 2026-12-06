@@ -73,7 +73,7 @@ export default function WishlistPage() {
 
           <div className="surface-shell p-6 sm:p-7 lg:p-8">
             {isLoading ? (
-              <ProductGrid isLoading count={8} />
+              <ProductGrid isLoading count={8} presentation="catalogue" />
             ) : products.length === 0 ? (
               <div className="surface-panel py-24 text-center">
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EFF5E7] text-[#273E1C]">
@@ -90,7 +90,7 @@ export default function WishlistPage() {
                 </Link>
               </div>
             ) : (
-              <ProductGrid products={products} />
+              <ProductGrid products={products} presentation="catalogue" />
             )}
           </div>
         </div>

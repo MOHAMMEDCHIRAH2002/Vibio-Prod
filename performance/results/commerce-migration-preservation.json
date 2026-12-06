@@ -1,0 +1,30 @@
+{
+  "localOnly": true,
+  "unchanged": true,
+  "tables": {
+    "products": {
+      "count": 10,
+      "hash": "425a198a9f1c718df117ef236ca34bfca5a3309271e662a281ae4245b7d525ee"
+    },
+    "variants": {
+      "count": 25,
+      "hash": "88898db2769502a646420cbdcd3b9ec25b0935588fffaa661315111f8971dafc"
+    },
+    "orders": {
+      "count": 1,
+      "hash": "360d3b5588f0387395f394214f24ed6b82c169d9c4450d614b09d92e4e415336"
+    },
+    "order_items": {
+      "count": 1,
+      "hash": "3e4276f56f364f57d1b5eaa1fc5cf68a0519d803405273b83e70e0a8da70506e"
+    },
+    "reviews": {
+      "count": 1,
+      "hash": "db2d04224b997dafc87b42861fb66c9c180cf827a3c48fac4cb48ecb3df7dd8b"
+    },
+    "users": {
+      "count": 5,
+      "hash": "4b4e1f11500b5f4699010b0435d998871cb49710988836ce552fd3af1860fc5d"
+    }
+  }
+}

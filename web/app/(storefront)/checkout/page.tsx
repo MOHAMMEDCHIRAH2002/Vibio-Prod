@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from '@/components/common/OptimizedImage';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -14,7 +14,9 @@ import { useTranslation } from 'react-i18next';
 import { Check, ChevronRight, Gift, Lock, Minus, Plus, Tag, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart } from '@/hooks/useCart';
-import { ordersApi, promoApi, loyaltyApi, getClientSessionId, type PromoPreview } from '@/lib/api';
+import { ordersApi, promoApi, loyaltyApi, commerceApi, productsApi, getClientSessionId, type PromoPreview } from '@/lib/api';
+import { deliveryFee } from '@/lib/commerce';
+import { localizedText } from '@/lib/i18n/localized';
 import { formatPrice } from '@/lib/utils';
 import PhoneOrder from '@/components/common/PhoneOrder';
 
@@ -33,7 +35,7 @@ type AddressForm = z.infer<typeof addressSchema>;
 
 export default function CheckoutPage() {
   const { data: session } = useSession();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const steps = [
     t('checkout.stepAddress'),
     t('checkout.stepShipping'),
@@ -43,11 +45,21 @@ export default function CheckoutPage() {
   const router = useRouter();
   const qc = useQueryClient();
   const { cart, isLoading: cartLoading } = useCart();
-  const cartData: any = cart;
+  const searchParams = useSearchParams();
+  const directSlug = searchParams.get('product');
+  const directVariantId = searchParams.get('variant');
+  const directQuantity = Number(searchParams.get('quantity') || 1);
+  const direct = !!directSlug;
+  const { data: directProduct, isLoading: directLoading } = useQuery({ queryKey: ['buy-now', directSlug], queryFn: () => productsApi.bySlug(directSlug!), enabled: direct, staleTime: 0, refetchInterval: 30000 });
+  const directVariant = directProduct?.variants.find(variant => variant.id === directVariantId);
+  const validDirect = !!directVariant && Number.isInteger(directQuantity) && directQuantity > 0 && directQuantity <= directVariant.stock && directQuantity <= 999;
+  const directSubtotal = validDirect ? Number(directVariant.price) * directQuantity : 0;
+  const cartData: any = direct ? { items: validDirect ? [{ productId: directProduct!.id, variantId: directVariant!.id, name: directProduct!.name, variantName: directVariant!.value, quantity: directQuantity, price: Number(directVariant!.price), image: directProduct!.images[0] }] : [], subtotal: directSubtotal } : cart;
+  const { data: settings, isError: settingsError } = useQuery({ queryKey: ['commerce'], queryFn: commerceApi.get, staleTime: 0, refetchInterval: 15000 });
   const [step, setStep] = useState(0);
   const [address, setAddress] = useState<AddressForm | null>(null);
-  const [shippingMethod, setShippingMethod] = useState('standard');
-  const [paymentMethod, setPaymentMethod] = useState('cod');
+  const [shippingMethod, setShippingMethod] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('');
   const [loading, setLoading] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [promoInput, setPromoInput] = useState('');
@@ -73,13 +85,20 @@ export default function CheckoutPage() {
 
   const {
     register,
+    watch,
     handleSubmit,
     formState: { errors },
   } = useForm<AddressForm>({ resolver: zodResolver(addressSchema) });
 
+  const city = watch('city') || address?.city || '';
+  useEffect(() => {
+    if (!settings) return;
+    if (!settings.delivery.some(method => method.id === shippingMethod)) setShippingMethod(settings.delivery[0]?.id || '');
+    if (!settings.paymentMethods.includes(paymentMethod)) setPaymentMethod(settings.paymentMethods[0] || '');
+  }, [settings, shippingMethod, paymentMethod]);
   // Only redirect to cart on initial entry if the cart is confirmed empty — never during checkout or after order placement.
   useEffect(() => {
-    if (!session || cartLoading || orderPlaced) return;
+    if (direct || !session || cartLoading || orderPlaced) return;
     if (!cartData?.items?.length) {
       router.push('/cart');
     }
@@ -101,7 +120,7 @@ export default function CheckoutPage() {
               <p className="mx-auto mt-4 max-w-xl text-[15px] leading-8 text-[#5B6455]">
                 {t('checkout.signInDescription')}
               </p>
-              <Link href="/login?redirect=/checkout" className="btn-gold mt-6">
+              <Link href={`/login?redirect=${encodeURIComponent(`/checkout${searchParams.size ? `?${searchParams}` : ""}`)}`} className="btn-gold mt-6">
                 {t('common.signIn')}
               </Link>
             </div>
@@ -111,11 +130,12 @@ export default function CheckoutPage() {
     );
   }
 
-  if (!cartData?.items?.length) {
-    return null;
-  }
+  if (direct && !validDirect) return <div className="mx-auto max-w-3xl px-5 py-16 text-center" role="status">{t(directLoading ? 'common.loading' : 'commerce.directUnavailable')} <Link href="/shop">{t('catalogueDesign.shopTitle')}</Link></div>;
+  if (!cartData?.items?.length) return null;
+  const selectedDelivery = settings?.delivery.find(method => method.id === shippingMethod);
+  const checkoutReady = !!selectedDelivery && !!settings?.paymentMethods.includes(paymentMethod) && !settingsError;
 
-  const baseShipping = shippingMethod === 'express' ? 99 : cartData.subtotal > 500 ? 0 : 50;
+  const baseShipping = selectedDelivery ? deliveryFee(selectedDelivery, cartData.subtotal, city) : 0;
   const discount = appliedPromo?.discount || 0;
   const freeShipping = appliedPromo?.freeShipping || false;
   const shippingCost = freeShipping ? 0 : baseShipping;
@@ -163,7 +183,7 @@ export default function CheckoutPage() {
   };
 
   const handlePlaceOrder = async () => {
-    if (!address) return;
+    if (!address || !checkoutReady) { toast.error(t('commerce.checkoutUnavailable')); return; }
 
     setLoading(true);
     try {
@@ -171,6 +191,9 @@ export default function CheckoutPage() {
         {
           shippingAddress: address,
           paymentMethod,
+          shippingMethodId: shippingMethod,
+          expectedShippingCost: shippingCost,
+          ...(direct ? { directPurchase: { variantId: directVariantId, quantity: directQuantity } } : {}),
           notes: '',
           promoCode: appliedPromo?.code,
           redeemPoints: appliedPoints,
@@ -181,13 +204,14 @@ export default function CheckoutPage() {
       // Mark order as placed before clearing the cache so the empty-cart guard never fires.
       setOrderPlaced(true);
       const cartOwner = session?.user?.id ?? getClientSessionId();
-      qc.setQueryData(['cart', cartOwner], { items: [], subtotal: 0, discount: 0, total: 0 });
+      if (!direct) qc.setQueryData(['cart', cartOwner], { items: [], subtotal: 0, discount: 0, total: 0 });
       // Redeemed points changed the balance — refetch it.
       qc.invalidateQueries({ queryKey: ['loyalty', 'me'] });
 
       router.push(`/account/orders/${order.id}?success=1`);
     } catch (error: any) {
       toast.error(error.message || t('checkout.placeOrderFailed'));
+      qc.invalidateQueries({ queryKey: ['commerce'] });
     } finally {
       setLoading(false);
     }
@@ -236,6 +260,7 @@ export default function CheckoutPage() {
 
           <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
             <div className="surface-shell p-6 sm:p-7">
+              {(!settings || !settings.delivery.length || !settings.paymentMethods.length || settingsError) && <p role="status" className="mb-4 text-sm text-[#BF6235]">{t(settings ? "commerce.checkoutUnavailable" : settingsError ? "commerce.loadError" : "common.loading")}</p>}
               <AnimatePresence mode="wait">
                 {step === 0 && (
                   <motion.div
@@ -332,20 +357,7 @@ export default function CheckoutPage() {
                     </h2>
 
                     <div className="mt-6 space-y-4">
-                      {[
-                        {
-                          id: 'standard',
-                          label: t('checkout.standardDelivery'),
-                          desc: t('checkout.standardDays'),
-                          price: cartData.subtotal > 500 ? t('checkout.free') : '50 MAD',
-                        },
-                        {
-                          id: 'express',
-                          label: t('checkout.expressDelivery'),
-                          desc: t('checkout.expressDays'),
-                          price: '99 MAD',
-                        },
-                      ].map((method) => (
+                      {(settings?.delivery || []).map(value => ({ id: value.id, label: localizedText(value.name, value.name_ar, i18n.language), desc: t('commerce.days', { min: value.minDays, max: value.maxDays }), price: formatPrice(deliveryFee(value, cartData.subtotal, city)) })).map((method) => (
                         <label
                           key={method.id}
                           className={`block rounded-[28px] border px-5 py-5 transition-colors ${
@@ -381,7 +393,7 @@ export default function CheckoutPage() {
                       <button onClick={() => setStep(0)} className="btn-outline-gold">
                         {t('checkout.back')}
                       </button>
-                      <button onClick={() => setStep(2)} className="btn-gold">
+                      <button onClick={() => setStep(2)} disabled={!selectedDelivery || settingsError} className="btn-gold disabled:opacity-50">
                         {t('checkout.continue')}
                         <ChevronRight className="h-4 w-4" />
                       </button>
@@ -403,20 +415,7 @@ export default function CheckoutPage() {
                     </h2>
 
                     <div className="mt-6 space-y-4">
-                      {[
-                        {
-                          id: 'cod',
-                          label: t('checkout.cashOnDelivery'),
-                          desc: t('checkout.payWhenArrives'),
-                          disabled: false,
-                        },
-                        {
-                          id: 'card',
-                          label: t('checkout.cardPayment'),
-                          desc: t('checkout.comingSoon'),
-                          disabled: true,
-                        },
-                      ].map((method) => (
+                      {(settings?.paymentMethods || []).map(id => ({ id, label: t(id === 'cod' ? 'checkout.cashOnDelivery' : 'checkout.cardPayment'), desc: t(id === 'cod' ? 'checkout.payWhenArrives' : 'checkout.cardPayment'), disabled: false })).map((method) => (
                         <label
                           key={method.id}
                           className={`block rounded-[28px] border px-5 py-5 transition-colors ${
@@ -450,7 +449,7 @@ export default function CheckoutPage() {
                       <button onClick={() => setStep(1)} className="btn-outline-gold">
                         {t('checkout.back')}
                       </button>
-                      <button onClick={() => setStep(3)} className="btn-gold">
+                      <button onClick={() => setStep(3)} disabled={!checkoutReady} className="btn-gold disabled:opacity-50">
                         {t('checkout.reviewOrder')}
                         <ChevronRight className="h-4 w-4" />
                       </button>
@@ -507,7 +506,7 @@ export default function CheckoutPage() {
                       <button onClick={() => setStep(2)} className="btn-outline-gold">
                         {t('checkout.back')}
                       </button>
-                      <button onClick={handlePlaceOrder} disabled={loading} className="btn-gold disabled:opacity-50">
+                      <button onClick={handlePlaceOrder} disabled={loading || !checkoutReady} className="btn-gold disabled:opacity-50">
                         {loading ? t('checkout.placingOrder') : `${t('checkout.placeOrder')} - ${formatPrice(total)}`}
                       </button>
                     </div>

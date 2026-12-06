@@ -52,7 +52,7 @@ export class PromoService {
     }
     if (promo.minOrder != null && subtotal < Number(promo.minOrder)) {
       throw new BadRequestException(
-        `Add ${Number(promo.minOrder)} MAD worth of items to use this code`,
+        `Add ${Number(promo.minOrder)} DH worth of items to use this code`,
       );
     }
     return promo;
@@ -87,7 +87,7 @@ export class PromoService {
     const { discount, freeShipping } = this.computeDiscount(promo, subtotal);
     const message = freeShipping
       ? 'Free shipping applied'
-      : `${discount} MAD discount applied`;
+      : `${discount} DH discount applied`;
     return {
       code: promo.code,
       type: promo.type,

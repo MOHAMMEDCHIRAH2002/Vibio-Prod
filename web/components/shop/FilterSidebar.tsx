@@ -1,12 +1,18 @@
 'use client';
 
-import { AnimatePresence, m as motion } from 'framer-motion';
-import { SlidersHorizontal, X } from 'lucide-react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Category } from '@/types';
 import { categoriesWithProducts } from '@/lib/categoryUtils';
+import styles from './CatalogueFilters.module.css';
+import type { Brand } from '@/lib/commerce';
+import { localizedText } from '@/lib/i18n/localized';
 
 interface FilterSidebarProps {
+  brands?: Brand[];
+  selectedBrands?: string[];
+  onBrandsChange?: (ids: string[]) => void;
   open: boolean;
   onClose: () => void;
   categories: Category[];
@@ -15,145 +21,62 @@ interface FilterSidebarProps {
   minPrice?: number;
   maxPrice?: number;
   onPriceChange: (min: number | undefined, max: number | undefined) => void;
+  inline?: boolean;
+  onClear?: () => void;
 }
 
-export default function FilterSidebar({
-  open,
-  onClose,
-  categories,
-  currentCategory,
-  onCategoryChange,
-  minPrice,
-  maxPrice,
-  onPriceChange,
-}: FilterSidebarProps) {
-  const { t } = useTranslation();
-  const visibleCategories = categoriesWithProducts(categories);
+export default function FilterSidebar({ open, onClose, categories, currentCategory, onCategoryChange, minPrice, maxPrice, onPriceChange, inline = false, onClear, brands = [], selectedBrands = [], onBrandsChange }: FilterSidebarProps) {
+  const { t, i18n } = useTranslation();
+  const visibleCategories = categoriesWithProducts(categories).flatMap(category => [category, ...(category.children ?? [])]);
+  const bands = [{ min: 0, max: 100 }, { min: 100, max: 200 }, { min: 200, max: 300 }, { min: 300, max: undefined }];
+  const fields = (
+    <div className={styles.fields}>
+      <fieldset>
+        <legend>{t('catalogueDesign.categories')}</legend>
+        <label className={styles.option}>
+          <input type="checkbox" checked={!currentCategory} onChange={() => onCategoryChange(undefined)} />
+          <span>{t('shop.allProducts')}</span>
+        </label>
+        {visibleCategories.map(category => (
+          <label key={category.id} className={styles.option}>
+            <input type="checkbox" checked={currentCategory === category.slug} onChange={() => onCategoryChange(currentCategory === category.slug ? undefined : category.slug)} />
+            <span>{category.name} {category._count?.products !== undefined && <small>({category._count.products})</small>}</span>
+          </label>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>{t('catalogueDesign.price')}</legend>
+        {bands.map(band => (
+          <label key={band.min} className={styles.option}>
+            <input type="radio" name={inline ? 'sidebar-price' : 'drawer-price'} checked={minPrice === band.min && maxPrice === band.max} onChange={() => onPriceChange(band.min, band.max)} />
+            <span className="ltr-nums">{band.max ? `${band.min} – ${band.max} DH` : '300 DH +'}</span>
+          </label>
+        ))}
+        <div className={styles.priceInputs}>
+          <label>{t('shop.minMad')}<input type="number" min="0" value={minPrice ?? ''} placeholder="0" onChange={event => onPriceChange(event.target.value === '' ? undefined : Number(event.target.value), maxPrice)} /></label>
+          <label>{t('shop.maxMad')}<input type="number" min="0" value={maxPrice ?? ''} placeholder="9999" onChange={event => onPriceChange(minPrice, event.target.value === '' ? undefined : Number(event.target.value))} /></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{t('catalogueDesign.brands')}</legend>
+        {brands.map(brand => <label key={brand.id} className={styles.option}><input type="checkbox" checked={selectedBrands.includes(brand.id)} onChange={event => onBrandsChange?.(event.target.checked ? [...selectedBrands, brand.id] : selectedBrands.filter(id => id !== brand.id))} /><span>{localizedText(brand.name, brand.name_ar, i18n.language)}</span></label>)}
+      </fieldset>
+      <button type="button" className={styles.clear} onClick={() => { if (onClear) onClear(); else { onCategoryChange(undefined); onPriceChange(undefined, undefined); } }}>{t('shop.clearFilters')}</button>
+    </div>
+  );
+  if (inline) return <aside className={styles.sidebar} aria-label={t('shop.filters')}>{fields}</aside>;
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-[#1E2519]/28 backdrop-blur-md"
-            onClick={onClose}
-          />
-          <motion.aside
-            initial={{ x: '-100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 220 }}
-            className="fixed left-0 top-0 z-50 h-full w-full max-w-md p-4 sm:p-5"
-          >
-            <div className="surface-shell flex h-full flex-col overflow-hidden px-5 py-5 sm:px-6">
-              <div className="flex items-center justify-between border-b border-[#ECE5D8] pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EFF5E7] text-[#273E1C]">
-                    <SlidersHorizontal className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#78805F]">
-                      {t('shop.refineBrowse')}
-                    </p>
-                    <h2 className="font-heading text-[1.8rem] leading-none tracking-[-0.05em] text-[#1E2519]">
-                      {t('shop.filters')}
-                    </h2>
-                  </div>
-                </div>
-                <button onClick={onClose} className="nav-icon-btn">
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="scrollbar-hide flex-1 space-y-8 overflow-y-auto py-6">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#78805F]">
-                    {t('shop.category')}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    <button
-                      onClick={() => onCategoryChange(undefined)}
-                      className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                        !currentCategory
-                          ? 'bg-[#273E1C] text-white'
-                          : 'bg-[#F7F4EC] text-[#5B6455] hover:bg-[#EFF5E7] hover:text-[#273E1C]'
-                      }`}
-                    >
-                      {t('shop.allProducts')}
-                    </button>
-                    {visibleCategories.map((cat) => (
-                      <button
-                        key={cat.id}
-                        onClick={() => onCategoryChange(cat.slug)}
-                        className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                          currentCategory === cat.slug
-                            ? 'bg-[#273E1C] text-white'
-                            : 'bg-[#F7F4EC] text-[#5B6455] hover:bg-[#EFF5E7] hover:text-[#273E1C]'
-                        }`}
-                      >
-                        {cat.name}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="surface-panel p-5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#78805F]">
-                    {t('shop.priceRange')}
-                  </p>
-                  <div className="mt-4 grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="mb-2 block text-xs text-[#68725F]">{t('shop.minMad')}</label>
-                      <input
-                        type="number"
-                        value={minPrice || ''}
-                        onChange={(event) =>
-                          onPriceChange(
-                            event.target.value ? Number(event.target.value) : undefined,
-                            maxPrice,
-                          )
-                        }
-                        placeholder="0"
-                        className="field-luxury"
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-2 block text-xs text-[#68725F]">{t('shop.maxMad')}</label>
-                      <input
-                        type="number"
-                        value={maxPrice || ''}
-                        onChange={(event) =>
-                          onPriceChange(
-                            minPrice,
-                            event.target.value ? Number(event.target.value) : undefined,
-                          )
-                        }
-                        placeholder="9999"
-                        className="field-luxury"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="border-t border-[#ECE5D8] pt-4">
-                <button
-                  onClick={() => {
-                    onCategoryChange(undefined);
-                    onPriceChange(undefined, undefined);
-                    onClose();
-                  }}
-                  className="btn-outline-gold w-full"
-                >
-                  {t('shop.clearFilters')}
-                </button>
-              </div>
-            </div>
-          </motion.aside>
-        </>
-      )}
-    </AnimatePresence>
+    <Dialog.Root open={open} onOpenChange={value => { if (!value) onClose(); }}>
+      <Dialog.Portal>
+        <Dialog.Overlay className={styles.overlay} />
+        <Dialog.Content className={styles.drawer} dir={i18n.dir()} aria-describedby={undefined}>
+          <div className={styles.drawerHeader}>
+            <Dialog.Title>{t('shop.filters')}</Dialog.Title>
+            <Dialog.Close className={styles.close} aria-label={t('catalogueDesign.closeFilters')}><X size={20} /></Dialog.Close>
+          </div>
+          {fields}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

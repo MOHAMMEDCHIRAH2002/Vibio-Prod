@@ -1,0 +1,55 @@
+:global(.premium-home) .banner.banner {
+  padding-inline: 24px;
+  color: #1f4d33;
+  background: linear-gradient(110deg, #fcf9f1, #f5f1e8 65%, #f1f2e6);
+  border-block: 1px solid rgb(31 77 51 / 12%);
+}
+
+:global(.premium-home) .banner.banner .inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  max-width: 1360px;
+  padding-block: 2px;
+}
+
+:global(.premium-home) .banner .item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 14px;
+  color: #1f4d33;
+  border-inline-end: 1px solid rgb(31 77 51 / 14%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: start;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+:global(.premium-home) .banner .item:last-child { border-inline-end: 0; }
+:global(.premium-home) .banner .item svg { width: 21px; height: 21px; flex-shrink: 0; stroke-width: 1.5; }
+:global(.premium-home) .banner .item span { min-width: 0; }
+:global(.premium-home) .banner .item:hover { color: #376a35; background: rgb(95 143 69 / 7%); }
+:global(.premium-home) .banner .item:focus-visible { outline: 2px solid #5f8f45; outline-offset: -3px; }
+
+@media (max-width: 1023px) {
+  :global(.premium-home) .banner.banner { padding-inline: 16px; }
+  :global(.premium-home) .banner .item { gap: 8px; padding-inline: 10px; font-size: 11px; }
+  :global(.premium-home) .banner .item svg { width: 20px; height: 20px; }
+}
+
+@media (max-width: 767px) {
+  :global(.premium-home) .banner.banner { padding-inline: 12px; }
+  :global(.premium-home) .banner.banner .inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :global(.premium-home) .banner .item { justify-content: flex-start; }
+  :global(.premium-home) .banner .item:nth-child(2) { border-inline-end: 0; }
+  :global(.premium-home) .banner .item:nth-child(n + 3) { border-block-start: 1px solid rgb(31 77 51 / 10%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.premium-home) .banner .item { transition: none; }
+}

@@ -21,7 +21,7 @@ function CustomTooltip({ active, payload, label }: any) {
     <div className="rounded-[1.1rem] border border-[#E3DCD1] bg-[#FCFAF7]/96 px-4 py-3 text-sm shadow-[0_18px_40px_rgba(17,17,17,0.08)] backdrop-blur-xl">
       <p className="text-xs uppercase tracking-[0.16em] text-[#7A776F]">{label}</p>
       <p className="mt-2 font-semibold text-[#22351A]">
-        {Number(payload[0].value).toFixed(2)} MAD
+        {Number(payload[0].value).toFixed(2)} DH
       </p>
     </div>
   );

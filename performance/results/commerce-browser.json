@@ -1,0 +1,64 @@
+{
+  "checks": [
+    "Product fields, prices in DH, tabs, keyboard navigation, gallery and WhatsApp selected details",
+    "Browser buy now: checkout selection/quantity preserved, only enabled payment shown, real isolated order created, no cart add",
+    "Admin product edit persists new fields without replacing variant IDs; brand creation works through UI",
+    "Shop dynamic brand selection and popularity URL/query",
+    "All three cookie actions visible and persisted; optional cookies false on both refusal paths",
+    "Footer account link and visible local QR/social links"
+  ],
+  "layouts": [
+    {
+      "dir": "ltr",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "dir": "ltr",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "dir": "ltr",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "dir": "ltr",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "dir": "ltr",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "dir": "rtl",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "dir": "rtl",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "dir": "rtl",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "dir": "rtl",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "dir": "rtl",
+      "width": 375,
+      "overflow": false
+    }
+  ],
+  "screenshots": "C:\\Users\\AYVAR-~1\\AppData\\Local\\Temp\\vibio-commerce-browser",
+  "fixtureDataOnly": true
+}

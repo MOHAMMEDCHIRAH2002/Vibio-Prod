@@ -125,7 +125,7 @@ export default function GiftsPage() {
                     <div className="flex flex-col justify-between gap-4 py-2">
                       <div>
                         <div className="lux-pill w-fit px-4 py-2">
-                          <Sparkles className="h-3.5 w-3.5" />
+                          {/* <Sparkles className="h-3.5 w-3.5" /> */}
                           Gift atelier
                         </div>
                         <h3 className="mt-5 font-heading text-[clamp(2rem,3vw,3rem)] leading-[0.96] tracking-[-0.05em] text-[#1E2519]">

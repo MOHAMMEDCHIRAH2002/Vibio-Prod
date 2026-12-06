@@ -3,6 +3,8 @@ import HeroSection from '@/components/home/HeroSection';
 import ServiceHighlights from '@/components/home/ServiceHighlights';
 import CategoriesSection from '@/components/home/CategoriesSection';
 import FeaturedProducts from '@/components/home/FeaturedProducts';
+import SelectionsAndRituals from '@/components/home/SelectionsAndRituals';
+import HomeBlogSection from '@/components/home/HomeBlogSection';
 import BrandStorySection from '@/components/home/BrandStorySection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import VisitStoreSection from '@/components/home/VisitStoreSection';
@@ -22,11 +24,13 @@ export default function HomePage() {
       <HeroSection />
       <ServiceHighlights />
       <CategoriesSection />
+      <SelectionsAndRituals />
       <FeaturedProducts />
+      <HomeBlogSection />
       <div className="home-experience-group">
         <BrandStorySection />
-        <TestimonialsSection />
       </div>
+      <TestimonialsSection />
       <VisitStoreSection />
       <NewsletterSection />
     </>

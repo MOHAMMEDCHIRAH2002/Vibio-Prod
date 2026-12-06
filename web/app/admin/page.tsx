@@ -87,7 +87,7 @@ export default function AdminDashboard() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('admin.stats.totalRevenue')}
-          value={ov ? `${Number(ov.revenue?.current || 0).toFixed(2)} MAD` : '-'}
+          value={ov ? `${Number(ov.revenue?.current || 0).toFixed(2)} DH` : '-'}
           change={ov?.revenue?.change}
           icon={DollarSign}
           color="gold"
@@ -110,7 +110,7 @@ export default function AdminDashboard() {
           title={t('admin.stats.avgOrder')}
           value={
             ov && ov.orders?.current > 0
-              ? `${(ov.revenue?.current / ov.orders?.current).toFixed(2)} MAD`
+              ? `${(ov.revenue?.current / ov.orders?.current).toFixed(2)} DH`
               : '-'
           }
           icon={TrendingUp}
@@ -128,7 +128,7 @@ export default function AdminDashboard() {
               </h2>
             </div>
             <div className="admin-chip">
-              <Sparkles className="h-3.5 w-3.5" />
+              {/* <Sparkles className="h-3.5 w-3.5" /> */}
               {t('admin.commercialOverview')}
             </div>
           </div>

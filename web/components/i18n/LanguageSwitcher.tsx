@@ -20,9 +20,10 @@ interface Props {
   /** 'dark' for use over dark backgrounds (hero), 'light' otherwise */
   variant?: 'light' | 'dark';
   className?: string;
+  fullLabels?: boolean;
 }
 
-export default function LanguageSwitcher({ variant = 'light', className }: Props) {
+export default function LanguageSwitcher({ variant = 'light', className, fullLabels = false }: Props) {
   const { i18n } = useTranslation();
   const queryClient = useQueryClient();
   const pathname = usePathname();
@@ -72,7 +73,7 @@ export default function LanguageSwitcher({ variant = 'light', className }: Props
                   : 'text-[#8A8F7C] hover:text-[#1E2519]',
             )}
           >
-            {opt.label}
+            {fullLabels ? (opt.code === 'ar' ? 'العربية' : 'Français') : opt.label}
           </button>
         );
       })}

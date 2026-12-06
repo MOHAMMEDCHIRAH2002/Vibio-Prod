@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { customersApi, productsApi } from '@/lib/api';
+import { customersApi, productsApi, commerceApi } from '@/lib/api';
+import { deliveryFee } from '@/lib/commerce';
 import { formatPrice } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 
@@ -110,6 +111,7 @@ export default function OrderEditor({
     queryKey: ['admin-order-customers', customerSearch],
     queryFn: () => customersApi.adminList({ search: customerSearch || undefined, page: 1, limit: 100 }),
   });
+  const { data: settings } = useQuery({ queryKey: ['commerce'], queryFn: commerceApi.get, staleTime: 0 });
   const { data: productData, isLoading: productsLoading, isError: productsError } = useQuery({
     queryKey: ['admin-order-products', productSearch],
     queryFn: () => productsApi.list({ search: productSearch || undefined, page: 1, limit: 100, admin: true }),
@@ -136,7 +138,7 @@ export default function OrderEditor({
         : variant?.price ?? line.fallbackPrice;
     return sum + Number(price || 0) * line.quantity;
   }, 0);
-  const shipping = currentSubtotal > 500 ? 0 : 50;
+  const shipping = settings?.delivery[0] ? deliveryFee(settings.delivery[0], currentSubtotal, address.city) : 0;
   const total = Math.max(
     0,
     currentSubtotal - Number(initial?.discount || 0) - Number(initial?.loyaltyDiscount || 0),

@@ -9,6 +9,7 @@ import { StatsService } from '../stats/stats.service';
 import { OrderStatus, Prisma } from '@prisma/client';
 import { AdminOrderDto } from './dto/admin-order.dto';
 import { pointsForAmount } from '../loyalty/loyalty.config';
+import { CommerceService } from '../commerce/commerce.service';
 
 type ResolvedAdminOrderItem = {
   productId: string;
@@ -32,6 +33,7 @@ export class OrdersService {
     private loyalty: LoyaltyService,
     private config: ConfigService,
     private stats: StatsService,
+    private commerce: CommerceService,
   ) {}
 
   async createFromCart(userId: string, sessionId: string, data: {
@@ -41,6 +43,9 @@ export class OrdersService {
     promoCode?: string;
     redeemPoints?: number;
     idempotencyKey?: string;
+    shippingMethodId?: string;
+    expectedShippingCost?: number;
+    directPurchase?: { variantId: string; quantity: number };
   }) {
     // Idempotency: a retried request carrying the same key must not create a
     // second order (and therefore must not fire a second notification). Return
@@ -51,10 +56,24 @@ export class OrdersService {
         where: { idempotencyKey },
         include: { items: true },
       });
-      if (existing) return existing;
+      if (existing) {
+        if (existing.userId !== userId) throw new BadRequestException('Invalid checkout key');
+        return existing;
+      }
     }
 
-    const cartData = await this.cart.getCart(sessionId);
+    await this.commerce.assertPayment(data.paymentMethod);
+    let cartData;
+    if (data.directPurchase) {
+      const { variantId, quantity } = data.directPurchase;
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999) throw new BadRequestException('Invalid quantity');
+      const variant = await this.prisma.variant.findUnique({ where: { id: variantId }, include: { product: true } });
+      if (!variant || !variant.product.isActive || variant.product.deletedAt || variant.stock < quantity) throw new BadRequestException('Product unavailable');
+      const item = { variantId, productId: variant.productId, name: variant.product.name, variantName: `${variant.name}: ${variant.value}`, quantity, price: Number(variant.price), image: variant.product.images[0], stock: variant.stock };
+      cartData = { items: [item], subtotal: item.price * quantity };
+    } else {
+      cartData = await this.cart.getCart(sessionId);
+    }
     if (!cartData.items.length) {
       throw new BadRequestException('Cart is empty');
     }
@@ -65,7 +84,8 @@ export class OrdersService {
     });
 
     const subtotal = cartData.subtotal;
-    let shippingCost = subtotal > 500 ? 0 : 50;
+    const delivery = await this.commerce.quote(data.shippingMethodId, subtotal, data.shippingAddress.city);
+    let shippingCost = delivery.fee;
     let discount = 0;
     let promoCodeId: string | null = null;
 
@@ -76,6 +96,11 @@ export class OrdersService {
       discount = applied.discount;
       if (applied.freeShipping) shippingCost = 0;
       promoCodeId = promo.id;
+    }
+
+    // Reject stale delivery previews before creating an order.
+    if (data.expectedShippingCost !== undefined && Math.abs(data.expectedShippingCost - shippingCost) > 0.001) {
+      throw new BadRequestException('Delivery fees changed. Please review your checkout total.');
     }
 
     // Re-quote loyalty redemption server-side. Only signed-in customers can
@@ -159,6 +184,7 @@ export class OrdersService {
           status: 'PENDING',
           paymentStatus: 'PENDING',
           paymentMethod: data.paymentMethod,
+          shippingMethodId: delivery.methodId,
           shippingAddress: data.shippingAddress,
           subtotal,
           shippingCost,
@@ -208,13 +234,13 @@ export class OrdersService {
           where: { idempotencyKey },
           include: { items: true },
         });
-        if (existing) return existing;
+        if (existing && existing.userId === userId) return existing;
       }
       throw e;
     }
 
     await this.stats.invalidate();
-    await this.cart.clearCart(sessionId);
+    if (!data.directPurchase) await this.cart.clearCart(sessionId);
 
     if (user) {
       await this.notifications.sendOrderConfirmation(user.email, {
@@ -377,7 +403,7 @@ export class OrdersService {
     const createdOrderId = await this.prisma.$transaction(async (tx) => {
       const items = await this.resolveAdminOrderItems(tx, data.items);
       const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-      const shippingCost = subtotal > 500 ? 0 : 50;
+      const shippingCost = (await this.commerce.quote(undefined, subtotal, data.shippingAddress.city)).fee;
 
       await this.claimAdminOrderStock(tx, items);
       const created = await tx.order.create({
@@ -441,7 +467,7 @@ export class OrdersService {
 
       const items = await this.resolveAdminOrderItems(tx, data.items, existing.items);
       const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-      const shippingCost = subtotal > 500 ? 0 : 50;
+      const shippingCost = (await this.commerce.quote(undefined, subtotal, data.shippingAddress.city)).fee;
       const previousQuantities = this.sumOrderItemQuantities(existing.items);
       const nextQuantities = this.sumOrderItemQuantities(items);
 

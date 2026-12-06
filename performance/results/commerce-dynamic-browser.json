@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "Open checkout automatically refreshes the total after an admin delivery fee change",
+    "Arabic cookie popup is compact and all choices work at 375px",
+    "Unauthenticated buy-now redirect retains product, variant and quantity"
+  ],
+  "isolatedSchema": true
+}

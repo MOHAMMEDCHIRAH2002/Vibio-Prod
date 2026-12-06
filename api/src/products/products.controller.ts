@@ -43,12 +43,15 @@ export class ProductsController {
     @Query('inStock') inStock?: boolean,
     @Query('admin') admin?: string,
     @Query('sort') sort = 'newest',
+    @Query('brands') brands?: string,
+    @Query('groupKind') groupKind?: string,
+    @Query('groupSlug') groupSlug?: string,
   ) {
     const isAdmin = admin === '1' || admin === 'true';
     if (isAdmin && req.user?.role !== 'ADMIN') {
       throw new ForbiddenException('Admin access required');
     }
-    return this.products.findAll({ page: +page, limit: +limit, category, search, minPrice: minPrice ? +minPrice : undefined, maxPrice: maxPrice ? +maxPrice : undefined, inStock, sort, admin: isAdmin });
+    return this.products.findAll({ page: +page, limit: +limit, category, search, minPrice: minPrice ? +minPrice : undefined, maxPrice: maxPrice ? +maxPrice : undefined, inStock, sort, admin: isAdmin, brands: brands?.split(',').filter(Boolean), groupKind, groupSlug });
   }
 
   @Get('featured')

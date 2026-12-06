@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "Admin creates and publishes both entity types, selects products across categories, saves explicit product order; image-upload UI sends multipart data (Cloudinary response stubbed)",
+    "Admin edit retains assignments and saves bilingual content; card ordering persists",
+    "Admin publication toggle hides and republishes a page without losing assignments",
+    "Dedicated selection/ritual routes reuse catalogue cards, default manual order, price sorting, mobile filter drawer and add-to-cart payload",
+    "Homepage uses dynamic entities and their dedicated routes, with no category destinations",
+    "Arabic product-listing title, RTL direction and mobile Arabic admin editor verified",
+    "Admin deletion confirmation removes the group; catalogue products remain preserved by API integration assertions"
+  ],
+  "layouts": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "overflow": false
+    }
+  ],
+  "pageErrors": [],
+  "externalCloudinaryUploadTested": false,
+  "screenshots": "C:\\Users\\AYVAR-~1\\AppData\\Local\\Temp\\vibio-curations-browser"
+}

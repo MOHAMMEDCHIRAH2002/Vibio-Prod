@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { CommerceModule } from '../commerce/commerce.module';
 import { OrdersController } from './orders.controller';
 import { OrdersService } from './orders.service';
 import { CartModule } from '../cart/cart.module';
@@ -8,7 +9,7 @@ import { LoyaltyModule } from '../loyalty/loyalty.module';
 import { StatsModule } from '../stats/stats.module';
 
 @Module({
-  imports: [CartModule, NotificationsModule, PromoModule, LoyaltyModule, StatsModule],
+  imports: [CommerceModule, CartModule, NotificationsModule, PromoModule, LoyaltyModule, StatsModule],
   controllers: [OrdersController],
   providers: [OrdersService],
   exports: [OrdersService],

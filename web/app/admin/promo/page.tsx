@@ -32,7 +32,7 @@ function toLocalInput(value?: string | null) {
 
 function formatValue(p: any) {
   if (p.type === 'PERCENTAGE') return `${Number(p.value)}%`;
-  if (p.type === 'FIXED') return `${Number(p.value)} MAD`;
+  if (p.type === 'FIXED') return `${Number(p.value)} DH`;
   return '—';
 }
 

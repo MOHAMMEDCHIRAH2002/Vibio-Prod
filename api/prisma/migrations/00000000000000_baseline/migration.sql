@@ -353,7 +353,7 @@ CREATE INDEX "products_isActive_createdAt_idx" ON "products"("isActive" ASC, "cr
 CREATE INDEX "products_isFeatured_isActive_idx" ON "products"("isFeatured" ASC, "isActive" ASC);
 
 -- CreateIndex
-CREATE INDEX "products_searchVector_idx" ON "products" USING GIN ("searchVector" tsvector_ops ASC);
+CREATE INDEX "products_searchVector_idx" ON "products" USING GIN ("searchVector" tsvector_ops);
 
 -- CreateIndex
 CREATE UNIQUE INDEX "products_slug_key" ON "products"("slug" ASC);

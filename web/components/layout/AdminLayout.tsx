@@ -36,6 +36,8 @@ const navGroups = [
       { href: "/admin", icon: LayoutDashboard, labelKey: "admin.overview" },
       { href: "/admin/products", icon: Package, labelKey: "admin.products" },
       { href: "/admin/categories", icon: Tag, labelKey: "admin.categories" },
+      { href: "/admin/brands", icon: Tag, labelKey: "commerce.brands" },
+      { href: "/admin/commerce", icon: ShoppingCart, labelKey: "commerce.settings" },
       { href: "/admin/stock", icon: Boxes, labelKey: "admin.inventory" },
       { href: "/admin/orders", icon: ShoppingCart, labelKey: "admin.orders" },
       {
@@ -50,6 +52,9 @@ const navGroups = [
   {
     titleKey: "admin.groupBrand",
     items: [
+      { href: "/admin/content", icon: ImageIcon, labelKey: "homepageAdmin.heading" },
+      { href: "/admin/selections", icon: Package, labelKey: "curations.selections" },
+      { href: "/admin/rituels", icon: Star, labelKey: "curations.rituels" },
       // { href: '/admin/banners', icon: ImageIcon, labelKey: 'admin.banners' },
       { href: "/admin/reviews", icon: Star, labelKey: "admin.reviews" },
       { href: "/admin/blog", icon: BookOpen, labelKey: "admin.blog" },

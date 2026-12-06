@@ -1,0 +1,21 @@
+.sidebar { min-width: 0; padding-inline-end: 24px; border-inline-end: 1px solid #e5dfd2; }
+.fields { display: grid; align-content: start; gap: 20px; }
+.fields fieldset { min-width: 0; border: 0; }
+.fields legend { width: 100%; margin-bottom: 8px; color: #253d29; font-size: 13px; font-weight: 700; }
+.option { display: flex; align-items: center; gap: 9px; min-height: 34px; padding-block: 5px; color: #53604e; font-size: 12px; line-height: 1.5; cursor: pointer; }
+.option input { width: 14px; height: 14px; flex-shrink: 0; accent-color: #1f4d33; }
+.option small { color: #828775; font-size: 10px; }
+.option:hover { color: #1f4d33; }
+.priceInputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.priceInputs label { min-width: 0; color: #6b7561; font-size: 10px; }
+.priceInputs input { width: 100%; min-height: 36px; margin-top: 4px; padding: 6px 8px; border: 1px solid #dedfce; border-radius: 5px; background: #fffdf8; color: #25432d; font-size: 12px; }
+.unavailable { color: #7b816f; font-size: 12px; line-height: 1.6; }
+.clear { min-height: 40px; padding: 8px 10px; border: 1px solid #d6ddc9; border-radius: 6px; color: #365432; background: #fffdf6; font-size: 11px; }
+.fields input:focus-visible, .clear:focus-visible, .close:focus-visible { outline: 2px solid #5f8f45; outline-offset: 3px; }
+.overlay { position: fixed; inset: 0; z-index: 70; background: #10261966; animation: fadeIn 160ms ease; }
+.drawer { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 71; width: min(350px, calc(100% - 32px)); padding: 22px; overflow-y: auto; background: #fbf7ee; box-shadow: 10px 0 40px #10261925; animation: fadeIn 160ms ease; }
+.drawerHeader { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; color: #1f4d33; font-size: 21px; font-weight: 600; }
+.close { display: grid; place-items: center; width: 44px; height: 44px; }
+@media (max-width: 1023px) { .sidebar { display: none; } .option { min-height: 44px; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .overlay, .drawer { animation: none; } }

@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Admin create form saves all new fields, brand, SKU, variant price and stock through the real API",
+    "Admin delivery editor persists fees and estimates",
+    "Admin COD toggle changes the actual public payment methods",
+    "Server refuses stale delivery totals before order creation"
+  ],
+  "isolatedSchema": true
+}

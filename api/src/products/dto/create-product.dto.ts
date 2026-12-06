@@ -1,6 +1,7 @@
 import {
   IsString,
   IsNumber,
+  IsInt,
   IsBoolean,
   IsOptional,
   IsArray,
@@ -34,7 +35,7 @@ export class CreateVariantDto {
   @IsPositive()
   price: number;
 
-  @IsNumber()
+  @IsInt()
   @Min(0)
   stock: number;
 
@@ -44,6 +45,14 @@ export class CreateVariantDto {
 }
 
 export class CreateProductDto {
+  @IsOptional() @IsString() brandId?: string | null;
+  @IsOptional() @IsString() origin?: string;
+  @IsOptional() @IsString() origin_ar?: string;
+  @IsOptional() @IsString() characteristics?: string;
+  @IsOptional() @IsString() characteristics_ar?: string;
+  @IsOptional() @IsString() usageInstructions?: string;
+  @IsOptional() @IsString() usageInstructions_ar?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) relatedProductIds?: string[];
   @IsString()
   name: string;
 

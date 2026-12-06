@@ -38,7 +38,7 @@ export default function TopProductsBar({ data }: Props) {
           tick={{ fontSize: 11, fill: '#817D74' }}
           axisLine={false}
           tickLine={false}
-          tickFormatter={(value) => `${value} MAD`}
+          tickFormatter={(value) => `${value} DH`}
         />
         <YAxis
           type="category"
@@ -49,7 +49,7 @@ export default function TopProductsBar({ data }: Props) {
           width={110}
         />
         <Tooltip
-          formatter={(value: number) => [`${value.toFixed(2)} MAD`, 'Revenue']}
+          formatter={(value: number) => [`${value.toFixed(2)} DH`, 'Revenue']}
           contentStyle={{
             borderRadius: '18px',
             border: '1px solid #E3DCD1',

@@ -1,0 +1,157 @@
+.blog, .reviews, .boutique, .newsletterGrid {
+  width: min(1360px, calc(100% - 64px));
+  margin-inline: auto;
+  color: #1f4d33;
+  text-align: start;
+}
+.blog, .reviews, .boutique { padding-block: 24px; }
+.sectionHeader, .reviewsHeader { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 17px; }
+.eyebrow { margin-bottom: 6px; color: #6a8154; font-size: 10px; font-weight: 600; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
+.heading { color: #233f2b; font-family: var(--font-serif), Georgia, serif; font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; line-height: 1.17; letter-spacing: -.025em; }
+.supporting { margin-top: 8px; color: #6b7461; font-size: 12px; line-height: 1.7; }
+.textLink { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; flex-shrink: 0; color: #315533; font-size: 12px; font-weight: 500; }
+.textLink svg { flex-shrink: 0; }
+.textLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Compact editorial cards, using only published catalogue stories. */
+.blogGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.blogGrid[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.blogGrid[data-count='1'] { grid-template-columns: 1fr; }
+.blogCard { min-width: 0; overflow: hidden; border: 1px solid #e5dfd1; border-radius: 16px; background: #fffdf8; transition: border-color 180ms, box-shadow 180ms; }
+.blogCard:hover { border-color: #c2d0b3; box-shadow: 0 6px 20px #29432d0b; }
+.blogLink { display: grid; grid-template-columns: 116px minmax(0, 1fr); height: 100%; min-height: 158px; }
+.blogImage { position: relative; display: grid; place-items: center; min-width: 0; min-height: 100%; overflow: hidden; background: #e7eddd; color: #698355; }
+.cover { object-fit: cover; transition: transform 250ms; }
+.blogCard:hover .cover { transform: scale(1.035); }
+.blogCopy { display: flex; flex-direction: column; min-width: 0; padding: 16px; }
+.blogCopy time { margin-bottom: 7px; color: #808774; font-size: 10px; }
+.blogCopy h3 { color: #29462e; font-family: var(--font-serif), Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.13; }
+.blogCopy > p { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-top: 7px; color: #707961; font-size: 11px; line-height: 1.6; }
+.blogRead { display: inline-flex; align-items: center; gap: 6px; padding-top: 12px; margin-top: auto; color: #426239; font-size: 11px; font-weight: 500; }
+.blogSkeleton { height: 158px; border-radius: 16px; background: #edeadd; }
+
+/* Reviews have natural heights rather than oversized animated panels. */
+.reviews { border-block: 1px solid #e9e3d7; margin-block: 8px 14px; }
+.reviewsHeader > div:first-child { max-width: 650px; }
+.reviewsHeader .heading { font-size: clamp(24px, 2.3vw, 31px); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex-shrink: 0; max-width: 380px; }
+.stats > div { display: flex; flex-direction: column; gap: 3px; padding-inline-start: 15px; border-inline-start: 1px solid #dce2d0; }
+.stats strong { color: #315c37; font-size: 18px; font-weight: 600; }
+.stats span { color: #79836b; font-size: 10px; line-height: 1.5; }
+.reviewGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.reviewGrid[data-count='1'] { grid-template-columns: 1fr; }
+.reviewGrid[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reviewGrid[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reviewCard { display: flex; flex-direction: column; min-width: 0; padding: 18px; border: 1px solid #e3e2d3; border-radius: 16px; background: linear-gradient(130deg, #fffef9, #f5f5eb); }
+.reviewTop { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.stars { display: flex; gap: 2px; color: #5f8f45; }
+.verified { color: #7f866e; font-size: 10px; }
+.reviewTitle { margin-top: 11px; color: #2c4730; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.reviewBody { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; margin-top: 7px; color: #62705b; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.reviewPerson { display: flex; align-items: center; gap: 9px; margin-top: auto; padding-top: 15px; }
+.reviewPerson > div { min-width: 0; }
+.initials { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: #e4ebd8; color: #496839; font-size: 10px; font-weight: 600; }
+.reviewer { color: #304d32; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.reviewProduct { display: block; margin-top: 2px; color: #788166; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.reviewArrow { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; margin-inline-start: auto; border-radius: 50%; border: 1px solid #dde3cf; color: #476a3b; }
+.reviewBottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; margin-top: 14px; }
+.reviewBottom > p { color: #7b816e; font-size: 11px; line-height: 1.6; }
+.reviews[data-count='1'] { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px 28px; }
+.reviews[data-count='1'] .reviewsHeader { flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; margin-bottom: 0; }
+.reviews[data-count='1'] .stats > div:first-child { padding-inline-start: 0; border: 0; }
+.reviews[data-count='1'] .reviewBottom { grid-column: 1 / -1; margin-top: 0; }
+
+/* Keep the boutique's straight editorial geometry and its existing photograph. */
+.boutiquePanel { display: grid; grid-template-columns: .95fr 1.05fr; overflow: hidden; border: 1px solid #e3dcc9; background: #f2eedf; }
+.boutiqueCopy { padding: 30px; align-self: center; }
+.boutiqueCopy .heading span { display: block; margin-top: 3px; color: #60764e; font-size: .72em; }
+.boutiqueCopy > h3 { margin-top: 16px; color: #425a36; font-family: var(--font-serif), Georgia, serif; font-size: 20px; line-height: 1.25; }
+.boutiqueCopy > p:not(.eyebrow) { max-width: 45ch; margin-top: 8px; color: #6b755e; font-size: 12px; line-height: 1.8; }
+.boutiqueActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
+.primaryButton.primaryButton { min-height: 42px; padding: 10px 17px; border-radius: 12px; background: #1f4d33; color: #fff; font-size: 12px; font-weight: 600; box-shadow: none; }
+.primaryButton.primaryButton:hover { background: #386b3c; }
+.boutiqueImage { position: relative; min-height: 300px; background: #e6e3d3; }
+.boutiqueDetails { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 16px 5px 0; }
+.boutiqueDetails > div { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.boutiqueDetails svg { flex-shrink: 0; color: #698754; margin-top: 2px; }
+.boutiqueDetails h3 { color: #425c37; font-size: 12px; font-weight: 600; }
+.boutiqueDetails p { margin-top: 4px; color: #778066; font-size: 11px; line-height: 1.65; }
+
+/* Warm ivory deliberately separates the signup area from the green footer. */
+.newsletter { margin-top: 20px; padding-block: 30px 22px; border-top: 1px solid #e0dac8; border-bottom: 7px solid #fbf8ef; background: linear-gradient(110deg, #f3ecdc, #f8f4e9 65%, #edf0e0); }
+.newsletterGrid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 18px 44px; }
+.newsletterCopy { display: flex; gap: 15px; align-items: flex-start; }
+.newsletterIcon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #dbe0cb; border-radius: 50%; background: #fdfbf2; color: #6c8e4e; }
+.newsletter .heading { font-size: clamp(24px, 2.2vw, 30px); }
+.newsletterForm { position: relative; min-width: 0; }
+.newsletterForm h3, .newsletterSuccess h3 { color: #335330; font-family: var(--font-serif), Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.25; }
+.newsletterInput { display: flex; align-items: stretch; gap: 5px; margin-top: 13px; padding: 4px; border: 1px solid #cdd7bc; border-radius: 14px; background: #fffef8; box-shadow: 0 4px 12px #30432c05; }
+.newsletterInput:focus-within { border-color: #5f8f45; box-shadow: 0 0 0 3px #5f8f4514; }
+.newsletterInput input { min-width: 0; flex: 1; min-height: 42px; padding: 9px 12px; outline: none; background: transparent; color: #25442b; font-size: 12px; }
+.newsletterInput input::placeholder { color: #8a927e; }
+.newsletterInput button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 18px; border-radius: 10px; background: #1f4d33; color: #fff; font-size: 12px; font-weight: 500; transition: background 160ms; }
+.newsletterInput button:hover { background: #386b3c; }
+.newsletterInput button:disabled { opacity: .65; cursor: wait; }
+.newsletterNote { display: flex; align-items: baseline; gap: 5px; margin-top: 9px; color: #7b846a; font-size: 10px; line-height: 1.65; }
+.newsletterNote svg { flex-shrink: 0; }
+.newsletterSuccess { display: grid; justify-items: start; gap: 8px; color: #4d7640; }
+.newsletterSuccess p { color: #627255; font-size: 12px; line-height: 1.6; }
+.newsletterChips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 20px; color: #7c866b; font-size: 10px; }
+.honeypot { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; opacity: 0; }
+.blog a:focus-visible, .blogGrid:focus-visible, .reviews a:focus-visible, .boutique a:focus-visible, .newsletter button:focus-visible { outline: 2px solid #5f8f45; outline-offset: 3px; }
+:global([dir='rtl']) .heading, :global([dir='rtl']) .blogCopy h3, :global([dir='rtl']) .boutiqueCopy h3, :global([dir='rtl']) .newsletterForm h3 { font-family: var(--font-tajawal), sans-serif; }
+
+@media (max-width: 1199px) {
+  .blogLink { grid-template-columns: 95px minmax(0, 1fr); }
+  .blogCopy { padding: 13px; }
+  .blogCopy h3 { font-size: 20px; }
+  .reviewGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reviewsHeader { align-items: flex-start; }
+  .stats { max-width: 330px; }
+}
+@media (max-width: 1023px) {
+  .blog, .reviews, .boutique, .newsletterGrid { width: calc(100% - 40px); }
+  .blogGrid { grid-template-columns: 1fr; }
+  .blogGrid[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reviewsHeader { flex-direction: column; gap: 16px; }
+  .stats { max-width: none; gap: 22px; }
+  .stats > div:first-child { border: 0; padding-inline-start: 0; }
+  .boutiqueCopy { padding: 24px; }
+  .boutiqueImage { min-height: 290px; }
+  .newsletterGrid { gap: 20px 24px; }
+  .newsletterCopy { gap: 11px; }
+  .newsletterIcon { width: 36px; height: 36px; }
+}
+@media (max-width: 767px) {
+  .reviews[data-count='1'] { grid-template-columns: 1fr; }
+  .newsletterGrid { grid-template-columns: 1fr; }
+  .newsletterChips { grid-column: auto; }
+  .boutiquePanel { grid-template-columns: 1fr; }
+  .boutiqueImage { min-height: 240px; }
+  .boutiqueDetails { grid-template-columns: 1fr; gap: 14px; }
+  .reviewGrid[data-count='3'] { grid-template-columns: 1fr; }
+}
+@media (max-width: 599px) {
+  .blog, .reviews, .boutique, .newsletterGrid { width: calc(100% - 32px); }
+  .blog, .reviews, .boutique { padding-block: 20px; }
+  .sectionHeader { flex-wrap: wrap; gap: 5px 14px; margin-bottom: 12px; }
+  .sectionHeader .textLink { min-height: 32px; font-size: 11px; }
+  .blogGrid, .blogGrid[data-count='2'], .blogGrid[data-count='1'] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(100% - 18px); gap: 12px; overflow-x: auto; padding-bottom: 9px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #bccbad transparent; }
+  .blogGrid[data-count='1'] { grid-auto-columns: 100%; }
+  .blogCard { scroll-snap-align: start; }
+  .blogLink { grid-template-columns: 100px minmax(0, 1fr); min-height: 145px; }
+  .blogCopy h3 { font-size: 20px; }
+  .reviewGrid, .reviewGrid[data-count='2'] { grid-template-columns: 1fr; }
+  .reviewCard { padding: 16px; }
+  .stats { width: 100%; gap: 12px; }
+  .stats > div { padding-inline-start: 12px; }
+  .stats strong { font-size: 17px; }
+  .reviewBottom { gap: 5px; }
+  .reviewBottom .textLink { font-size: 11px; }
+  .boutiqueCopy { padding: 23px; }
+  .boutiqueImage { min-height: 215px; }
+  .newsletter { padding-block: 25px 20px; }
+  .newsletterInput button { padding-inline: 12px; font-size: 11px; gap: 5px; }
+  .newsletterInput input { padding-inline: 8px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .blogCard, .cover, .newsletterInput button { transition: none; } .blogCard:hover .cover { transform: none; } }

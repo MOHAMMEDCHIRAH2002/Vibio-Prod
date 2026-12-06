@@ -5,9 +5,12 @@ import { usePublicCategories } from '@/hooks/usePublicCategories';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
-import { socialLinks, storeConfig } from '@/lib/storeConfig';
+import { hasWhatsApp, socialLinks, storeConfig, whatsappHref } from '@/lib/storeConfig';
+import BrandLogo from '@/components/common/BrandLogo';
+import styles from './Footer.module.css';
 import { categoriesWithProducts } from '@/lib/categoryUtils';
 import type { Category } from '@/types';
+import Image from 'next/image';
 
 const SOCIAL = [
   {
@@ -26,9 +29,9 @@ const SOCIAL = [
     path: 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
   },
 ];
-import BrandLogo from '@/components/common/BrandLogo';
 
 const companyLinks = [
+  { href: '/account', key: 'commerce.myAccount' },
   { href: '/about', key: 'footer.links.ourStory' },
   { href: '/blog', key: 'footer.links.journal' },
   { href: '/store', key: 'common.visitStore' },
@@ -52,166 +55,102 @@ export default function Footer() {
       })),
     );
   return (
-    <footer className="storefront-footer px-4 pb-6 pt-8 sm:px-6 lg:px-8 lg:pt-10">
-      <div className="mx-auto max-w-[1540px]">
-        <div className="surface-shell relative overflow-hidden rounded-[38px] px-6 py-10 sm:px-8 lg:px-10 lg:py-12">
-          {/* Luxury background details */}
-          <div className="pointer-events-none absolute -right-12 -top-16 h-72 w-72 rounded-full bg-[#D8B36A]/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-10 h-80 w-80 rounded-full bg-[#EFF5E7]/60 blur-3xl" />
-          <div className="pointer-events-none absolute right-10 bottom-2 select-none font-heading text-[clamp(5rem,14vw,11rem)] leading-none tracking-[-0.1em] text-[#273E1C]/[0.025]">
-            Vibio
+    <footer className={`storefront-footer ${styles.footer}`}>
+      <div className={styles.inner}>
+        <div className={styles.columns}>
+          <div className={styles.brand}>
+            <Link href="/" className={styles.logo}>
+              <BrandLogo className={styles.logoImage} sizes="(min-width: 1024px) 160px, 120px" trimPadding />
+            </Link>
+            <h2 className={styles.tagline}>
+              {t('footer.taglineA')}<br />{' '}{t('footer.taglineB')}
+            </h2>
+            <p className={styles.description}>{t('footer.description')}</p>
           </div>
 
-          <div className="relative z-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr]">
-              {/* Brand column */}
-              <div className="max-w-xl">
-                <Link href="/" className="inline-flex">
-                  <BrandLogo
-                    className="h-11 w-36 sm:h-[3.5rem] sm:w-48"
-                    sizes="(min-width: 640px) 192px, 144px"
-                    align="left"
-                    trimPadding
-                  />
-                </Link>
-
-                <div className="mt-5 h-px w-24 bg-[#D8B36A]/45" />
-
-                <h2 className="mt-7 font-heading italic text-[clamp(2.35rem,3.7vw,3.9rem)] leading-[0.93] tracking-[-0.05em] text-[#1E2519]">
-                  {t('footer.taglineA')}
-                  <br />
-                  {t('footer.taglineB')}
-                </h2>
-
-                <p className="mt-5 max-w-lg text-[15px] leading-8 text-[#5B6455]">
-                  {t('footer.description')}
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  {SOCIAL.map(({ label, href, path }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      aria-label={label}
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D8C8] bg-[#FFFEFA]/80 text-[#273E1C] shadow-[0_10px_24px_rgba(30,37,25,0.04)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#CDB68B] hover:bg-[#FFF9EE]"
-                    >
-                      <svg viewBox="0 0 24 24" width={16} height={16} fill="currentColor" aria-hidden="true">
-                        <path d={path} />
-                      </svg>
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* Links */}
-              <div className="grid gap-8 sm:grid-cols-2">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#B9894B]">
-                    {t('footer.shop')}
-                  </p>
-
-                  <div className="mt-5 space-y-3">
-                    {shopLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        className="block text-[15px] text-[#4F594B] transition-all duration-300 hover:translate-x-1 hover:text-[#214915]"
-                      >
-                        {t(link.key)}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#B9894B]">
-                    {t('footer.company')}
-                  </p>
-
-                  <div className="mt-5 space-y-3">
-                    {companyLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        className="block text-[15px] text-[#4F594B] transition-all duration-300 hover:translate-x-1 hover:text-[#214915]"
-                      >
-                        {t(link.key)}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Contact atelier */}
-            <div className="relative overflow-hidden rounded-[34px] border border-[#CFB98F] bg-[#F4F0E5] p-6 shadow-[0_22px_65px_rgba(30,37,25,0.065)] sm:p-7 lg:p-8">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[#D8B36A]/16 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-20 left-8 h-56 w-56 rounded-full bg-white/45 blur-3xl" />
-
-              <div className="relative z-10">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#B9894B]">
-                  {t('footer.contactLabel')}
-                </p>
-
-                <p className="mt-5 max-w-md text-sm leading-7 text-[#4A5644]">
-                  {t('footer.contactTitle')} {t('footer.contactText')}
-                </p>
-
-                <div className="mt-7 space-y-4">
-                  {[
-                    { icon: Mail, label: 'contact@vibio.ma' },
-                    { icon: Phone, label: storeConfig.phone },
-                    { icon: MapPin, label: `${storeConfig.city}, ${storeConfig.country}` },
-                  ].map(({ icon: Icon, label }) => (
-                    <div
-                      key={label}
-                      className="flex items-center gap-3 text-sm text-[#1E2519]"
-                    >
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D8C8] bg-white/72 text-[#273E1C] shadow-[0_10px_24px_rgba(30,37,25,0.045)]">
-                        <Icon className="h-4 w-4" />
-                      </div>
-
-                      <span>{label}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href="/contact"
-                    className="group inline-flex items-center gap-3 rounded-[18px] bg-[#214915] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_18px_42px_rgba(33,73,21,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#18370F]"
-                  >
-                    {t('footer.speak')}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl-flip" />
-                  </Link>
-
-                  <Link
-                    href="/store"
-                    className="inline-flex items-center gap-2.5 rounded-[18px] border border-[#CFB98F] bg-white/70 px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#273E1C] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C9A96E] hover:bg-[#FFF9EE]"
-                  >
-                    <MapPin className="h-4 w-4" />
-                    {t('common.visitStore')}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom bar */}
-          <div className="relative z-10 mt-10 flex flex-col gap-4 border-t border-[#E8DECF] pt-5 text-sm text-[#6D7463] sm:flex-row sm:items-center sm:justify-between">
-            <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
-
-            <div className="flex flex-wrap gap-5">
-              {legalLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-[#7A7A72] transition-colors duration-300 hover:text-[#214915]"
-                >
+          <div className={styles.linkColumn}>
+            <p className={styles.heading}>{t('footer.shop')}</p>
+            <div className={styles.links}>
+              {shopLinks.map((link) => (
+                <Link key={link.href} href={link.href} className={styles.link}>
                   {t(link.key)}
                 </Link>
               ))}
             </div>
+          </div>
+
+          <div className={styles.linkColumn}>
+            <p className={styles.heading}>{t('footer.company')}</p>
+            <div className={styles.links}>
+              {companyLinks.map((link) => (
+                <Link key={link.href} href={link.href} className={styles.link}>
+                  {t(link.key)}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.contact}>
+            <p className={styles.heading}>{t('footer.contactLabel')}</p>
+            <p className={styles.contactText}>
+              {t('footer.contactTitle')} {t('footer.contactText')}
+            </p>
+            <div className={styles.details}>
+              {[
+                { icon: Mail, label: 'contact@vibio.ma' },
+                { icon: Phone, label: storeConfig.phone },
+                { icon: MapPin, label: `${storeConfig.city}, ${storeConfig.country}` },
+              ].map(({ icon: Icon, label }) => (
+                <div key={label} className={styles.detail}>
+                  <Icon size={14} aria-hidden="true" />
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+            <div className={styles.contactActions}>
+              <Link href="/contact" className={styles.contactLink}>
+                {t('footer.speak')}<ArrowRight size={14} className="rtl-flip" aria-hidden="true" />
+              </Link>
+              <Link href="/store" className={styles.contactLink}>
+                <MapPin size={14} aria-hidden="true" />{t('common.visitStore')}
+              </Link>
+            </div>
+          </div>
+
+          <div className={styles.socialColumn}>
+            <p className={styles.heading}>{t('commerce.followUs')}</p>
+            <div className={styles.socials}>
+              {SOCIAL.map(({ label, href, path }) => (
+                <a key={label} href={href} aria-label={label} className={styles.socialLink}>
+                  <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor" aria-hidden="true">
+                    <path d={path} />
+                  </svg>
+                </a>
+              ))}
+            </div>
+            {hasWhatsApp && (
+              <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={styles.whatsapp}>
+                <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor" aria-hidden="true">
+                  <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.2 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 1 1 8.4 4.7Zm5.4-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z" />
+                </svg>
+                <span>{t('homeDesign.whatsapp')}</span>
+              </a>
+            )}
+            <a href={socialLinks.instagram} aria-label={t('commerce.instagramQr')} className={styles.socialQr}>
+              <Image src="/social-instagram-qr.svg" alt={t('commerce.instagramQr')} width={64} height={64} unoptimized />
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <div className={styles.bottom}>
+          <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+          <div className={styles.legal}>
+            {legalLinks.map((link) => (
+              <Link key={link.href} href={link.href} className={styles.legalLink}>
+                {t(link.key)}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

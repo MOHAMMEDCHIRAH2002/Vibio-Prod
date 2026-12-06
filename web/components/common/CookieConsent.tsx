@@ -34,20 +34,20 @@ export default function CookieConsent() {
       role="dialog"
       aria-modal="false"
       aria-label={t('cookies.aria')}
-      className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-5"
+      className="fixed bottom-3 start-3 end-3 z-[60] sm:end-auto sm:w-[540px]"
     >
-      <div className="mx-auto w-full max-w-[1100px] overflow-hidden rounded-[22px] border border-[#E7DDCC] bg-[#FFFEFA]/95 shadow-[0_22px_70px_rgba(30,37,25,0.16)] backdrop-blur-md">
-        <div className="p-5 sm:p-6">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto max-h-[80dvh] w-full overflow-y-auto rounded-2xl border border-[#E7DDCC] bg-[#FFFEFA] shadow-[0_8px_32px_rgba(30,37,25,0.12)]">
+        <div className="p-4">
+          <div className="flex flex-col gap-3">
             <div className="max-w-2xl">
               <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#3D8B45]">
                 {t('cookies.eyebrow')}
               </p>
-              <h2 className="mt-1.5 font-heading text-[clamp(1.35rem,2.5vw,1.75rem)] leading-tight tracking-[-0.03em] text-[#1E2519]">
+              <h2 className="mt-1 font-heading text-lg leading-tight text-[#1F4D33]">
                 {t('cookies.title')}
               </h2>
-              <p className="mt-2 text-sm leading-7 text-[#5B6455]">
-                {t('cookies.message')}{' '}
+              <p className="mt-1 text-xs leading-5 text-[#5B6455]">
+                {t('commerce.cookieMessage')}{' '}
                 <Link
                   href="/privacy"
                   className="font-semibold text-[#273E1C] underline decoration-[#D1B987] underline-offset-4 transition-colors hover:text-[#4F6F2D]"
@@ -58,28 +58,17 @@ export default function CookieConsent() {
               </p>
             </div>
 
-            <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col xl:flex-row">
-              <button
-                type="button"
-                onClick={rejectAll}
-                className="order-2 rounded-full border border-[#D8C7AD] bg-white px-6 py-3 text-sm font-semibold text-[#273E1C] transition-all duration-300 hover:border-[#C9A96E] hover:bg-[#FBF7EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] focus-visible:ring-offset-2 active:scale-[0.98] sm:order-1"
-              >
-                {t('cookies.reject')}
-              </button>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              <button type="button" onClick={acceptAll} className="min-h-10 rounded-xl bg-[#1F4D33] px-3 py-2 font-semibold text-white hover:bg-[#326742] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5F8F45]">{t('commerce.accept')}</button>
+              <button type="button" onClick={rejectAll} className="min-h-10 rounded-xl border border-[#d6dccb] px-3 py-2 text-[#1F4D33] hover:bg-[#f0f2e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5F8F45]">{t('commerce.reject')}</button>
+              <button type="button" onClick={rejectAll} className="col-span-2 min-h-10 rounded-xl px-3 py-2 text-[#5d6c51] underline underline-offset-4 hover:bg-[#f5f1e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5F8F45]">{t('commerce.continueWithout')}</button>
               <button
                 type="button"
                 onClick={() => setManaging((v) => !v)}
                 aria-expanded={managing}
-                className="order-3 rounded-full px-6 py-3 text-sm font-semibold text-[#5B6455] underline decoration-transparent underline-offset-4 transition-colors duration-300 hover:text-[#273E1C] hover:decoration-[#D1B987] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] focus-visible:ring-offset-2 sm:order-2"
+                className="col-span-2 min-h-8 text-[11px] text-[#5B6455] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5F8F45]"
               >
                 {t('cookies.manage')}
-              </button>
-              <button
-                type="button"
-                onClick={acceptAll}
-                className="order-1 rounded-full bg-[#273E1C] px-7 py-3 text-sm font-semibold text-[#FBF7EE] shadow-[0_14px_30px_rgba(39,62,28,0.28)] transition-all duration-300 hover:bg-[#33501f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] focus-visible:ring-offset-2 active:scale-[0.98] sm:order-3"
-              >
-                {t('cookies.accept')}
               </button>
             </div>
           </div>

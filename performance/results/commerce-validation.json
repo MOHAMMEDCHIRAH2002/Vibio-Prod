@@ -1,0 +1,14 @@
+{
+  "schemaIsolation": true,
+  "checks": [
+    "All migrations apply in a new isolated schema",
+    "Product create/edit persists bilingual fields, brands and related products; safe deletion and invalid associations rejected",
+    "Delivery zones, free threshold, disabled methods and provider-gated payments enforced",
+    "Buy now charges live selected variant/quantity, preserves cart, claims stock atomically and is idempotent; normal cart checkout still works",
+    "Popularity uses paid/delivered units, excludes cancelled/refunded/failed orders and composes with filters and pagination",
+    "Real HTTP guards reject guests and customers; admin allowed; invalid delivery fee rejected by ValidationPipe",
+    "Homepage content persists bilingual text, links, images and activation flags; admin guards and unsafe/missing-field validation verified over HTTP",
+    "Redis outage returns a controlled 503 within 4 seconds instead of hanging"
+  ],
+  "publicDataModified": false
+}

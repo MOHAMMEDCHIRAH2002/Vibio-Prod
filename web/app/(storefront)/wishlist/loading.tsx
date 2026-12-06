@@ -1,4 +1,4 @@
-import { GridSkeleton } from '@/components/common/PageSkeleton';
+import ProductGrid from '@/components/shop/ProductGrid';
 
 export default function WishlistLoading() {
   return (
@@ -6,7 +6,7 @@ export default function WishlistLoading() {
       <div className="mx-auto max-w-[1540px]">
         <div className="surface-shell p-6 sm:p-7 lg:p-8">
           <div className="mb-6 h-8 w-36 rounded-full skeleton" />
-          <GridSkeleton count={8} />
+          <ProductGrid isLoading count={8} presentation="catalogue" />
         </div>
       </div>
     </div>

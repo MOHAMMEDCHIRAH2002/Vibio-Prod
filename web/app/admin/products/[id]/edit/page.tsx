@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle, ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import { categoriesApi, productsApi } from '@/lib/api';
 import { toast } from 'sonner';
+import ProductCommerceFields, { emptyProductCommerce } from '@/components/admin/ProductCommerceFields';
 import { localizedText } from '@/lib/i18n/localized';
 import { useTranslation } from 'react-i18next';
 
@@ -39,6 +40,7 @@ export default function EditProductPage() {
   const qc = useQueryClient();
 
   const [form, setForm] = useState({
+    ...emptyProductCommerce,
     name: '',
     name_ar: '',
     slug: '',
@@ -71,6 +73,12 @@ export default function EditProductPage() {
     if (product && !ready) {
       const p = product as any;
       setForm({
+        ...emptyProductCommerce,
+        brandId: p.brandId || '',
+        origin: p.origin || '', origin_ar: p.origin_ar || '',
+        characteristics: p.characteristics || '', characteristics_ar: p.characteristics_ar || '',
+        usageInstructions: p.usageInstructions || '', usageInstructions_ar: p.usageInstructions_ar || '',
+        relatedProductIds: (p.relatedProducts || []).map((item: { id: string }) => item.id),
         name: p.name || '',
         name_ar: p.name_ar || '',
         slug: p.slug || '',
@@ -105,6 +113,8 @@ export default function EditProductPage() {
       const basePrice = prices.length ? Math.min(...prices) : 0;
 
       const payload = {
+        ...Object.fromEntries(Object.keys(emptyProductCommerce).map(key => [key, form[key as keyof typeof emptyProductCommerce]])),
+        brandId: form.brandId || null,
         name: form.name,
         name_ar: form.name_ar || undefined,
         slug: form.slug,
@@ -209,6 +219,7 @@ export default function EditProductPage() {
 
       <section className="grid gap-5 xl:grid-cols-[1.55fr_0.75fr]">
         <div className="space-y-5">
+          <ProductCommerceFields value={form} onChange={setField} productId={id} />
           <div className="admin-panel p-6">
             <p className="admin-eyebrow">{t('adminProductForm.basicInfo')}</p>
             <h2 className="mt-3 font-heading text-[1.9rem] leading-none tracking-[-0.05em] text-[#171C14]">

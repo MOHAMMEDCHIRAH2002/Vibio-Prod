@@ -17,7 +17,7 @@ export default function TermsPage() {
           <p className="mt-4 max-w-2xl text-[15px] leading-8 text-[#5B6455]">{t('legal.terms.intro')}</p>
           <div className="mt-10 space-y-8">
             {sections.map((key) => (
-              <article key={key}>
+              <article key={key} id={key} className="scroll-mt-36">
                 <h2 className="font-heading text-[1.6rem] leading-[1.1] tracking-[-0.04em] text-[#1E2519]">
                   {t(`legal.terms.sections.${key}.title`)}
                 </h2>

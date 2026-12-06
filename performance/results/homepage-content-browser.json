@@ -1,0 +1,120 @@
+{
+  "checks": [
+    "Admin form saves to the isolated database and survives reload",
+    "Announcement and ritual toggles hide the actual storefront sections; selections remain visible",
+    "French/Arabic layouts checked at 1440, 1024, 768, 390 and 375px without overflow; QR remains in footer. Existing Arabic Hero hydration warnings recorded separately."
+  ],
+  "layouts": [
+    {
+      "lang": "fr",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "dir": "ltr"
+    },
+    {
+      "lang": "fr",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "dir": "ltr"
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "scrollWidth": 768,
+      "dir": "ltr"
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "scrollWidth": 390,
+      "dir": "ltr"
+    },
+    {
+      "lang": "fr",
+      "width": 375,
+      "scrollWidth": 375,
+      "dir": "ltr"
+    },
+    {
+      "lang": "ar",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "dir": "rtl"
+    },
+    {
+      "lang": "ar",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "dir": "rtl"
+    },
+    {
+      "lang": "ar",
+      "width": 768,
+      "scrollWidth": 768,
+      "dir": "rtl"
+    },
+    {
+      "lang": "ar",
+      "width": 390,
+      "scrollWidth": 390,
+      "dir": "rtl"
+    },
+    {
+      "lang": "ar",
+      "width": 375,
+      "scrollWidth": 375,
+      "dir": "rtl"
+    }
+  ],
+  "productionDataModified": false,
+  "existingHydrationWarnings": [
+    {
+      "phase": "ar-1440",
+      "message": "Minified React error #425; visit https://react.dev/errors/425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-1440",
+      "message": "Minified React error #422; visit https://react.dev/errors/422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-1024",
+      "message": "Minified React error #425; visit https://react.dev/errors/425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-1024",
+      "message": "Minified React error #422; visit https://react.dev/errors/422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-768",
+      "message": "Minified React error #425; visit https://react.dev/errors/425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-768",
+      "message": "Minified React error #422; visit https://react.dev/errors/422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-390",
+      "message": "Minified React error #425; visit https://react.dev/errors/425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-390",
+      "message": "Minified React error #422; visit https://react.dev/errors/422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-375",
+      "message": "Minified React error #425; visit https://react.dev/errors/425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-375",
+      "message": "Minified React error #422; visit https://react.dev/errors/422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-disabled-sections",
+      "message": "Minified React error #425; visit https://react.dev/errors/425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "phase": "ar-disabled-sections",
+      "message": "Minified React error #422; visit https://react.dev/errors/422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+  ]
+}

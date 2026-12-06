@@ -3,16 +3,21 @@
 import Link from 'next/link';
 import Image from '@/components/common/OptimizedImage';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCart } from '@/hooks/useCart';
 import { formatPrice } from '@/lib/utils';
 import PhoneOrder from '@/components/common/PhoneOrder';
+import { useQuery } from '@tanstack/react-query';
+import { commerceApi } from '@/lib/api';
+import { deliveryFee } from '@/lib/commerce';
+import { hasWhatsApp, whatsappHref } from '@/lib/storeConfig';
 
 export default function CartPage() {
   const { t } = useTranslation();
   const { cart, updateItem, removeItem, isLoading } = useCart();
   const cartData: any = cart;
+  const { data: settings } = useQuery({ queryKey: ['commerce'], queryFn: commerceApi.get, staleTime: 0, refetchInterval: 30000 });
 
   if (isLoading) {
     return (
@@ -59,8 +64,19 @@ export default function CartPage() {
     );
   }
 
-  const shipping = cartData.subtotal > 500 ? 0 : 50;
+  const delivery = settings?.delivery[0];
+  const shipping = delivery ? deliveryFee(delivery, cartData.subtotal) : 0;
   const total = cartData.subtotal + shipping;
+  const whatsappMessage = [
+    t('phoneOrder.waCart', {
+      count: cartData.items.reduce((count: number, item: any) => count + item.quantity, 0),
+      total: formatPrice(total),
+      items: cartData.items.map((item: any) =>
+        `• ${item.name}${item.variantName ? ` — ${item.variantName}` : ''} × ${item.quantity} = ${formatPrice(item.price * item.quantity)}`,
+      ).join('\n'),
+    }),
+    t('cart.shippingNote'),
+  ].join('\n\n');
 
   return (
     <div className="min-h-screen bg-primary-bg pt-28">
@@ -200,7 +216,7 @@ export default function CartPage() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-[#5B6455]">{t('cart.shipping')}</span>
-                  <span className="text-[#1E2519] ltr-nums">{shipping === 0 ? t('cart.free') : formatPrice(shipping)}</span>
+                  <span className="text-[#1E2519] ltr-nums">{delivery ? shipping === 0 ? t('cart.free') : formatPrice(shipping) : t('commerce.zoneNotice')}</span>
                 </div>
               </div>
 
@@ -218,11 +234,22 @@ export default function CartPage() {
               <Link href="/checkout" className="btn-gold mt-6 w-full justify-center">
                 {t('cart.proceedCheckout')}
               </Link>
+              {hasWhatsApp && (
+                <a
+                  href={whatsappHref(whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1F4D33] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#163c27] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F4D33]"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {t('commerce.whatsapp')}
+                </a>
+              )}
               <Link href="/shop" className="btn-outline-gold mt-3 w-full justify-center">
                 {t('cart.continueShopping')}
               </Link>
 
-              <PhoneOrder
+              {/* <PhoneOrder
                 className="mt-5"
                 context={{
                   kind: 'cart',
@@ -235,7 +262,7 @@ export default function CartPage() {
                     price: formatPrice(item.price * item.quantity),
                   })),
                 }}
-              />
+              /> */}
             </div>
           </div>
         </div>

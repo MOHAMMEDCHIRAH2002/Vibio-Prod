@@ -232,7 +232,7 @@ export class NotificationsService {
     total: number;
     itemCount: number;
   }) {
-    const body = `Hello ${data.name}! 🌿\n\nYour order *#${data.orderNumber}* has been confirmed.\n\nTotal: ${data.total} MAD\nItems: ${data.itemCount} products\n\nWe'll notify you when it ships. Thank you for choosing Vibio! ✨`;
+    const body = `Hello ${data.name}! 🌿\n\nYour order *#${data.orderNumber}* has been confirmed.\n\nTotal: ${data.total} DH\nItems: ${data.itemCount} products\n\nWe'll notify you when it ships. Thank you for choosing Vibio! ✨`;
     const result = await this.whatsapp.send(phone, body);
     if (result.ok && !result.skipped) {
       this.logger.log(`Customer WhatsApp sent for #${data.orderNumber} via ${result.provider}`);
@@ -309,12 +309,12 @@ export class NotificationsService {
       .filter(Boolean)
       .join(', ');
     const summary: { label: string; value: string }[] = [
-      { label: 'Sous-total', value: `${data.subtotal.toFixed(2)} MAD` },
+      { label: 'Sous-total', value: `${data.subtotal.toFixed(2)} DH` },
     ];
-    if (data.discount > 0) summary.push({ label: 'Réduction promotionnelle', value: `-${data.discount.toFixed(2)} MAD` });
-    if (data.loyaltyDiscount > 0) summary.push({ label: 'Réduction fidélité', value: `-${data.loyaltyDiscount.toFixed(2)} MAD` });
-    summary.push({ label: 'Livraison', value: `${data.shippingCost.toFixed(2)} MAD` });
-    summary.push({ label: 'Total', value: `${data.total.toFixed(2)} MAD` });
+    if (data.discount > 0) summary.push({ label: 'Réduction promotionnelle', value: `-${data.discount.toFixed(2)} DH` });
+    if (data.loyaltyDiscount > 0) summary.push({ label: 'Réduction fidélité', value: `-${data.loyaltyDiscount.toFixed(2)} DH` });
+    summary.push({ label: 'Livraison', value: `${data.shippingCost.toFixed(2)} DH` });
+    summary.push({ label: 'Total', value: `${data.total.toFixed(2)} DH` });
     summary.push({ label: 'Paiement', value: `${data.paymentMethod} (${data.paymentStatus})` });
     summary.push({ label: 'Statut de la commande', value: data.status });
     summary.push({ label: 'Adresse de livraison', value: address || '—' });
@@ -326,7 +326,7 @@ export class NotificationsService {
       customerEmail: data.customerEmail,
       customerPhone: data.customerPhone,
       lines: data.items.map(
-        (i) => `${i.name}${i.variantName ? ` (${i.variantName})` : ''} ×${i.quantity} — ${(i.price * i.quantity).toFixed(2)} MAD`,
+        (i) => `${i.name}${i.variantName ? ` (${i.variantName})` : ''} ×${i.quantity} — ${(i.price * i.quantity).toFixed(2)} DH`,
       ),
       summary,
       related: `Order #${data.orderNumber}`,
@@ -395,7 +395,7 @@ export class NotificationsService {
             <img src="${item.image || ''}" width="60" style="border-radius: 8px;" alt="${item.name}">
           </td>
           <td style="padding: 12px; border-bottom: 1px solid #FAF7F2;">${item.name}<br><small style="color:#6B6560;">${item.variantName || ''}</small></td>
-          <td style="padding: 12px; border-bottom: 1px solid #FAF7F2; text-align:right;">×${item.quantity}<br>${(item.price * item.quantity).toFixed(2)} MAD</td>
+          <td style="padding: 12px; border-bottom: 1px solid #FAF7F2; text-align:right;">×${item.quantity}<br>${(item.price * item.quantity).toFixed(2)} DH</td>
         </tr>`
       ).join('');
 
@@ -425,7 +425,7 @@ export class NotificationsService {
             ${itemsHtml}
             <tr class="total-row">
               <td colspan="2" style="padding: 16px;">Total</td>
-              <td style="padding: 16px; text-align:right;">${data.total.toFixed(2)} MAD</td>
+              <td style="padding: 16px; text-align:right;">${data.total.toFixed(2)} DH</td>
             </tr>
           </table>
           <h3 style="color:#1C1C1C; margin-top: 32px;">Livraison à :</h3>

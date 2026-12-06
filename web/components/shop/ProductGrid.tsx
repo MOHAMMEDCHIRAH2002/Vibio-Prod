@@ -1,24 +1,26 @@
 import ProductCard from './ProductCard';
 import ProductCardSkeleton from './ProductCardSkeleton';
 import { Product } from '@/types';
+import styles from './CatalogueGrid.module.css';
 
 interface ProductGridProps {
   products?: Product[];
   isLoading?: boolean;
   count?: number;
   cols?: 3 | 4;
+  presentation?: 'default' | 'catalogue';
 }
 
-export default function ProductGrid({ products, isLoading, count = 8, cols = 4 }: ProductGridProps) {
-  const gridClass = cols === 3
+export default function ProductGrid({ products, isLoading, count = 8, cols = 4, presentation = 'default' }: ProductGridProps) {
+  const gridClass = presentation === 'catalogue' ? styles.grid : cols === 3
     ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
     : 'grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4';
 
   if (isLoading) {
     return (
-      <div className={gridClass}>
+      <div className={gridClass} data-cols={cols}>
         {Array.from({ length: count }).map((_, i) => (
-          <ProductCardSkeleton key={i} />
+          presentation === 'catalogue' ? <div className={styles.skeleton} key={i} /> : <ProductCardSkeleton key={i} />
         ))}
       </div>
     );
@@ -38,9 +40,9 @@ export default function ProductGrid({ products, isLoading, count = 8, cols = 4 }
   }
 
   return (
-    <div className={gridClass}>
+    <div className={gridClass} data-cols={cols}>
       {products.map((product, i) => (
-        <ProductCard key={product.id} product={product} priority={i < 4} index={i} />
+        <ProductCard key={product.id} product={product} priority={i < 4} index={i} presentation={presentation} />
       ))}
     </div>
   );
